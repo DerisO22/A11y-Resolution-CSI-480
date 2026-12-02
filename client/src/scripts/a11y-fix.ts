@@ -1,8 +1,10 @@
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { CODE_ONLY_SYSTEM_PROMPT, GUIDED_SYSTEM_PROMPT } from "../consts/prompts";
+import type { IterationRecord, RunRecord, StopReason } from "../types/metrics";
 import type { IterationScan } from "../types/runner";
 import { extractArgsFromCommand } from "./extractArgsFromCommand";
 import { promptModel } from "./model/call";
@@ -11,11 +13,16 @@ import { readAnnotation } from "./readAnnotation";
 import { restoreOriginalFile } from "./restoreOriginal";
 import { outputScanOverview } from "./runner/outputScans";
 import { scanStoryForIteration } from "./runner/scanStoryForIteration";
+import { toScanSummary } from "./runner/summarizeScan";
+import { saveRunRecord } from "./saveTestData";
 
 const OLLAMA_MODELS: Record<string, string> = {
     deepseek: "deepseek-r1:8b",
     llama: "llama3.1:8b",
 };
+
+// Every model goes through Ollama for now. Set this per model once the OpenAI/Claude calls exist.
+const PROVIDER = "ollama";
 
 const VITE_SETTLE_MS = 500;
 
@@ -52,15 +59,23 @@ const VITE_SETTLE_MS = 500;
  */
 
 export const A11yFix = async () => {
+    if (existsSync(".env")) {
+        process.loadEnvFile(".env");
+    }
+
     const testOptions = extractArgsFromCommand();
     const annotation = await readAnnotation(testOptions.files[0]);
 
-    const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+    const startedAt = new Date();
+    const runStartedMs = performance.now();
+    const timestamp = startedAt.toISOString().replace(/[:.]/g, "-");
     const safeModel = testOptions.model.replace(/[^\w.-]/g, "-");
-    const runId = `${safeModel}-${testOptions.type ?? "no-type"}-${timestamp}`;
+    const promptType = testOptions.type ?? "code-only";
+    const runId = `${safeModel}-${promptType}-${timestamp}`;
+    const runDir = path.join("results", annotation.id, runId);
     const modelTag = OLLAMA_MODELS[testOptions.model] ?? testOptions.model;
-    const isGuided = testOptions.type === "guided";
-    const iterations = testOptions.repeatNumber ?? 1;
+    const isGuided = promptType === "guided";
+    const maxIterations = testOptions.repeatNumber ?? 1;
 
     const workingPath = path.resolve(annotation.files.working);
     const filePaths = { editablePath: annotation.files.working, originalPath: annotation.files.original };
@@ -71,11 +86,14 @@ export const A11yFix = async () => {
     outputScanOverview(baseline);
 
     let latest = baseline;
+    let stopReason: StopReason = "completed";
+    const iterationRecords: IterationRecord[] = [];
 
     try {
-        for (let iteration = 1; iteration <= iterations; iteration++) {
+        for (let iteration = 1; iteration <= maxIterations; iteration++) {
             if (isGuided && !hasRemainingIssues(latest)) {
                 console.log(`Nothing left to fix after iteration ${iteration - 1}. Stopping early.`);
+                stopReason = "nothing_left";
                 break;
             }
 
@@ -90,13 +108,30 @@ export const A11yFix = async () => {
                     `${Math.round(output.durationMs)} ms`,
             );
 
-            const iterationDir = path.join("results", annotation.id, runId, `iter-${iteration}`);
+            const iterationDir = path.join(runDir, `iter-${iteration}`);
             await mkdir(iterationDir, { recursive: true });
             await writeFile(path.join(iterationDir, "model-raw.txt"), output.raw ?? "", "utf-8");
             await writeFile(path.join(iterationDir, "claims.json"), JSON.stringify(output.claims, null, 4), "utf-8");
 
+            const record: IterationRecord = {
+                iteration,
+                outcome: "model_error",
+                error: output.error,
+                modelMs: output.durationMs,
+                applyMs: null,
+                promptTokens: output.promptTokens,
+                outputTokens: output.outputTokens,
+                claims: output.claims,
+                inputCode: code,
+                outputCode: output.code,
+                rawOutput: output.raw,
+                scan: null,
+            };
+            iterationRecords.push(record);
+
             if (!output.ok || output.code === null) {
                 console.error(`Iteration ${iteration}: model output couldn't be used (${output.error}). Stopping.`);
+                stopReason = "model_error";
                 break;
             }
 
@@ -104,14 +139,20 @@ export const A11yFix = async () => {
 
             if (output.code.trim() === code.trim()) {
                 console.log(`Iteration ${iteration}: model returned the file unchanged. Stopping.`);
+                record.outcome = "unchanged";
+                stopReason = "unchanged";
                 break;
             }
 
+            const applyStartedMs = performance.now();
             await writeFile(workingPath, output.code, "utf-8");
             await sleep(VITE_SETTLE_MS);
+            record.applyMs = performance.now() - applyStartedMs;
 
             latest = await scanStoryForIteration(annotation, { runId, iteration });
             outputScanOverview(latest);
+            record.scan = toScanSummary(latest);
+            record.outcome = "applied";
 
             const componentBroke = latest.states.every((state) => state.status !== "passed");
             if (componentBroke) {
@@ -119,11 +160,37 @@ export const A11yFix = async () => {
                     `Iteration ${iteration}: the component no longer renders. ` +
                         `Check ${path.join(iterationDir, "model-output.tsx")} and the Storybook terminal for the Vite error.`,
                 );
+                record.outcome = "broke";
+                stopReason = "broke";
                 break;
             }
         }
+    } catch (error) {
+        stopReason = "crashed";
+        throw error;
     } finally {
         await restoreOriginalFile(filePaths);
+
+        const runRecord: RunRecord = {
+            runId,
+            annotationId: annotation.id,
+            componentType: annotation.componentType,
+            category: annotation.category,
+            model: testOptions.model,
+            modelTag,
+            provider: PROVIDER,
+            promptType,
+            maxIterations,
+            stopReason,
+            startedAt: startedAt.toISOString(),
+            finishedAt: new Date().toISOString(),
+            totalDurationMs: performance.now() - runStartedMs,
+            groundTruth: annotation.violations,
+            baseline: toScanSummary(baseline),
+            iterations: iterationRecords,
+        };
+
+        await saveRunRecord(runRecord, runDir);
     }
 };
 

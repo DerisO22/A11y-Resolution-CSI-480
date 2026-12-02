@@ -1,5 +1,4 @@
 node_modules
+dist
 .env
-
-pnpm-workspace.yaml
-pnpm-workspace
+.pglite

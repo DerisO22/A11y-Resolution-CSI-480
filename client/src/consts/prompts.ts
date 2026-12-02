@@ -16,7 +16,6 @@ Rules for the file you return:
 - Keep every data-testid attribute and its value. If you replace an element, put its data-testid on the element that replaces it.
 - Do not add imports or dependencies other than React.
 - Only change what accessibility requires. Keep the existing behaviour, layout and styling approach.
-- Prefer native HTML elements and attributes over ARIA. Do not add ARIA that repeats what a native element already provides.
 `.trim();
 
 export const OUTPUT_FORMAT = `

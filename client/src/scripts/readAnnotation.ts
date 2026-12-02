@@ -1,16 +1,19 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-const ProjectRoot = "../../../";
+import type { Annotation } from "../types/annotations";
 
-export const readAnnotation = async(filePath: string) => {
-    try {
-        const annotationFilePath = path.resolve(import.meta.dirname, 'data', ProjectRoot + filePath);
+/**
+ * Paths are relative to where pnpm runs (client/), like every other path in the annotation.
+ * A leading "/" is ignored so "--files /dataset/..." still works.
+ */
+export const readAnnotation = async (filePath: string): Promise<Annotation> => {
+    const annotationPath = path.isAbsolute(filePath) && existsSync(filePath)
+        ? filePath
+        : path.resolve(filePath.replace(/^\/+/, ""));
 
-        const annotationJSON = JSON.parse(await readFile(annotationFilePath, "utf-8"));
+    const contents = await readFile(annotationPath, "utf-8");
 
-        return annotationJSON;
-    } catch (err) {
-        console.error(`Error reading ${filePath}: ${err}`);
-    }
-}
+    return JSON.parse(contents) as Annotation;
+};
