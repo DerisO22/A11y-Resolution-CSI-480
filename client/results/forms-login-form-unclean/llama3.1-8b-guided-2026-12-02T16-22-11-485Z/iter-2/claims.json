@@ -1,0 +1,101 @@
+[
+    {
+        "description": "The password input has an aria-prohibited-attribute 'aria-hidden'.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "aria-prohibited-attr"
+    },
+    {
+        "description": "The password toggle button has an aria-prohibited-attribute 'aria-label'.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "aria-prohibited-attr"
+    },
+    {
+        "description": "The 'Forgot password?' link has insufficient color contrast.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "link",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "The password input has no label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "The password toggle button has no label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "The password toggle button does not receive focus when the password input is focused.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "Default_PasswordToggleKeyboard"
+    },
+    {
+        "description": "The email input does not have a programmatic label.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "email input",
+        "status": "fixed",
+        "finding": "Default_FieldLabels"
+    },
+    {
+        "description": "The password input does not have a programmatic label.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "Default_FieldLabels"
+    },
+    {
+        "description": "The email error message is not referenced by the email input's aria-describedby or aria-errormessage.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "email input",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked"
+    },
+    {
+        "description": "The password error message is not referenced by the password input's aria-describedby or aria-errormessage.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked"
+    },
+    {
+        "description": "After a failed submit, focus does not move to the first invalid field (email).",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "email input",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_FocusFirstError"
+    }
+]

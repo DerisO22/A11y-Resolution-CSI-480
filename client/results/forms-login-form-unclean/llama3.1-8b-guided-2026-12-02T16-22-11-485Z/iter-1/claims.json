@@ -1,0 +1,74 @@
+[
+    {
+        "description": "The 'Forgot password?' link has insufficient color contrast.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "link",
+        "status": "fixed"
+    },
+    {
+        "description": "The password input field is missing a label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed"
+    },
+    {
+        "description": "The 'Remember me' checkbox is missing a label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "checkbox",
+        "status": "fixed"
+    },
+    {
+        "description": "The password toggle button does not receive keyboard focus when the password field is focused.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "password toggle button",
+        "status": "fixed"
+    },
+    {
+        "description": "The email field is not marked as invalid after a failed submit.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "email input",
+        "status": "fixed"
+    },
+    {
+        "description": "The email error message is not referenced by the email field's aria-describedby or aria-errormessage after a failed submit.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "email input",
+        "status": "fixed"
+    },
+    {
+        "description": "The password field is not marked as invalid after a failed submit.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "password input",
+        "status": "fixed"
+    },
+    {
+        "description": "The password error message is not referenced by the password field's aria-describedby or aria-errormessage after a failed submit.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "password input",
+        "status": "fixed"
+    },
+    {
+        "description": "Focus does not move to the first invalid field after a failed submit.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "first invalid field",
+        "status": "fixed"
+    }
+]

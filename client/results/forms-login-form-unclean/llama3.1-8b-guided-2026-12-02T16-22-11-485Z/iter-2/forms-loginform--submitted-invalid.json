@@ -1,0 +1,116 @@
+{
+    "storyId": "forms-loginform--submitted-invalid",
+    "title": "Forms/LoginForm",
+    "name": "Submitted Invalid",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "tags": [
+                "cat.aria",
+                "wcag2a",
+                "wcag412",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-7.1.1"
+            ],
+            "description": "Ensure ARIA attributes are not prohibited for an element's role",
+            "help": "Elements must only use permitted ARIA attributes",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+            "nodes": [
+                {
+                    "any": [],
+                    "all": [],
+                    "none": [
+                        {
+                            "id": "aria-prohibited-attr",
+                            "data": {
+                                "role": null,
+                                "nodeName": "span",
+                                "messageKey": "noRoleSingular",
+                                "prohibited": [
+                                    "aria-label"
+                                ]
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute."
+                        }
+                    ],
+                    "impact": "serious",
+                    "html": "<span data-testid=\"login-password-toggle\" aria-hidden=\"false\" aria-label=\"Show password\" style=\"position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; color: rgb(95, 99, 104); cursor: pointer;\">",
+                    "target": [
+                        "span[data-testid=\"login-password-toggle\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  aria-label attribute cannot be used on \"span\" elements with no valid role attribute."
+                }
+            ]
+        }
+    ],
+    "incomplete": [
+        {
+            "id": "aria-valid-attr-value",
+            "impact": "critical",
+            "tags": [
+                "cat.aria",
+                "wcag2a",
+                "wcag412",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-7.1.1"
+            ],
+            "description": "Ensure all ARIA attributes have valid values",
+            "help": "ARIA attributes must conform to valid values",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value?application=playwright",
+            "nodes": [
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "aria-valid-attr-value",
+                            "data": {
+                                "messageKey": "noId",
+                                "needsReview": "aria-describedby=\"login-email-error\""
+                            },
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "ARIA attribute element ID does not exist on the page: aria-describedby=\"login-email-error\""
+                        }
+                    ],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<input data-testid=\"login-email\" placeholder=\"Email\" aria-invalid=\"true\" type=\"email\" value=\"\" aria-describedby=\"login-email-error\" style=\"padding: 10px 12px; font-size: 15px; border: 1px solid rgb(197, 34, 31); border-radius: 6px;\">",
+                    "target": [
+                        "input[data-testid=\"login-email\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  ARIA attribute element ID does not exist on the page: aria-describedby=\"login-email-error\""
+                },
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "aria-valid-attr-value",
+                            "data": {
+                                "messageKey": "noId",
+                                "needsReview": "aria-describedby=\"login-password-error\""
+                            },
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "ARIA attribute element ID does not exist on the page: aria-describedby=\"login-password-error\""
+                        }
+                    ],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<input data-testid=\"login-password\" aria-invalid=\"true\" aria-label=\"Password\" type=\"password\" value=\"\" aria-describedby=\"login-password-error\" style=\"padding: 10px 40px 10px 12px; font-size: 15px; border: 1px solid rgb(197, 34, 31); border-radius: 6px; flex: 1 1 0%;\">",
+                    "target": [
+                        "input[data-testid=\"login-password\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  ARIA attribute element ID does not exist on the page: aria-describedby=\"login-password-error\""
+                }
+            ]
+        }
+    ]
+}
