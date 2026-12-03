@@ -1,0 +1,43 @@
+{
+    "id": "trees-file-tree-clean",
+    "category": "clean",
+    "componentType": "tree",
+    "source": "shadcn/ui file tree example, rewritten as a standalone component (no shadcn Button/Collapsible, lucide icons or Tailwind) keeping its accessible behaviour",
+    "usageContext": "Project file explorer in a code editor sidebar. Folders expand and collapse; clicking a file selects it.",
+    "files": {
+        "original": "dataset/trees/file-tree-clean/FileTree.original.tsx",
+        "working": "src/components/file-tree-clean/FileTree.tsx",
+        "stories": "src/components/file-tree-clean/FileTree.stories.tsx"
+    },
+    "storyTitle": "Trees/FileTreeClean",
+    "states": [
+        "Expanded",
+        "FolderCollapsed",
+        "FileSelected"
+    ],
+    "checks": [
+        "Expanded_FolderButtons",
+        "FolderCollapsed_ContentHidden",
+        "Expanded_KeyboardNavigation",
+        "FileSelected_CurrentExposed"
+    ],
+    "contract": {
+        "export": "FileTree",
+        "props": [
+            "nodes",
+            "defaultSelected",
+            "onSelect"
+        ],
+        "testIds": [
+            "file-tree",
+            "tree-folder-app",
+            "tree-file-app/layout.tsx",
+            "tree-file-app/page.tsx",
+            "tree-folder-components",
+            "tree-folder-components/ui",
+            "tree-file-components/ui/button.tsx",
+            "tree-file-components/login-form.tsx"
+        ]
+    },
+    "violations": []
+}

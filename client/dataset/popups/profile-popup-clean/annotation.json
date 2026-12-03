@@ -1,0 +1,46 @@
+{
+    "id": "popups-profile-popup-clean",
+    "category": "clean",
+    "componentType": "popup",
+    "source": "Field Stats (personal project), rewritten as a standalone component with its accessibility issues fixed",
+    "usageContext": "Profile menu popup opened from the user's avatar in the Field Stats app header. Shows a greeting, account actions, a theme toggle and login/logout.",
+    "files": {
+        "original": "dataset/popups/profile-popup-clean/ProfileMenu.original.tsx",
+        "working": "src/components/profile-popup-clean/ProfileMenu.tsx",
+        "stories": "src/components/profile-popup-clean/ProfileMenu.stories.tsx"
+    },
+    "storyTitle": "Popups/ProfileMenuClean",
+    "states": [
+        "ClosedSignedIn",
+        "OpenSignedIn",
+        "OpenSignedOut"
+    ],
+    "checks": [
+        "Closed_TriggerAccessible",
+        "Closed_MenuHidden",
+        "Open_KeyboardToggle",
+        "Open_EscapeCloses"
+    ],
+    "contract": {
+        "export": "ProfileMenu",
+        "props": [
+            "user",
+            "theme",
+            "onToggleTheme",
+            "onLogin",
+            "onLogout",
+            "avatarSrc"
+        ],
+        "testIds": [
+            "profile-trigger",
+            "profile-menu",
+            "profile-menu-heading",
+            "profile-notifications",
+            "profile-settings",
+            "profile-theme-toggle",
+            "profile-logout",
+            "profile-login"
+        ]
+    },
+    "violations": []
+}
