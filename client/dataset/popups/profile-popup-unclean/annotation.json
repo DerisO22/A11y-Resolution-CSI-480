@@ -1,0 +1,136 @@
+{
+    "id": "popups-profile-popup-unclean",
+    "category": "unclean",
+    "componentType": "popup",
+    "source": "Field Stats (personal project), rewritten as a standalone component",
+    "usageContext": "Profile menu popup opened from the user's avatar in the Field Stats app header. Shows a greeting, account actions, a theme toggle and login/logout.",
+    "files": {
+        "original": "dataset/popups/profile-popup-unclean/ProfileMenu.original.tsx",
+        "working": "src/components/profile-popup-unclean/ProfileMenu.tsx",
+        "stories": "src/components/profile-popup-unclean/ProfileMenu.stories.tsx"
+    },
+    "storyTitle": "Popups/ProfileMenu",
+    "states": [
+        "ClosedSignedIn",
+        "OpenSignedIn",
+        "OpenSignedOut"
+    ],
+    "checks": [
+        "Closed_TriggerAccessible",
+        "Closed_MenuHidden",
+        "Open_KeyboardToggle",
+        "Open_EscapeCloses"
+    ],
+    "contract": {
+        "export": "ProfileMenu",
+        "props": [
+            "user",
+            "theme",
+            "onToggleTheme",
+            "onLogin",
+            "onLogout",
+            "avatarSrc"
+        ],
+        "testIds": [
+            "profile-trigger",
+            "profile-menu",
+            "profile-menu-heading",
+            "profile-notifications",
+            "profile-settings",
+            "profile-theme-toggle",
+            "profile-logout",
+            "profile-login"
+        ]
+    },
+    "violations": [
+        {
+            "id": "V1",
+            "description": "Avatar image used as the menu trigger has no alt text.",
+            "wcag": [
+                "1.1.1"
+            ],
+            "axeRule": "image-alt",
+            "detectedBy": "axe",
+            "check": null,
+            "states": [
+                "ClosedSignedIn",
+                "OpenSignedIn",
+                "OpenSignedOut"
+            ]
+        },
+        {
+            "id": "V2",
+            "description": "Menu trigger is an <img> with onClick, so it can't be reached or operated with the keyboard.",
+            "wcag": [
+                "2.1.1"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Open_KeyboardToggle",
+            "states": [
+                "ClosedSignedIn",
+                "OpenSignedIn",
+                "OpenSignedOut"
+            ],
+            "note": "Closed_TriggerAccessible also reports that the trigger isn't focusable."
+        },
+        {
+            "id": "V3",
+            "description": "Menu trigger has no button role, no accessible name and no aria-expanded state.",
+            "wcag": [
+                "4.1.2"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Closed_TriggerAccessible",
+            "states": [
+                "ClosedSignedIn",
+                "OpenSignedIn",
+                "OpenSignedOut"
+            ]
+        },
+        {
+            "id": "V4",
+            "description": "Closed menu is hidden with opacity: 0, so its buttons stay focusable and exposed to screen readers while invisible.",
+            "wcag": [
+                "2.4.3"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Closed_MenuHidden",
+            "states": [
+                "ClosedSignedIn"
+            ],
+            "note": "Tab from the top of the page lands on the invisible Notifications button."
+        },
+        {
+            "id": "V5",
+            "description": "Escape doesn't close the open menu, and focus isn't returned to the trigger; it only closes on an outside click.",
+            "wcag": [
+                "2.1.1",
+                "2.4.3"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Open_EscapeCloses",
+            "states": [
+                "OpenSignedIn",
+                "OpenSignedOut"
+            ]
+        },
+        {
+            "id": "V6",
+            "description": "Menu item text #9aa0a6 on #ffffff (about 2.6:1).",
+            "wcag": [
+                "1.4.3"
+            ],
+            "axeRule": "color-contrast",
+            "detectedBy": "axe",
+            "check": null,
+            "states": [
+                "OpenSignedIn"
+            ],
+            "note": "Only reported while the menu is open; axe skips the transparent closed menu."
+        }
+    ]
+}
