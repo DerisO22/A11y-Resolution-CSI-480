@@ -52,7 +52,7 @@ export const promptModel = async (systemPrompt: string, userPrompt: string, mode
                 ],
                 options: {
                     temperature: 0,
-                    num_ctx: 16384, // Ollama silently drops anything past its small default context
+                    num_ctx: 16384,
                 },
             }),
         });
