@@ -131,7 +131,9 @@ export const A11yFix = async () => {
 
             if (!output.ok || output.code === null) {
                 console.error(`Iteration ${iteration}: model output couldn't be used (${output.error}). Stopping.`);
-                stopReason = "model_error";
+                
+                // A failed request (Ollama down, wrong tag) says nothing about the model, so the run isn't uploaded.
+                stopReason = output.errorKind === "request" ? "crashed" : "model_error";
                 break;
             }
 

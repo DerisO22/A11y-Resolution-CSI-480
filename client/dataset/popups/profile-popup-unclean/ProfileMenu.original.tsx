@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 
-const DEFAULT_AVATAR =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%231557b0'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%23ffffff'/%3E%3Cpath d='M7 34c2-7 8-10 13-10s11 3 13 10' fill='%23ffffff'/%3E%3C/svg%3E";
-
 export interface ProfileUser {
     username: string;
 }
@@ -22,7 +19,7 @@ export const ProfileMenu = ({
     onToggleTheme,
     onLogin,
     onLogout,
-    avatarSrc = DEFAULT_AVATAR,
+    avatarSrc = '/src/assets/profile_image.webp',
 }: ProfileMenuProps) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
