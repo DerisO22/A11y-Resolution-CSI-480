@@ -1,11 +1,13 @@
-import { and, inArray } from "drizzle-orm";
+import { and, asc, inArray } from "drizzle-orm";
 
 import { db } from "../db/client.js";
-import { iterations, runs, type RunRow } from "../db/schema.js";
+import { claims, findings, iterations, runs, type RunRow } from "../db/schema.js";
 import type { GroupField } from "../types/domain.js";
 import type { RunFilters } from "../validation/query.schema.js";
 import { buildRunFilter } from "./filters.js";
+import { rebuildPayload } from "./rebuildPayload.js";
 import { withCost } from "./runs.service.js";
+import { scoreRun } from "./scoring.service.js";
 
 const sum = (values: number[]): number => {
     return values.reduce((total, value) => total + value, 0);
@@ -53,6 +55,10 @@ const summarizeGroup = (groupBy: GroupField[], rows: RunRow[]) => {
         fixRate: average(rows.map((row) => row.fixRate).filter((rate): rate is number => rate !== null)),
         pooledFixRate: ratio(sum(rows.map((row) => row.fixedIssueCount)), sum(rows.map((row) => row.baselineIssueCount))),
         newIssues: sum(rows.map((row) => row.newIssueCount)),
+        // Runs whose component stopped rendering are left out: a blank component reports almost nothing.
+        avgRemainingIssues: average(
+            rows.filter((row) => row.errorType !== "render_error").map((row) => row.finalIssueCount),
+        ),
 
         // Hallucination rate: pooled over every verifiable "fixed" claim in the group.
         hallucinationRate: ratio(hallucinated, verified + hallucinated),
@@ -96,6 +102,65 @@ export const getSummary = async (groupBy: GroupField[], filters: RunFilters): Pr
     return [...groups.values()]
         .map((groupedRows) => summarizeGroup(groupBy, groupedRows))
         .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+};
+
+export type IterationSummary = GroupSummary & { iteration: number };
+
+/**
+ * The same metrics as getSummary, measured after each iteration (0 = baseline, before any attempt).
+ * Each run is re-scored as if it had stopped after k iterations, using the same scoreRun as ingest,
+ * so one N=3 run also gives its N=1 and N=2 results. A run that stopped early keeps its final
+ * state for the later iterations. Time is the sum of the stages up to k.
+ */
+export const getMetricsByIteration = async (groupBy: GroupField[], filters: RunFilters): Promise<IterationSummary[]> => {
+    const storedRuns = await db.query.runs.findMany({
+        where: buildRunFilter(filters),
+        with: {
+            iterations: {
+                orderBy: [asc(iterations.iteration)],
+                with: {
+                    findings: { orderBy: [asc(findings.id)] },
+                    claims: { orderBy: [asc(claims.id)] },
+                },
+            },
+        },
+    });
+
+    const entries: Array<{ iteration: number; row: RunRow }> = [];
+
+    for (const storedRun of storedRuns) {
+        const payload = rebuildPayload(storedRun);
+        const { iterations: _iterations, ...runColumns } = storedRun;
+
+        for (let iteration = 0; iteration <= storedRun.maxIterations; iteration++) {
+            const { summary } = scoreRun({ ...payload, iterations: payload.iterations.slice(0, iteration) });
+            const totalDurationMs = summary.baselineScanMs + summary.modelMs + summary.applyMs + summary.rescanMs;
+
+            entries.push({ iteration, row: { ...runColumns, ...summary, totalDurationMs } });
+        }
+    }
+
+    const groups = groupRows(entries, (entry) => {
+        return [...groupBy.map((field) => String(entry.row[field])), entry.iteration].join("|");
+    });
+
+    return [...groups.values()]
+        .map((groupEntries) => {
+            return {
+                ...summarizeGroup(
+                    groupBy,
+                    groupEntries.map((entry) => entry.row),
+                ),
+                iteration: groupEntries[0].iteration,
+            };
+        })
+        .sort((a, b) => {
+            const groupOrder = groupBy
+                .map((field) => String(a[field as keyof typeof a]).localeCompare(String(b[field as keyof typeof b])))
+                .find((order) => order !== 0);
+
+            return groupOrder ?? a.iteration - b.iteration;
+        });
 };
 
 export interface IterationPoint {
@@ -215,6 +280,7 @@ export const getFilterOptions = async () => {
             annotationId: runs.annotationId,
             componentType: runs.componentType,
             provider: runs.provider,
+            maxIterations: runs.maxIterations,
         })
         .from(runs);
 
@@ -228,5 +294,6 @@ export const getFilterOptions = async () => {
         annotationIds: distinct(rows.map((row) => row.annotationId)),
         componentTypes: distinct(rows.map((row) => row.componentType)),
         providers: distinct(rows.map((row) => row.provider)),
+        maxIterations: [...new Set(rows.map((row) => row.maxIterations))].sort((a, b) => a - b),
     };
 };

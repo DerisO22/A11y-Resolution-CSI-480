@@ -30,5 +30,9 @@ export const buildRunFilter = (filters: RunFilters): SQL | undefined => {
         conditions.push(eq(runs.provider, filters.provider));
     }
 
+    if (filters.maxIterations) {
+        conditions.push(eq(runs.maxIterations, filters.maxIterations));
+    }
+
     return and(...conditions);
 };

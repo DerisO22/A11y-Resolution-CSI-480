@@ -3,7 +3,13 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { closeDatabase, migrateDatabase } from "../db/client.js";
-import { getFilterOptions, getIterationCurve, getSummary, getUnresolvedIssues } from "../services/metrics.service.js";
+import {
+    getFilterOptions,
+    getIterationCurve,
+    getMetricsByIteration,
+    getSummary,
+    getUnresolvedIssues,
+} from "../services/metrics.service.js";
 import { listRuns } from "../services/runs.service.js";
 
 /**
@@ -27,6 +33,8 @@ const exportStatic = async () => {
         "summary-by-model-prompt-type.json": await getSummary(["model", "promptType"], {}),
         "summary-by-component-model.json": await getSummary(["annotationId", "model"], {}),
         "summary-by-category-model.json": await getSummary(["category", "model"], {}),
+        "by-iteration-model-prompt-type.json": await getMetricsByIteration(["model", "promptType"], {}),
+        "by-iteration-category-model-prompt-type.json": await getMetricsByIteration(["category", "model", "promptType"], {}),
         "iterations.json": await getIterationCurve({}),
         "unresolved.json": await getUnresolvedIssues({}),
     };

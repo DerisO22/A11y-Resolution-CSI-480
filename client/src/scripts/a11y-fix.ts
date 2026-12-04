@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
+import { DEFAULT_ITERATIONS, resolveModelTag } from "../consts/models";
 import { CODE_ONLY_SYSTEM_PROMPT, GUIDED_SYSTEM_PROMPT } from "../consts/prompts";
 import type { IterationRecord, RunRecord, StopReason } from "../types/metrics";
 import type { IterationScan } from "../types/runner";
@@ -15,11 +16,6 @@ import { outputScanOverview } from "./runner/outputScans";
 import { scanStoryForIteration } from "./runner/scanStoryForIteration";
 import { toScanSummary } from "./runner/summarizeScan";
 import { saveRunRecord } from "./saveTestData";
-
-const OLLAMA_MODELS: Record<string, string> = {
-    deepseek: "deepseek-r1:8b",
-    llama: "llama3.1:8b",
-};
 
 // Every model goes through Ollama for now. Set this per model once the OpenAI/Claude calls exist.
 const PROVIDER = "ollama";
@@ -73,9 +69,9 @@ export const A11yFix = async () => {
     const promptType = testOptions.type ?? "code-only";
     const runId = `${safeModel}-${promptType}-${timestamp}`;
     const runDir = path.join("results", annotation.id, runId);
-    const modelTag = OLLAMA_MODELS[testOptions.model] ?? testOptions.model;
+    const modelTag = resolveModelTag(testOptions.model);
     const isGuided = promptType === "guided";
-    const maxIterations = testOptions.repeatNumber ?? 1;
+    const maxIterations = testOptions.repeatNumber ?? DEFAULT_ITERATIONS;
 
     const workingPath = path.resolve(annotation.files.working);
     const filePaths = { editablePath: annotation.files.working, originalPath: annotation.files.original };
@@ -131,7 +127,6 @@ export const A11yFix = async () => {
 
             if (!output.ok || output.code === null) {
                 console.error(`Iteration ${iteration}: model output couldn't be used (${output.error}). Stopping.`);
-                
                 // A failed request (Ollama down, wrong tag) says nothing about the model, so the run isn't uploaded.
                 stopReason = output.errorKind === "request" ? "crashed" : "model_error";
                 break;
