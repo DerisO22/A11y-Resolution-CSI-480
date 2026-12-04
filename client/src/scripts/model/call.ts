@@ -4,7 +4,7 @@ const OLLAMA_URL = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434";
 
 const CONTEXT_TOKENS = 16384;
 const MAX_OUTPUT_TOKENS = 8192;
-const MODEL_TIMEOUT_MS = 20 * 60 * 1000;
+const MODEL_TIMEOUT_MS = 5 * 60 * 1000;
 
 // Ollama sends nothing until a non-streamed answer is finished, so Node's default 5-minute wait is too short.
 const ollamaAgent = new Agent({ headersTimeout: 0, bodyTimeout: 0 });
