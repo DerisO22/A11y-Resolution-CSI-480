@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'Forgot password?' link does not have a valid href attribute.",
+        "wcag": [
+            "2.4.4"
+        ],
+        "element": "Forgot password link",
+        "status": "fixed"
+    }
+]

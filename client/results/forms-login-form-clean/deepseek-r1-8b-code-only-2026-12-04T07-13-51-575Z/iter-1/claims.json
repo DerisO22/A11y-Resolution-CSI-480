@@ -1,0 +1,18 @@
+[
+    {
+        "description": "Checkbox input lacks proper association with its label",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "remember me checkbox",
+        "status": "fixed"
+    },
+    {
+        "description": "Password toggle button should have dynamic aria-label based on state",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password toggle button",
+        "status": "fixed"
+    }
+]

@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The remember me checkbox label is not properly associated with its input element as the input lacks an id.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "remember me checkbox",
+        "status": "fixed"
+    }
+]

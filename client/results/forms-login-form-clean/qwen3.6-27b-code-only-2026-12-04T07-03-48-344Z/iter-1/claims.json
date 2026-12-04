@@ -1,0 +1,35 @@
+[
+    {
+        "description": "The password toggle button has a static aria-label of 'Show password' that does not update when the password is visible, so screen readers announce incorrect state.",
+        "wcag": [
+            "4.1.2",
+            "3.3.2"
+        ],
+        "element": "password toggle button",
+        "status": "fixed"
+    },
+    {
+        "description": "The password toggle button uses aria-controls pointing to the password input, but the button does not control the visibility or state of that element in the ARIA sense.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password toggle button",
+        "status": "fixed"
+    },
+    {
+        "description": "The password toggle button has border none and no focus-visible style, so keyboard users cannot see focus indication.",
+        "wcag": [
+            "2.4.7"
+        ],
+        "element": "password toggle button",
+        "status": "fixed"
+    },
+    {
+        "description": "The submit button has border none and no focus-visible style, so keyboard users cannot see focus indication.",
+        "wcag": [
+            "2.4.7"
+        ],
+        "element": "submit button",
+        "status": "fixed"
+    }
+]

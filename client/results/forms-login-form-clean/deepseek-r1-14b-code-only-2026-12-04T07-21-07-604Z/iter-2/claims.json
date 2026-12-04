@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The form has the noValidate attribute which prevents browser default validation, potentially hiding important validation feedback for users.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "form element",
+        "status": "fixed"
+    }
+]

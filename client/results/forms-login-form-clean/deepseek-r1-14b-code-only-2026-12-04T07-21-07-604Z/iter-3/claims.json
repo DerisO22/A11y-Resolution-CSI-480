@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'Forgot password?' link has an href attribute pointing to a non-existent element, causing accessibility issues.",
+        "wcag": [
+            "2.4.4"
+        ],
+        "element": "anchor link",
+        "status": "fixed"
+    }
+]

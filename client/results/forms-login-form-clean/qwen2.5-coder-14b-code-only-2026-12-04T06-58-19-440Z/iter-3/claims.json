@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'Forgot password?' link does not have a clear role and should be an anchor element with an href attribute.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Forgot password? link",
+        "status": "fixed"
+    }
+]

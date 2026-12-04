@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'Forgot password?' link does not have a meaningful role or accessible name.",
+        "wcag": [
+            "2.4.4"
+        ],
+        "element": "Forgot password link",
+        "status": "fixed"
+    }
+]

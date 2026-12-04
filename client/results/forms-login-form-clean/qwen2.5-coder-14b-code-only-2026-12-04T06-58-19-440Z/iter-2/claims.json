@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'Forgot password?' link does not have a clear role or purpose for screen readers.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Forgot password? link",
+        "status": "fixed"
+    }
+]
