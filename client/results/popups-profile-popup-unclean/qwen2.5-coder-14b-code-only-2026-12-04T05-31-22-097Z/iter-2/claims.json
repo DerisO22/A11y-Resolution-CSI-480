@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The profile menu button does not have a name or label that describes its purpose.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed"
+    }
+]

@@ -1,0 +1,11 @@
+[
+    {
+        "description": "Folder nodes lack keyboard interaction support, making them inaccessible to keyboard users.",
+        "wcag": [
+            "1.3.1",
+            "2.1.1"
+        ],
+        "element": "folder nodes",
+        "status": "fixed"
+    }
+]

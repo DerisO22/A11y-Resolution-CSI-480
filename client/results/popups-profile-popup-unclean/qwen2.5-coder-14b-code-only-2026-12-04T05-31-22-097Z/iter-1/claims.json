@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The profile menu is not keyboard accessible. Users cannot open the menu using the keyboard.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed"
+    }
+]

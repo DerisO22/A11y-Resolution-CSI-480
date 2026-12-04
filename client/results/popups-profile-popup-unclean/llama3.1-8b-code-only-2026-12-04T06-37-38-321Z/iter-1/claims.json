@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'profile-trigger' button does not have a clear and consistent label.",
+        "wcag": [
+            "2.5.3"
+        ],
+        "element": "profile-trigger button",
+        "status": "fixed"
+    }
+]

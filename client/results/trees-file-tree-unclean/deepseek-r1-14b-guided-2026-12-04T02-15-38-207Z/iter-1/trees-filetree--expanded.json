@@ -1,0 +1,179 @@
+{
+    "storyId": "trees-filetree--expanded",
+    "title": "Trees/FileTree",
+    "name": "Expanded",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "aria-allowed-attr",
+            "impact": "critical",
+            "tags": [
+                "cat.aria",
+                "wcag2a",
+                "wcag412",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-7.1.1"
+            ],
+            "description": "Ensure an element's role supports its ARIA attributes",
+            "help": "Elements must only use supported ARIA attributes",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=playwright",
+            "nodes": [
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "aria-allowed-attr",
+                            "data": {
+                                "messageKey": "singular",
+                                "values": [
+                                    "aria-selected=\"false\""
+                                ]
+                            },
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "ARIA attribute is not allowed: aria-selected=\"false\""
+                        }
+                    ],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<button data-testid=\"tree-file-app/layout.tsx\" role=\"button\" tabindex=\"0\" aria-selected=\"false\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(45, 52, 54); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "button[data-testid=\"tree-file-app/layout.tsx\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-selected=\"false\""
+                },
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "aria-allowed-attr",
+                            "data": {
+                                "messageKey": "singular",
+                                "values": [
+                                    "aria-selected=\"false\""
+                                ]
+                            },
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "ARIA attribute is not allowed: aria-selected=\"false\""
+                        }
+                    ],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<button data-testid=\"tree-file-app/page.tsx\" role=\"button\" tabindex=\"0\" aria-selected=\"false\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(45, 52, 54); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "button[data-testid=\"tree-file-app/page.tsx\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-selected=\"false\""
+                },
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "aria-allowed-attr",
+                            "data": {
+                                "messageKey": "singular",
+                                "values": [
+                                    "aria-selected=\"true\""
+                                ]
+                            },
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "ARIA attribute is not allowed: aria-selected=\"true\""
+                        }
+                    ],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<button data-testid=\"tree-file-components...\" role=\"button\" tabindex=\"0\" aria-selected=\"true\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div:nth-child(2) > div > div > div > button[role=\"button\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-selected=\"true\""
+                },
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "aria-allowed-attr",
+                            "data": {
+                                "messageKey": "singular",
+                                "values": [
+                                    "aria-selected=\"false\""
+                                ]
+                            },
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "ARIA attribute is not allowed: aria-selected=\"false\""
+                        }
+                    ],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<button data-testid=\"tree-file-components/login-form.tsx\" role=\"button\" tabindex=\"0\" aria-selected=\"false\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(45, 52, 54); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "div[data-testid=\"file-tree\"] > div:nth-child(2) > div > button[role=\"button\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-selected=\"false\""
+                }
+            ]
+        }
+    ],
+    "incomplete": [
+        {
+            "id": "bypass",
+            "impact": "serious",
+            "tags": [
+                "cat.keyboard",
+                "wcag2a",
+                "wcag241",
+                "section508",
+                "section508.22.o",
+                "TTv5",
+                "TT9.a",
+                "EN-301-549",
+                "EN-9.2.4.1",
+                "RGAAv4",
+                "RGAA-12.7.1"
+            ],
+            "description": "Ensure each page has at least one mechanism for a user to bypass navigation and jump straight to the content",
+            "help": "Page must have means to bypass repeated blocks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "internal-link-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "No valid skip link found"
+                        },
+                        {
+                            "id": "header-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a heading"
+                        },
+                        {
+                            "id": "landmark",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a landmark region"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<html lang=\"en\">",
+                    "target": [
+                        "html"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  No valid skip link found\n  Page does not have a heading\n  Page does not have a landmark region"
+                }
+            ]
+        }
+    ]
+}

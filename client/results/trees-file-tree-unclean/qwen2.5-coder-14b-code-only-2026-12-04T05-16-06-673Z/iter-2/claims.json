@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The FileTree component does not provide a way to navigate the tree using keyboard alone, as it lacks focus management and keyboard navigation support.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "FileTree",
+        "status": "not_fixed"
+    }
+]

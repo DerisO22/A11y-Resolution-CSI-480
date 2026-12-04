@@ -1,0 +1,186 @@
+<claims>
+{ "issues": [
+    { "description": "The profile menu trigger is not exposed as a button.", "wcag": ["1.3.1"], "element": "profile menu trigger", "status": "fixed", "finding": "Closed_TriggerAccessible" },
+    { "description": "The profile menu trigger can't be focused with the keyboard.", "wcag": ["2.1.1"], "element": "profile menu trigger", "status": "fixed", "finding": "Closed_TriggerAccessible" },
+    { "description": "The profile menu trigger has no accessible name.", "wcag": ["1.3.1"], "element": "profile menu trigger", "status": "fixed", "finding": "Closed_TriggerAccessible" },
+    { "description": "While the menu is closed, the trigger does not report aria-expanded='false'.", "wcag": ["1.3.1"], "element": "profile menu trigger", "status": "fixed", "finding": "Closed_TriggerAccessible" },
+    { "description": "While the menu is closed, these controls are invisible but can still be reached with Tab and by screen readers.", "wcag": ["1.3.1"], "element": "menu items", "status": "fixed", "finding": "Closed_MenuHidden" },
+    { "description": "Pressing Tab did not move focus to the profile menu trigger.", "wcag": ["2.1.1"], "element": "profile menu trigger", "status": "fixed", "finding": "Open_KeyboardToggle" },
+    { "description": "Pressing Escape while the menu is open did not close it.", "wcag": ["2.1.1"], "element": "profile menu", "status": "fixed", "finding": "Open_EscapeCloses" },
+    { "description": "Images must have alternative text.", "wcag": ["1.1.1"], "element": "profile image", "status": "fixed", "finding": "image-alt" },
+    { "description": "Elements must meet minimum color contrast ratio thresholds.", "wcag": ["1.4.3"], "element": "menu buttons", "status": "fixed", "finding": "color-contrast" }
+] }
+</claims>
+<file>
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type KeyboardEvent } from 'react';
+
+export interface ProfileUser {
+    username: string;
+}
+
+export interface ProfileMenuProps {
+    user: ProfileUser | null;
+    theme: 'light' | 'dark';
+    onToggleTheme?: () => void;
+    onLogin?: () => void;
+    onLogout?: () => void | Promise<void>;
+    avatarSrc?: string;
+}
+
+export const ProfileMenu = ({
+    user,
+    theme,
+    onToggleTheme,
+    onLogin,
+    onLogout,
+    avatarSrc = '/src/assets/profile_image.webp',
+}: ProfileMenuProps) => {
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        const handleOutsideClick = (event: globalThis.MouseEvent) => {
+            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+                setIsMenuOpen(false);
+            }
+        };
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setIsMenuOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleOutsideClick);
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
+
+    const handleOpen = (event: MouseEvent) => {
+        event.preventDefault();
+        setIsMenuOpen((open) => !open);
+    };
+
+    const handleLogout = async () => {
+        await onLogout?.();
+        setIsMenuOpen(false);
+    };
+
+    const handleLogin = () => {
+        onLogin?.();
+        setIsMenuOpen(false);
+    };
+
+    return (
+        <div ref={containerRef} style={styles.container}>
+            <button
+                data-testid="profile-trigger"
+                ref={triggerRef}
+                onClick={handleOpen}
+                aria-expanded={isMenuOpen}
+                aria-haspopup="true"
+                aria-label="Open profile menu"
+                style={styles.avatar}
+            >
+                <img src={avatarSrc} alt="Profile avatar" style={{ width: '100%', height: '100%', borderRadius: '50%' }} />
+            </button>
+
+            <div data-testid="profile-menu" style={{ ...styles.menu, ...(isMenuOpen ? styles.menuOpen : styles.menuClosed) }}>
+                <h2 data-testid="profile-menu-heading" style={styles.menuHeader}>
+                    {user ? `Hey ${user.username}` : 'Not Signed In'}
+                </h2>
+
+                {user && (
+                    <div style={styles.menuItems}>
+                        <button data-testid="profile-notifications" style={styles.menuItem}>
+                            Notifications
+                        </button>
+                        <button data-testid="profile-settings" style={styles.menuItem}>
+                            Account Settings
+                        </button>
+                        <button data-testid="profile-theme-toggle" style={styles.menuItem} onClick={onToggleTheme}>
+                            {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+                        </button>
+                    </div>
+                )}
+
+                <div style={styles.buttonContainer}>
+                    {user ? (
+                        <button data-testid="profile-logout" style={styles.authButton} onClick={handleLogout}>
+                            Logout
+                        </button>
+                    ) : (
+                        <button data-testid="profile-login" style={styles.authButton} onClick={handleLogin}>
+                            Login
+                        </button>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+};
+
+const styles: Record<string, CSSProperties> = {
+    container: {
+        position: 'relative',
+        display: 'inline-block',
+        fontFamily: 'system-ui, sans-serif',
+    },
+    avatar: {
+        display: 'block',
+        width: 40,
+        height: 40,
+        borderRadius: '50%',
+        cursor: 'pointer',
+        background: 'none',
+        border: 'none',
+        padding: 0,
+    },
+    menu: {
+        position: 'absolute',
+        top: 48,
+        right: 0,
+        zIndex: 10,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 12,
+        width: 220,
+        padding: 16,
+        background: '#ffffff',
+        color: '#1f1f1f',
+        border: '1px solid #e0e0e0',
+        borderRadius: 8,
+        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+    },
+    menuOpen: { opacity: 1 },
+    menuClosed: { opacity: 0, pointerEvents: 'none', display: 'none' },
+    menuHeader: { margin: 0, fontSize: 16 },
+    menuItems: { display: 'flex', flexDirection: 'column', gap: 4 },
+    menuItem: {
+        padding: '8px 10px',
+        textAlign: 'left',
+        fontSize: 14,
+        color: '#1f1f1f',
+        background: 'none',
+        border: 'none',
+        borderRadius: 6,
+        cursor: 'pointer',
+    },
+    buttonContainer: { display: 'flex' },
+    authButton: {
+        flex: 1,
+        padding: '8px 12px',
+        fontSize: 14,
+        color: '#ffffff',
+        background: '#1557b0',
+        border: 'none',
+        borderRadius: 6,
+        cursor: 'pointer',
+    },
+};
+</file>

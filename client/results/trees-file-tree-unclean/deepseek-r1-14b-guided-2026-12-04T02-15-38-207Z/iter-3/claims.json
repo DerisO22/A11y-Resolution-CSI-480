@@ -1,0 +1,29 @@
+[
+    {
+        "description": "ARIA attributes aria-selected and aria-expanded were incorrectly used on button elements.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "button elements in FileTreeNode",
+        "status": "fixed",
+        "finding": "aria-allowed-attr"
+    },
+    {
+        "description": "ARIA hidden element was focusable.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "div element with aria-hidden=true",
+        "status": "fixed",
+        "finding": "aria-hidden-focus"
+    },
+    {
+        "description": "Keyboard navigation did not properly toggle folder expansion.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "folder toggle button",
+        "status": "fixed",
+        "finding": "Expanded_KeyboardNavigation"
+    }
+]

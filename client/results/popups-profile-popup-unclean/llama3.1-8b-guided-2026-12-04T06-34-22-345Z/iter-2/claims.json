@@ -1,0 +1,29 @@
+[
+    {
+        "description": "The button elements in the menu have insufficient color contrast.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "menu buttons",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "The menu is not closable with the Escape key.",
+        "wcag": [
+            "2.1.2"
+        ],
+        "element": "menu",
+        "status": "fixed",
+        "finding": "Default_EscapeCloses"
+    },
+    {
+        "description": "The menu controls are invisible but can still be reached with Tab and by screen readers when the menu is closed.",
+        "wcag": [
+            "2.4.3"
+        ],
+        "element": "menu controls",
+        "status": "fixed",
+        "finding": "Closed_MenuHidden"
+    }
+]

@@ -1,0 +1,55 @@
+[
+    {
+        "description": "ARIA hidden element must not be focusable or contain focusable elements",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "label element with aria-hidden=true",
+        "status": "fixed",
+        "finding": "aria-hidden-focus"
+    },
+    {
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "Forgot password link",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Form elements must have labels",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "Email and password fields lack programmatic labels",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "email and password inputs",
+        "status": "fixed"
+    },
+    {
+        "description": "Password toggle does not handle Space key properly",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "PasswordToggleKeyboard"
+    },
+    {
+        "description": "Focus does not move to first invalid field after invalid submission",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "form submission handling",
+        "status": "fixed",
+        "finding": "FocusFirstError"
+    }
+]

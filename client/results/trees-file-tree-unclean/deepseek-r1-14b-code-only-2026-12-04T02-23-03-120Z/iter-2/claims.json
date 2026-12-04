@@ -1,0 +1,18 @@
+[
+    {
+        "description": "Folder children are not accessible when collapsed, affecting screen reader users.",
+        "wcag": [
+            "2.2.1"
+        ],
+        "element": "folder children",
+        "status": "fixed"
+    },
+    {
+        "description": "File nodes lack keyboard interaction, making them inaccessible via keyboard navigation.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "file nodes",
+        "status": "fixed"
+    }
+]

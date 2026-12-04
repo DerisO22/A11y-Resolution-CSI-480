@@ -1,0 +1,60 @@
+[
+    {
+        "description": "The color contrast between the text and background of the folder and file elements is insufficient.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "folder and file elements",
+        "status": "fixed"
+    },
+    {
+        "description": "The svg elements inside the folder and file elements lack alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "svg elements inside folder and file elements",
+        "status": "fixed"
+    },
+    {
+        "description": "The folder toggles are not exposed as buttons.",
+        "wcag": null,
+        "element": "folder toggles",
+        "status": "fixed"
+    },
+    {
+        "description": "The folder toggles can't be focused with the keyboard.",
+        "wcag": null,
+        "element": "folder toggles",
+        "status": "fixed"
+    },
+    {
+        "description": "The open folders don't report aria-expanded=\"true\".",
+        "wcag": null,
+        "element": "open folders",
+        "status": "fixed"
+    },
+    {
+        "description": "After collapsing the 'components' folder, its toggle doesn't report aria-expanded=\"false\".",
+        "wcag": null,
+        "element": "components folder toggle",
+        "status": "fixed"
+    },
+    {
+        "description": "After collapsing the 'components' folder, its contents are invisible but still exposed to screen readers.",
+        "wcag": null,
+        "element": "components folder contents",
+        "status": "fixed"
+    },
+    {
+        "description": "Pressing Tab did not move focus to the first folder toggle ('app').",
+        "wcag": null,
+        "element": "app folder toggle",
+        "status": "fixed"
+    },
+    {
+        "description": "The selected file ('page.tsx') is only highlighted visually; it doesn't expose aria-current or aria-selected.",
+        "wcag": null,
+        "element": "selected file",
+        "status": "fixed"
+    }
+]

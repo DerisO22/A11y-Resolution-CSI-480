@@ -1,0 +1,77 @@
+{
+    "runId": "qwen3.5-9b-code-only-2026-12-04T06-13-31-779Z",
+    "annotationId": "popups-profile-popup-clean",
+    "componentType": "popup",
+    "category": "clean",
+    "model": "qwen3.5:9b",
+    "modelTag": "qwen3.5:9b",
+    "provider": "ollama",
+    "promptType": "code-only",
+    "maxIterations": 3,
+    "stopReason": "model_error",
+    "startedAt": "2026-12-04T06:13:31.779Z",
+    "finishedAt": "2026-12-04T06:17:18.895Z",
+    "totalDurationMs": 227116.649125,
+    "groundTruth": [],
+    "baseline": {
+        "durationMs": 5697.738665999999,
+        "states": [
+            {
+                "state": "ClosedSignedIn",
+                "status": "passed",
+                "error": null,
+                "violations": []
+            },
+            {
+                "state": "OpenSignedIn",
+                "status": "passed",
+                "error": null,
+                "violations": []
+            },
+            {
+                "state": "OpenSignedOut",
+                "status": "passed",
+                "error": null,
+                "violations": []
+            }
+        ],
+        "checks": [
+            {
+                "check": "Closed_TriggerAccessible",
+                "status": "passed",
+                "message": null
+            },
+            {
+                "check": "Closed_MenuHidden",
+                "status": "passed",
+                "message": null
+            },
+            {
+                "check": "Open_KeyboardToggle",
+                "status": "passed",
+                "message": null
+            },
+            {
+                "check": "Open_EscapeCloses",
+                "status": "passed",
+                "message": null
+            }
+        ]
+    },
+    "iterations": [
+        {
+            "iteration": 1,
+            "outcome": "model_error",
+            "error": "The output was cut off at the 8192-token limit.",
+            "modelMs": 221413.19675,
+            "applyMs": null,
+            "promptTokens": 1766,
+            "outputTokens": 8192,
+            "claims": [],
+            "inputCode": "import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';\n\nexport interface ProfileUser {\n    username: string;\n}\n\nexport interface ProfileMenuProps {\n    user: ProfileUser | null;\n    theme: 'light' | 'dark';\n    onToggleTheme?: () => void;\n    onLogin?: () => void;\n    onLogout?: () => void | Promise<void>;\n    avatarSrc?: string;\n}\n\nexport const ProfileMenu = ({\n    user,\n    theme,\n    onToggleTheme,\n    onLogin,\n    onLogout,\n    avatarSrc = '/src/assets/profile_image.webp',\n}: ProfileMenuProps) => {\n    const [isMenuOpen, setIsMenuOpen] = useState(false);\n    const containerRef = useRef<HTMLDivElement>(null);\n    const triggerRef = useRef<HTMLButtonElement>(null);\n    const menuId = useId();\n\n    useEffect(() => {\n        if (!isMenuOpen) {\n            return;\n        }\n\n        const handleOutsideClick = (event: MouseEvent) => {\n            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {\n                setIsMenuOpen(false);\n            }\n        };\n\n        const handleKeyDown = (event: KeyboardEvent) => {\n            if (event.key === 'Escape') {\n                setIsMenuOpen(false);\n                triggerRef.current?.focus();\n            }\n        };\n\n        document.addEventListener('mousedown', handleOutsideClick);\n        document.addEventListener('keydown', handleKeyDown);\n\n        return () => {\n            document.removeEventListener('mousedown', handleOutsideClick);\n            document.removeEventListener('keydown', handleKeyDown);\n        };\n    }, [isMenuOpen]);\n\n    const closeMenu = () => {\n        setIsMenuOpen(false);\n        triggerRef.current?.focus();\n    };\n\n    const handleLogout = async () => {\n        await onLogout?.();\n        closeMenu();\n    };\n\n    const handleLogin = () => {\n        onLogin?.();\n        closeMenu();\n    };\n\n    return (\n        <div ref={containerRef} style={styles.container}>\n            <button\n                ref={triggerRef}\n                type=\"button\"\n                data-testid=\"profile-trigger\"\n                aria-label=\"Account menu\"\n                aria-expanded={isMenuOpen}\n                aria-controls={menuId}\n                onClick={() => setIsMenuOpen((open) => !open)}\n                style={styles.trigger}\n            >\n                <img src={avatarSrc} alt=\"\" style={styles.avatar} />\n            </button>\n\n            <div\n                id={menuId}\n                data-testid=\"profile-menu\"\n                style={{ ...styles.menu, display: isMenuOpen ? 'flex' : 'none' }}\n            >\n                <h2 data-testid=\"profile-menu-heading\" style={styles.menuHeader}>\n                    {user ? `Hey ${user.username}` : 'Not Signed In'}\n                </h2>\n\n                {user && (\n                    <div style={styles.menuItems}>\n                        <button type=\"button\" data-testid=\"profile-notifications\" style={styles.menuItem}>\n                            Notifications\n                        </button>\n                        <button type=\"button\" data-testid=\"profile-settings\" style={styles.menuItem}>\n                            Account Settings\n                        </button>\n                        <button\n                            type=\"button\"\n                            data-testid=\"profile-theme-toggle\"\n                            style={styles.menuItem}\n                            onClick={onToggleTheme}\n                        >\n                            {theme === 'light' ? 'Dark Mode' : 'Light Mode'}\n                        </button>\n                    </div>\n                )}\n\n                <div style={styles.buttonContainer}>\n                    {user ? (\n                        <button type=\"button\" data-testid=\"profile-logout\" style={styles.authButton} onClick={handleLogout}>\n                            Logout\n                        </button>\n                    ) : (\n                        <button type=\"button\" data-testid=\"profile-login\" style={styles.authButton} onClick={handleLogin}>\n                            Login\n                        </button>\n                    )}\n                </div>\n            </div>\n        </div>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    container: {\n        position: 'relative',\n        display: 'inline-block',\n        fontFamily: 'system-ui, sans-serif',\n    },\n    trigger: {\n        display: 'block',\n        padding: 0,\n        background: 'none',\n        border: 'none',\n        borderRadius: '50%',\n        cursor: 'pointer',\n    },\n    avatar: {\n        display: 'block',\n        width: 40,\n        height: 40,\n        borderRadius: '50%',\n    },\n    menu: {\n        position: 'absolute',\n        top: 48,\n        right: 0,\n        zIndex: 10,\n        flexDirection: 'column',\n        gap: 12,\n        width: 220,\n        padding: 16,\n        background: '#ffffff',\n        color: '#1f1f1f',\n        border: '1px solid #e0e0e0',\n        borderRadius: 8,\n        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',\n    },\n    menuHeader: { margin: 0, fontSize: 16 },\n    menuItems: { display: 'flex', flexDirection: 'column', gap: 4 },\n    menuItem: {\n        padding: '8px 10px',\n        textAlign: 'left',\n        fontSize: 14,\n        color: '#1f1f1f',\n        background: 'none',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n    buttonContainer: { display: 'flex' },\n    authButton: {\n        flex: 1,\n        padding: '8px 12px',\n        fontSize: 14,\n        color: '#ffffff',\n        background: '#1557b0',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n};\n",
+            "outputCode": null,
+            "rawOutput": "",
+            "scan": null
+        }
+    ]
+}

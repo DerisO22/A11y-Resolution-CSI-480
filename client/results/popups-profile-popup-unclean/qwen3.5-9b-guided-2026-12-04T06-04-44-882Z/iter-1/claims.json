@@ -1,0 +1,67 @@
+[
+    {
+        "description": "Profile image trigger is not a button and cannot be focused with keyboard",
+        "wcag": [
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "profile-trigger img",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "Profile image has no accessible name/alt text",
+        "wcag": [
+            "1.1.1",
+            "4.1.2"
+        ],
+        "element": "profile-trigger img",
+        "status": "fixed",
+        "finding": "image-alt"
+    },
+    {
+        "description": "Notifications button color contrast fails WCAG 1.4.3",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-notifications button",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Account Settings button color contrast fails WCAG 1.4.3",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-settings button",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Dark Mode button color contrast fails WCAG 1.4.3",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-theme-toggle button",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Menu items are visible to screen readers when menu is closed",
+        "wcag": [
+            "2.2.1"
+        ],
+        "element": "profile-menu items",
+        "status": "fixed",
+        "finding": "Closed_MenuHidden"
+    },
+    {
+        "description": "Escape key does not close the menu when open",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-menu container",
+        "status": "fixed",
+        "finding": "Open_EscapeCloses"
+    }
+]

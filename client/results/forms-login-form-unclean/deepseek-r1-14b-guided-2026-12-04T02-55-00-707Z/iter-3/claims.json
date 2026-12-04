@@ -1,0 +1,29 @@
+[
+    {
+        "description": "Email input lacks an associated label, violating WCAG 4.1.2.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "email input",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "Password input's toggle button does not handle Space key correctly, violating keyboard accessibility.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "Default_PasswordToggleKeyboard"
+    },
+    {
+        "description": "Focus is not moving to the first invalid field after form submission, violating error handling requirements.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "form submission handling",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked, SubmittedInvalid_FocusFirstError"
+    }
+]

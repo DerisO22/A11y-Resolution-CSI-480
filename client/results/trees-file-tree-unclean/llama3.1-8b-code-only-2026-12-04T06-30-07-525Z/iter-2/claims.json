@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'FileTree' component does not provide a way to navigate to the root folder when it is not the default selected folder.",
+        "wcag": [
+            "2.4.1"
+        ],
+        "element": "root folder link",
+        "status": "fixed"
+    }
+]

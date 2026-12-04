@@ -1,0 +1,398 @@
+{
+    "storyId": "trees-filetree--folder-collapsed",
+    "title": "Trees/FileTree",
+    "name": "Folder Collapsed",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "tags": [
+                "cat.name-role-value",
+                "wcag2a",
+                "wcag412",
+                "TTv5",
+                "TT6.a",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-10.8.1"
+            ],
+            "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+            "help": "ARIA hidden element must not be focusable or contain focusable elements",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
+            "nodes": [
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "focusable-disabled",
+                            "data": null,
+                            "relatedNodes": [
+                                {
+                                    "html": "<button data-testid=\"tree-folder-components/ui\" aria-expanded=\"true\" aria-controls=\"tree-folder-components/ui-children\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(51, 51, 51); cursor: pointer; user-select: none;\">",
+                                    "target": [
+                                        "button[data-testid=\"tree-folder-components/ui\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                        }
+                    ],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div id=\"tree-folder-components-children\" aria-hidden=\"true\" style=\"display: flex; flex-direction: column; margin-left: 16px; height: 0px; overflow: hidden;\">",
+                    "target": [
+                        "#tree-folder-components-children"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                }
+            ]
+        },
+        {
+            "id": "svg-img-alt",
+            "impact": "serious",
+            "tags": [
+                "cat.text-alternatives",
+                "wcag2a",
+                "wcag111",
+                "section508",
+                "section508.22.a",
+                "TTv5",
+                "TT7.a",
+                "EN-301-549",
+                "EN-9.1.1.1",
+                "ACT",
+                "RGAAv4",
+                "RGAA-1.1.5"
+            ],
+            "description": "Ensure <svg> elements with an img, image, graphics-document or graphics-symbol role have accessible text",
+            "help": "<svg> elements with an img or image role must have alternative text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/svg-img-alt?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "svg-non-empty-title",
+                            "data": {
+                                "messageKey": "noTitle"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no child that is a title"
+                        },
+                        {
+                            "id": "aria-label",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-label attribute does not exist or is empty"
+                        },
+                        {
+                            "id": "aria-labelledby",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                        },
+                        {
+                            "id": "non-empty-title",
+                            "data": {
+                                "messageKey": "noAttr"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no title attribute"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<svg role=\"img\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"flex-shrink: 0; transform: rotate(90deg);\"><path d=\"m9 18 6-6-6-6\"></path></svg>",
+                    "target": [
+                        "button[data-testid=\"tree-folder-app\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has no child that is a title\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "svg-non-empty-title",
+                            "data": {
+                                "messageKey": "noTitle"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no child that is a title"
+                        },
+                        {
+                            "id": "aria-label",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-label attribute does not exist or is empty"
+                        },
+                        {
+                            "id": "aria-labelledby",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                        },
+                        {
+                            "id": "non-empty-title",
+                            "data": {
+                                "messageKey": "noAttr"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no title attribute"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<svg role=\"img\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"flex-shrink: 0;\"><path d=\"M3 6h6l2 2h10v11H3z\"></path></svg>",
+                    "target": [
+                        "button[data-testid=\"tree-folder-app\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has no child that is a title\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "svg-non-empty-title",
+                            "data": {
+                                "messageKey": "noTitle"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no child that is a title"
+                        },
+                        {
+                            "id": "aria-label",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-label attribute does not exist or is empty"
+                        },
+                        {
+                            "id": "aria-labelledby",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                        },
+                        {
+                            "id": "non-empty-title",
+                            "data": {
+                                "messageKey": "noAttr"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no title attribute"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<svg role=\"img\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"flex-shrink: 0;\"><path d=\"M6 2h8l4 4v16H6z\"></path></svg>",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/layout.tsx\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has no child that is a title\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "svg-non-empty-title",
+                            "data": {
+                                "messageKey": "noTitle"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no child that is a title"
+                        },
+                        {
+                            "id": "aria-label",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-label attribute does not exist or is empty"
+                        },
+                        {
+                            "id": "aria-labelledby",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                        },
+                        {
+                            "id": "non-empty-title",
+                            "data": {
+                                "messageKey": "noAttr"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no title attribute"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<svg role=\"img\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"flex-shrink: 0;\"><path d=\"M6 2h8l4 4v16H6z\"></path></svg>",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/page.tsx\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has no child that is a title\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "svg-non-empty-title",
+                            "data": {
+                                "messageKey": "noTitle"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no child that is a title"
+                        },
+                        {
+                            "id": "aria-label",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-label attribute does not exist or is empty"
+                        },
+                        {
+                            "id": "aria-labelledby",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                        },
+                        {
+                            "id": "non-empty-title",
+                            "data": {
+                                "messageKey": "noAttr"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no title attribute"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<svg role=\"img\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"flex-shrink: 0;\"><path d=\"m9 18 6-6-6-6\"></path></svg>",
+                    "target": [
+                        "button[data-testid=\"tree-folder-components\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has no child that is a title\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "svg-non-empty-title",
+                            "data": {
+                                "messageKey": "noTitle"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no child that is a title"
+                        },
+                        {
+                            "id": "aria-label",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-label attribute does not exist or is empty"
+                        },
+                        {
+                            "id": "aria-labelledby",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                        },
+                        {
+                            "id": "non-empty-title",
+                            "data": {
+                                "messageKey": "noAttr"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has no title attribute"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<svg role=\"img\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"flex-shrink: 0;\"><path d=\"M3 6h6l2 2h10v11H3z\"></path></svg>",
+                    "target": [
+                        "button[data-testid=\"tree-folder-components\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has no child that is a title\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+                }
+            ]
+        }
+    ],
+    "incomplete": [
+        {
+            "id": "bypass",
+            "impact": "serious",
+            "tags": [
+                "cat.keyboard",
+                "wcag2a",
+                "wcag241",
+                "section508",
+                "section508.22.o",
+                "TTv5",
+                "TT9.a",
+                "EN-301-549",
+                "EN-9.2.4.1",
+                "RGAAv4",
+                "RGAA-12.7.1"
+            ],
+            "description": "Ensure each page has at least one mechanism for a user to bypass navigation and jump straight to the content",
+            "help": "Page must have means to bypass repeated blocks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "internal-link-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "No valid skip link found"
+                        },
+                        {
+                            "id": "header-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a heading"
+                        },
+                        {
+                            "id": "landmark",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a landmark region"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<html lang=\"en\">",
+                    "target": [
+                        "html"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  No valid skip link found\n  Page does not have a heading\n  Page does not have a landmark region"
+                }
+            ]
+        }
+    ]
+}

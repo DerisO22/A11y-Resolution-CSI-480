@@ -1,0 +1,46 @@
+<claims>
+{ "issues": [ { "description": "Email and Password inputs lack associated labels for screen readers", "wcag": ["1.3.1", "3.3.2"], "element": "input (email/password)", "status": "fixed" }, { "description": "Error messages are not programmatically associated with their corresponding input fields", "wcag": ["3.3.1"], "element": "error divs / inputs", "status": "fixed" }, { "description": "Password visibility toggle is a span instead of a button, preventing keyboard activation", "wcag": ["4.1.2"], "element": "password toggle icon", "status": "fixed" } ] }
+</claims>
+<file>
+import { useState, type CSSProperties, type FormEvent } from 'react';
+
+export interface LoginFormValues {
+    email: string;
+    password: string;
+    remember: boolean;
+}
+
+export interface LoginFormProps {
+    onSubmit?: (values: LoginFormValues) => void;
+}
+
+type FieldErrors = Partial<Record<'email' | 'password', string>>;
+
+const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
+
+export const LoginForm = ({ onSubmit }: LoginFormProps) => {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [remember, setRemember] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [errors, setErrors] = useState<FieldErrors>({});
+
+    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        const nextErrors: FieldErrors = {};
+        if (!email) nextErrors.email = 'Enter your email';
+        else if (!EMAIL_PATTERN.test(email)) nextErrors.email = 'Enter a valid email';
+        if (!password) nextErrors.password = 'Enter your password';
+
+        setErrors(nextErrors);
+        if (Object.keys(nextErrors).length === 0) {
+            onSubmit?.({ email, password, remember });
+        }
+    };
+
+    return (
+        <form onSubmit={handleSubmit} noValidate style={styles.form}>
+            <h2 style={styles.heading}>Sign in</h2>
+
+            <div style={styles.field

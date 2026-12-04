@@ -1,0 +1,34 @@
+[
+    {
+        "description": "The profile menu does not have keyboard interaction to close when open.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "Profile menu",
+        "status": "fixed"
+    },
+    {
+        "description": "The menu element lacks proper ARIA role for screen reader interpretation.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "Profile menu",
+        "status": "fixed"
+    },
+    {
+        "description": "Menu items do not have proper keyboard interaction or focus states.",
+        "wcag": [
+            "2.4.7"
+        ],
+        "element": "Menu items",
+        "status": "fixed"
+    },
+    {
+        "description": "Auth button lacks proper focus state for keyboard navigation.",
+        "wcag": [
+            "2.4.7"
+        ],
+        "element": "Auth button",
+        "status": "fixed"
+    }
+]

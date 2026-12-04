@@ -1,0 +1,10 @@
+[
+    {
+        "description": "SVG icons are not accessible as they are missing role and focusable attributes.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "SVG icons",
+        "status": "fixed"
+    }
+]

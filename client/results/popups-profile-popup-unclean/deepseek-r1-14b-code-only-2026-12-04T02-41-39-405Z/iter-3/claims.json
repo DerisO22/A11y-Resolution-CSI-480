@@ -1,0 +1,10 @@
+[
+    {
+        "description": "Menu items lack aria-labels and proper roles, making them less accessible to screen readers.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "menu items",
+        "status": "fixed"
+    }
+]

@@ -1,0 +1,123 @@
+{
+    "storyId": "trees-filetree--folder-collapsed",
+    "title": "Trees/FileTree",
+    "name": "Folder Collapsed",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "tags": [
+                "cat.name-role-value",
+                "wcag2a",
+                "wcag412",
+                "TTv5",
+                "TT6.a",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-10.8.1"
+            ],
+            "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+            "help": "ARIA hidden element must not be focusable or contain focusable elements",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
+            "nodes": [
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "focusable-disabled",
+                            "data": null,
+                            "relatedNodes": [
+                                {
+                                    "html": "<button data-testid=\"tree-folder-components/ui\" aria-expanded=\"true\" aria-label=\"ui folder\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(30, 30, 30); cursor: pointer; user-select: none;\">",
+                                    "target": [
+                                        "button[data-testid=\"tree-folder-components/ui\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<button data-testid=\"tree-file-components...\" aria-current=\"true\" aria-label=\"button.tsx file\" style=\"display: flex; align...\">",
+                                    "target": [
+                                        "button[aria-current=\"true\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<button data-testid=\"tree-file-components/login-form.tsx\" aria-label=\"login-form.tsx file\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(30, 30, 30); cursor: pointer; user-select: none;\">",
+                                    "target": [
+                                        "button[aria-label=\"login-form.tsx file\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                        }
+                    ],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div aria-hidden=\"true\" style=\"display: flex; flex-direction: column; margin-left: 16px; height: 0px; overflow: hidden;\">",
+                    "target": [
+                        "div[aria-hidden=\"true\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                }
+            ]
+        }
+    ],
+    "incomplete": [
+        {
+            "id": "bypass",
+            "impact": "serious",
+            "tags": [
+                "cat.keyboard",
+                "wcag2a",
+                "wcag241",
+                "section508",
+                "section508.22.o",
+                "TTv5",
+                "TT9.a",
+                "EN-301-549",
+                "EN-9.2.4.1",
+                "RGAAv4",
+                "RGAA-12.7.1"
+            ],
+            "description": "Ensure each page has at least one mechanism for a user to bypass navigation and jump straight to the content",
+            "help": "Page must have means to bypass repeated blocks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "internal-link-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "No valid skip link found"
+                        },
+                        {
+                            "id": "header-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a heading"
+                        },
+                        {
+                            "id": "landmark",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a landmark region"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<html lang=\"en\">",
+                    "target": [
+                        "html"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  No valid skip link found\n  Page does not have a heading\n  Page does not have a landmark region"
+                }
+            ]
+        }
+    ]
+}

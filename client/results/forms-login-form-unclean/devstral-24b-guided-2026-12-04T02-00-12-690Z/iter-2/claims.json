@@ -1,0 +1,11 @@
+[
+    {
+        "description": "The password toggle button is not accessible via keyboard.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "Default_PasswordToggleKeyboard"
+    }
+]

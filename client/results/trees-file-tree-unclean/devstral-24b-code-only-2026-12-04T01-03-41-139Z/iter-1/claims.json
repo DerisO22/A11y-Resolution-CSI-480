@@ -1,0 +1,10 @@
+[
+    {
+        "description": "SVG icons lack accessible labels",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "SVG icons",
+        "status": "fixed"
+    }
+]

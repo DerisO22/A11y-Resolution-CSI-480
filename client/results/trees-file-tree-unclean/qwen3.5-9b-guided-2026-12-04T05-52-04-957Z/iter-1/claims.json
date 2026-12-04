@@ -1,0 +1,43 @@
+[
+    {
+        "description": "Text color #a1a1aa fails WCAG 1.4.3 color contrast requirements",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "folder and file row text",
+        "status": "fixed"
+    },
+    {
+        "description": "SVG icons with role='img' missing aria-label or aria-labelledby",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "chevron, folder, and file icons",
+        "status": "fixed"
+    },
+    {
+        "description": "Folder toggles are divs instead of buttons, not keyboard focusable, and missing aria-expanded",
+        "wcag": [
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "folder toggle elements",
+        "status": "fixed"
+    },
+    {
+        "description": "Collapsed folder contents not hidden from screen readers (missing aria-hidden)",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "collapsed children container",
+        "status": "fixed"
+    },
+    {
+        "description": "Selected file missing aria-current or aria-selected attribute",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "selected file row",
+        "status": "fixed"
+    }
+]

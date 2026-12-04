@@ -1,0 +1,53 @@
+{
+    "storyId": "popups-profilemenuclean--open-signed-out",
+    "title": "Popups/ProfileMenuClean",
+    "name": "Open Signed Out",
+    "axeVersion": "4.14.1",
+    "violations": [],
+    "incomplete": [
+        {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "tags": [
+                "cat.aria",
+                "wcag2a",
+                "wcag412",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-7.1.1"
+            ],
+            "description": "Ensure ARIA attributes are not prohibited for an element's role",
+            "help": "Elements must only use permitted ARIA attributes",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+            "nodes": [
+                {
+                    "any": [],
+                    "all": [],
+                    "none": [
+                        {
+                            "id": "aria-prohibited-attr",
+                            "data": {
+                                "role": null,
+                                "nodeName": "div",
+                                "messageKey": "visibleLabelSingular",
+                                "prohibited": [
+                                    "aria-labelledby"
+                                ]
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "aria-labelledby attribute is not well supported, but the elements referenced by aria-labelledby are visible in the page. Verify the label is not necessary."
+                        }
+                    ],
+                    "impact": "serious",
+                    "html": "<div id=\"_r_2_\" data-testid=\"profile-menu\" aria-labelledby=\"profile-menu-heading\" style=\"position: absolute; ...\">",
+                    "target": [
+                        "#_r_2_"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  aria-labelledby attribute is not well supported, but the elements referenced by aria-labelledby are visible in the page. Verify the label is not necessary."
+                }
+            ]
+        }
+    ]
+}

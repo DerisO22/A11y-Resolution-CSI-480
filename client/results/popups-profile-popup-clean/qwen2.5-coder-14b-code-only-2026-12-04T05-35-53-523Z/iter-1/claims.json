@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The avatar image lacks an alt attribute, which is required for accessibility.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "avatar image",
+        "status": "fixed"
+    }
+]

@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The button elements in the menu do not have a sufficient contrast ratio with their background.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "menu buttons",
+        "status": "fixed"
+    }
+]

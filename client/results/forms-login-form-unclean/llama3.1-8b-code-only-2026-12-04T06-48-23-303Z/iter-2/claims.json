@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The password input does not have a label, making it difficult for screen readers to understand its purpose.",
+        "wcag": [
+            "2.5.3"
+        ],
+        "element": "password input",
+        "status": "fixed"
+    }
+]

@@ -1,0 +1,26 @@
+[
+    {
+        "description": "Folder nodes lack proper accessibility attributes to indicate they are clickable and can expand/collapse.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "folder nodes",
+        "status": "fixed"
+    },
+    {
+        "description": "File nodes lack proper accessibility attributes to indicate they are clickable and can be selected.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "file nodes",
+        "status": "fixed"
+    },
+    {
+        "description": "Icons lack alt text, which is required for non-decorative images.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "icons",
+        "status": "fixed"
+    }
+]

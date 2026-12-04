@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The remember me checkbox lacks an accessible label for screen readers.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "remember me checkbox",
+        "status": "fixed"
+    }
+]

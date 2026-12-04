@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The menu does not have a visible focus indicator.",
+        "wcag": [
+            "2.1.2"
+        ],
+        "element": "menu",
+        "status": "fixed"
+    }
+]

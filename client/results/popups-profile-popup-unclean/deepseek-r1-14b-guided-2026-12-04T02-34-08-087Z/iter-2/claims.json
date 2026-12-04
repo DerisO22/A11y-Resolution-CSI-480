@@ -1,0 +1,38 @@
+[
+    {
+        "description": "ARIA hidden element was focusable when menu was closed.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Profile menu container",
+        "status": "fixed",
+        "finding": "aria-hidden-focus"
+    },
+    {
+        "description": "ARIA attributes were not properly set on the profile menu trigger.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Profile menu trigger button",
+        "status": "fixed",
+        "finding": "aria-allowed-attr"
+    },
+    {
+        "description": "Keyboard accessibility issues with the profile menu.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Profile menu",
+        "status": "fixed",
+        "finding": "Open_TriggerAccessible"
+    },
+    {
+        "description": "Escape key functionality to close the profile menu was not working.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Profile menu container",
+        "status": "fixed",
+        "finding": "Open_EscapeCloses"
+    }
+]

@@ -1,0 +1,27 @@
+[
+    {
+        "description": "Tree container lacks an accessible name via aria-label or aria-labelledby, making it unclear to screen reader users what the tree represents",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "tree container div",
+        "status": "fixed"
+    },
+    {
+        "description": "Tree component does not support keyboard navigation with arrow keys for traversing tree items, failing keyboard accessibility requirements",
+        "wcag": [
+            "2.1.1",
+            "2.1.2"
+        ],
+        "element": "tree navigation",
+        "status": "fixed"
+    },
+    {
+        "description": "Folder button lacks a clear label indicating it's an expandable folder item",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder button",
+        "status": "fixed"
+    }
+]

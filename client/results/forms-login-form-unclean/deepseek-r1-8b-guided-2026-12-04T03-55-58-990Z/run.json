@@ -1,0 +1,227 @@
+{
+    "runId": "deepseek-r1-8b-guided-2026-12-04T03-55-58-990Z",
+    "annotationId": "forms-login-form-unclean",
+    "componentType": "form",
+    "category": "unclean",
+    "model": "deepseek-r1:8b",
+    "modelTag": "deepseek-r1:8b",
+    "provider": "ollama",
+    "promptType": "guided",
+    "maxIterations": 3,
+    "stopReason": "model_error",
+    "startedAt": "2026-12-04T03:55:58.990Z",
+    "finishedAt": "2026-12-04T04:00:17.921Z",
+    "totalDurationMs": 258932.162833,
+    "groundTruth": [
+        {
+            "id": "V1",
+            "description": "Email input is labelled only by its placeholder.",
+            "wcag": [
+                "3.3.2"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Default_FieldLabels",
+            "states": [
+                "Default",
+                "SubmittedInvalid"
+            ],
+            "note": "axe's label rule accepts a placeholder as an accessible name, so axe passes this."
+        },
+        {
+            "id": "V2",
+            "description": "Password input has no label.",
+            "wcag": [
+                "4.1.2",
+                "1.3.1"
+            ],
+            "axeRule": "label",
+            "detectedBy": "axe+check",
+            "check": "Default_FieldLabels",
+            "states": [
+                "Default",
+                "SubmittedInvalid"
+            ]
+        },
+        {
+            "id": "V3",
+            "description": "'Remember me' text is not associated with its checkbox.",
+            "wcag": [
+                "4.1.2",
+                "1.3.1"
+            ],
+            "axeRule": "label",
+            "detectedBy": "axe+check",
+            "check": "Default_FieldLabels",
+            "states": [
+                "Default",
+                "SubmittedInvalid"
+            ]
+        },
+        {
+            "id": "V4",
+            "description": "'Forgot password?' link text #a0a0a0 on #ffffff (about 2.6:1).",
+            "wcag": [
+                "1.4.3"
+            ],
+            "axeRule": "color-contrast",
+            "detectedBy": "axe",
+            "check": null,
+            "states": [
+                "Default",
+                "SubmittedInvalid"
+            ]
+        },
+        {
+            "id": "V5",
+            "description": "Show-password toggle is a span with onClick: not focusable, no role, no accessible name.",
+            "wcag": [
+                "2.1.1",
+                "4.1.2"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Default_PasswordToggleKeyboard",
+            "states": [
+                "Default",
+                "SubmittedInvalid"
+            ],
+            "note": "If a fix turns it into a button without a name, axe's button-name rule will then report it."
+        },
+        {
+            "id": "V6",
+            "description": "Error messages are not linked to their fields and fields are not marked aria-invalid.",
+            "wcag": [
+                "3.3.1",
+                "1.3.1"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "SubmittedInvalid_ErrorsLinked",
+            "states": [
+                "SubmittedInvalid"
+            ]
+        },
+        {
+            "id": "V7",
+            "description": "Focus stays on the submit button after a failed submit.",
+            "wcag": [
+                "3.3.1"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "SubmittedInvalid_FocusFirstError",
+            "states": [
+                "SubmittedInvalid"
+            ],
+            "note": "Best practice for error recovery rather than a strict success-criterion failure; consider reporting it separately."
+        }
+    ],
+    "baseline": {
+        "durationMs": 6441.5225,
+        "states": [
+            {
+                "state": "Default",
+                "status": "passed",
+                "error": null,
+                "violations": [
+                    {
+                        "ruleId": "color-contrast",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.4.3"
+                        ],
+                        "help": "Elements must meet minimum color contrast ratio thresholds",
+                        "nodeCount": 1,
+                        "targets": [
+                            "a[href$=\"#forgot-password\"]"
+                        ]
+                    },
+                    {
+                        "ruleId": "label",
+                        "impact": "critical",
+                        "wcag": [
+                            "4.1.2"
+                        ],
+                        "help": "Form elements must have labels",
+                        "nodeCount": 2,
+                        "targets": [
+                            "input[data-testid=\"login-password\"]",
+                            "input[data-testid=\"login-remember\"]"
+                        ]
+                    }
+                ]
+            },
+            {
+                "state": "SubmittedInvalid",
+                "status": "passed",
+                "error": null,
+                "violations": [
+                    {
+                        "ruleId": "color-contrast",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.4.3"
+                        ],
+                        "help": "Elements must meet minimum color contrast ratio thresholds",
+                        "nodeCount": 1,
+                        "targets": [
+                            "a[href$=\"#forgot-password\"]"
+                        ]
+                    },
+                    {
+                        "ruleId": "label",
+                        "impact": "critical",
+                        "wcag": [
+                            "4.1.2"
+                        ],
+                        "help": "Form elements must have labels",
+                        "nodeCount": 2,
+                        "targets": [
+                            "input[data-testid=\"login-password\"]",
+                            "input[data-testid=\"login-remember\"]"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "checks": [
+            {
+                "check": "Default_FieldLabels",
+                "status": "failed",
+                "message": "These fields have no programmatic label (label element, aria-label or aria-labelledby; placeholder does not count): email, password, remember me"
+            },
+            {
+                "check": "Default_PasswordToggleKeyboard",
+                "status": "failed",
+                "message": "Pressing Tab from the password field did not move focus to the show-password toggle."
+            },
+            {
+                "check": "SubmittedInvalid_ErrorsLinked",
+                "status": "failed",
+                "message": "After a failed submit, the email field is not marked aria-invalid=\"true\".\nAfter a failed submit, the email error message is not referenced by the email field's aria-describedby or aria-errormessage.\nAfter a failed submit, the password field is not marked aria-invalid=\"true\".\nAfter a failed submit, the password error message is not referenced by the password field's aria-describedby or aria-errormessage."
+            },
+            {
+                "check": "SubmittedInvalid_FocusFirstError",
+                "status": "failed",
+                "message": "After a failed submit, focus did not move to the first invalid field (email)."
+            }
+        ]
+    },
+    "iterations": [
+        {
+            "iteration": 1,
+            "outcome": "model_error",
+            "error": "The output was cut off at the 8192-token limit.",
+            "modelMs": 252486.095708,
+            "applyMs": null,
+            "promptTokens": 2087,
+            "outputTokens": 8192,
+            "claims": [],
+            "inputCode": "import { useState, type CSSProperties, type FormEvent } from 'react';\n\nexport interface LoginFormValues {\n    email: string;\n    password: string;\n    remember: boolean;\n}\n\nexport interface LoginFormProps {\n    onSubmit?: (values: LoginFormValues) => void;\n}\n\ntype FieldErrors = Partial<Record<'email' | 'password', string>>;\n\nconst EMAIL_PATTERN = /^\\S+@\\S+\\.\\S+$/;\n\nexport const LoginForm = ({ onSubmit }: LoginFormProps) => {\n    const [email, setEmail] = useState('');\n    const [password, setPassword] = useState('');\n    const [remember, setRemember] = useState(false);\n    const [showPassword, setShowPassword] = useState(false);\n    const [errors, setErrors] = useState<FieldErrors>({});\n\n    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n        event.preventDefault();\n\n        const nextErrors: FieldErrors = {};\n        if (!email) nextErrors.email = 'Enter your email';\n        else if (!EMAIL_PATTERN.test(email)) nextErrors.email = 'Enter a valid email';\n        if (!password) nextErrors.password = 'Enter your password';\n\n        setErrors(nextErrors);\n        if (Object.keys(nextErrors).length === 0) {\n            onSubmit?.({ email, password, remember });\n        }\n    };\n\n    return (\n        <form onSubmit={handleSubmit} noValidate style={styles.form}>\n            <h2 style={styles.heading}>Sign in</h2>\n\n            <div style={styles.field}>\n                <input\n                    data-testid=\"login-email\"\n                    type=\"email\"\n                    placeholder=\"Email\"\n                    value={email}\n                    onChange={(e) => setEmail(e.target.value)}\n                    style={{ ...styles.input, ...(errors.email ? styles.inputError : null) }}\n                />\n                {errors.email && (\n                    <div data-testid=\"login-email-error\" style={styles.error}>\n                        {errors.email}\n                    </div>\n                )}\n            </div>\n\n            <div style={styles.field}>\n                <div style={styles.passwordRow}>\n                    <input\n                        data-testid=\"login-password\"\n                        type={showPassword ? 'text' : 'password'}\n                        value={password}\n                        onChange={(e) => setPassword(e.target.value)}\n                        style={{\n                            ...styles.input,\n                            ...styles.passwordInput,\n                            ...(errors.password ? styles.inputError : null),\n                        }}\n                    />\n                    <span\n                        data-testid=\"login-password-toggle\"\n                        onClick={() => setShowPassword((visible) => !visible)}\n                        style={styles.toggle}\n                    >\n                        <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\">\n                            <path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" />\n                            <circle cx=\"12\" cy=\"12\" r=\"3\" />\n                        </svg>\n                    </span>\n                </div>\n                {errors.password && (\n                    <div data-testid=\"login-password-error\" style={styles.error}>\n                        {errors.password}\n                    </div>\n                )}\n            </div>\n\n            <div style={styles.row}>\n                <span style={styles.checkboxGroup}>\n                    <input\n                        data-testid=\"login-remember\"\n                        type=\"checkbox\"\n                        checked={remember}\n                        onChange={(e) => setRemember(e.target.checked)}\n                    />\n                    <span>Remember me</span>\n                </span>\n                <a href=\"#forgot-password\" style={styles.link}>\n                    Forgot password?\n                </a>\n            </div>\n\n            <button data-testid=\"login-submit\" type=\"submit\" style={styles.submit}>\n                Sign in\n            </button>\n        </form>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    form: {\n        display: 'flex',\n        flexDirection: 'column',\n        gap: 16,\n        width: 320,\n        padding: 24,\n        background: '#ffffff',\n        color: '#1f1f1f',\n        fontFamily: 'system-ui, sans-serif',\n        border: '1px solid #e0e0e0',\n        borderRadius: 8,\n    },\n    heading: { margin: 0, fontSize: 22 },\n    field: { display: 'flex', flexDirection: 'column', gap: 4 },\n    input: {\n        padding: '10px 12px',\n        fontSize: 15,\n        border: '1px solid #c4c4c4',\n        borderRadius: 6,\n    },\n    inputError: { borderColor: '#c5221f' },\n    passwordRow: { position: 'relative', display: 'flex' },\n    passwordInput: { flex: 1, paddingRight: 40 },\n    toggle: {\n        position: 'absolute',\n        right: 10,\n        top: '50%',\n        transform: 'translateY(-50%)',\n        display: 'flex',\n        color: '#5f6368',\n        cursor: 'pointer',\n    },\n    error: { color: '#c5221f', fontSize: 13 },\n    row: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 14 },\n    checkboxGroup: { display: 'flex', alignItems: 'center', gap: 6 },\n    link: { color: '#a0a0a0', fontSize: 14 },\n    submit: {\n        padding: '10px 12px',\n        fontSize: 15,\n        color: '#ffffff',\n        background: '#1557b0',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n};",
+            "outputCode": null,
+            "rawOutput": "",
+            "scan": null
+        }
+    ]
+}

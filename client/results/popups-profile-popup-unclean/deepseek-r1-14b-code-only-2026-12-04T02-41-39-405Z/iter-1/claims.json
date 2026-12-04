@@ -1,0 +1,10 @@
+[
+    {
+        "description": "Using an img element with an onClick handler instead of a button for interactive functionality.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "profile-trigger image",
+        "status": "fixed"
+    }
+]

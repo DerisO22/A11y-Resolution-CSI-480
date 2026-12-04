@@ -1,0 +1,63 @@
+[
+    {
+        "description": "The email input lacks an associated label element, relying only on a placeholder which is not accessible to screen readers.",
+        "wcag": [
+            "1.3.1",
+            "4.1.2"
+        ],
+        "element": "email input",
+        "status": "fixed"
+    },
+    {
+        "description": "The password input lacks an associated label element, relying only on a placeholder which is not accessible to screen readers.",
+        "wcag": [
+            "1.3.1",
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed"
+    },
+    {
+        "description": "The password visibility toggle is a non-interactive span with onClick but no keyboard support or button role, making it inaccessible to keyboard and screen reader users.",
+        "wcag": [
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "password toggle span",
+        "status": "fixed"
+    },
+    {
+        "description": "Error messages are not programmatically associated with their corresponding inputs via aria-describedby.",
+        "wcag": [
+            "3.3.1",
+            "1.3.1"
+        ],
+        "element": "error message divs",
+        "status": "fixed"
+    },
+    {
+        "description": "The checkbox for 'Remember me' is not associated with its label text via a label element or aria-label.",
+        "wcag": [
+            "1.3.1",
+            "4.1.2"
+        ],
+        "element": "remember me checkbox",
+        "status": "fixed"
+    },
+    {
+        "description": "The 'Forgot password?' link uses color #a0a0a0 on white background which has insufficient contrast ratio (~2.85:1) failing the 4.5:1 minimum for normal text.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "forgot password link",
+        "status": "fixed"
+    },
+    {
+        "description": "Inputs with validation errors are not marked with aria-invalid to communicate error state to assistive technologies.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "email and password inputs",
+        "status": "fixed"
+    }
+]

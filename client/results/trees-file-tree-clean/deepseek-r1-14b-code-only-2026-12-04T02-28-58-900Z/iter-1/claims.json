@@ -1,0 +1,18 @@
+[
+    {
+        "description": "Folder nodes do not provide ARIA labels for their child content containers.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "folder node container",
+        "status": "fixed"
+    },
+    {
+        "description": "File and folder nodes lack keyboard interaction support.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "file/folder buttons",
+        "status": "fixed"
+    }
+]

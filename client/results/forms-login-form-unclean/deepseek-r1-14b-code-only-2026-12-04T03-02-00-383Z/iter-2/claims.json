@@ -1,0 +1,26 @@
+[
+    {
+        "description": "The password toggle button lacks proper ARIA labels and roles.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "password toggle button",
+        "status": "fixed"
+    },
+    {
+        "description": "Error messages are not properly associated with their form fields using aria-describedby.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "error messages",
+        "status": "fixed"
+    },
+    {
+        "description": "The 'Forgot password?' link would be better as a button for semantic meaning.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "forgot password link",
+        "status": "fixed"
+    }
+]

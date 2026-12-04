@@ -1,0 +1,111 @@
+{
+    "storyId": "popups-profilemenu--closed-signed-in",
+    "title": "Popups/ProfileMenu",
+    "name": "Closed Signed In",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "nested-interactive",
+            "impact": "serious",
+            "tags": [
+                "cat.keyboard",
+                "wcag2a",
+                "wcag412",
+                "TTv5",
+                "TT6.a",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-7.1.1"
+            ],
+            "description": "Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problems for assistive technologies",
+            "help": "Interactive controls must not be nested",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "no-focusable-content",
+                            "data": null,
+                            "relatedNodes": [
+                                {
+                                    "html": "<button data-testid=\"profile-trigger\" aria-label=\"Open profile menu\" role=\"button\" aria-expanded=\"false\" style=\"display: block; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 1px solid rgb(224, 224, 224);\">",
+                                    "target": [
+                                        "button[data-testid=\"profile-trigger\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has focusable descendants. Move them outside of the element, or remove them."
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div tabindex=\"-1\" role=\"button\" aria-label=\"Open profile menu\" aria-expanded=\"false\" style=\"position: relative; display: inline-block; font-family: system-ui, sans-serif;\">",
+                    "target": [
+                        "div[role=\"button\"][aria-label=\"Open profile menu\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them."
+                }
+            ]
+        }
+    ],
+    "incomplete": [
+        {
+            "id": "bypass",
+            "impact": "serious",
+            "tags": [
+                "cat.keyboard",
+                "wcag2a",
+                "wcag241",
+                "section508",
+                "section508.22.o",
+                "TTv5",
+                "TT9.a",
+                "EN-301-549",
+                "EN-9.2.4.1",
+                "RGAAv4",
+                "RGAA-12.7.1"
+            ],
+            "description": "Ensure each page has at least one mechanism for a user to bypass navigation and jump straight to the content",
+            "help": "Page must have means to bypass repeated blocks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "internal-link-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "No valid skip link found"
+                        },
+                        {
+                            "id": "header-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a heading"
+                        },
+                        {
+                            "id": "landmark",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a landmark region"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<html lang=\"en\">",
+                    "target": [
+                        "html"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  No valid skip link found\n  Page does not have a heading\n  Page does not have a landmark region"
+                }
+            ]
+        }
+    ]
+}

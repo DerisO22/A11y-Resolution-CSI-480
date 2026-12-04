@@ -1,0 +1,38 @@
+[
+    {
+        "description": "The <svg> elements with an img or image role must have alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "svg icons",
+        "status": "fixed",
+        "finding": "svg-img-alt"
+    },
+    {
+        "description": "The selected file is only highlighted visually; it doesn't expose aria-current or aria-selected.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "selected file",
+        "status": "fixed",
+        "finding": "aria-current"
+    },
+    {
+        "description": "Pressing Tab from the \"app\" folder toggle did not move focus to the file \"layout.tsx\".",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "file list",
+        "status": "fixed",
+        "finding": "Default_TabNavigation"
+    },
+    {
+        "description": "ARIA hidden element must not be focusable or contain focusable elements.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder children",
+        "status": "fixed",
+        "finding": "aria-hidden-focus"
+    }
+]

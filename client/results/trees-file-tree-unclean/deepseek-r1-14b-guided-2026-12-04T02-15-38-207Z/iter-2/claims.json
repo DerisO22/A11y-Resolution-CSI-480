@@ -1,0 +1,29 @@
+[
+    {
+        "description": "Redundant role attribute on button elements which natively have role 'button'.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder button",
+        "status": "fixed",
+        "finding": "aria-allowed-attr"
+    },
+    {
+        "description": "Missing keyboard interaction to toggle folder state on Enter key press.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "folder button",
+        "status": "fixed",
+        "finding": "Expanded_KeyboardNavigation"
+    },
+    {
+        "description": "Collapsed folder content remains visible to screen readers despite being collapsed.",
+        "wcag": [
+            "2.2.1"
+        ],
+        "element": "folder children container",
+        "status": "fixed",
+        "finding": "FolderCollapsed_ContentHidden"
+    }
+]

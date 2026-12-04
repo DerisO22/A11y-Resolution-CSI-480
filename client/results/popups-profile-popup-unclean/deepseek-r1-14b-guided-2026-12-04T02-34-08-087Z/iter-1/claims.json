@@ -1,0 +1,56 @@
+[
+    {
+        "description": "The profile image lacked alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "img",
+        "status": "fixed",
+        "finding": "image-alt"
+    },
+    {
+        "description": "Menu trigger was not accessible.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "img",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "Menu items were not visible when closed.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "div",
+        "status": "fixed",
+        "finding": "Closed_MenuHidden"
+    },
+    {
+        "description": "Keyboard focus was not working properly.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "button",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "Color contrast was insufficient for buttons.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "button",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Escape key did not close the menu.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "div",
+        "status": "fixed",
+        "finding": "Open_EscapeCloses"
+    }
+]

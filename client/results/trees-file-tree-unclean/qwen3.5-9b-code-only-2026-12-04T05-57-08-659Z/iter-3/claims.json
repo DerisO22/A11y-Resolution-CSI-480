@@ -1,0 +1,18 @@
+[
+    {
+        "description": "Tree items (folder and file buttons) are missing role='treeitem' to properly communicate the tree structure to screen readers",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "button inside FileTreeNode for folders and files",
+        "status": "fixed"
+    },
+    {
+        "description": "Folder button should have aria-level to indicate its position in the tree hierarchy",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder button",
+        "status": "fixed"
+    }
+]

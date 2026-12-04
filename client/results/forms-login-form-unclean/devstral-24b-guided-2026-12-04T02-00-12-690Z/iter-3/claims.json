@@ -1,0 +1,20 @@
+[
+    {
+        "description": "The password toggle button lacks an accessible name",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "aria-command-name"
+    },
+    {
+        "description": "The password toggle button is too small for touch targets",
+        "wcag": [
+            "2.5.8"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "target-size"
+    }
+]

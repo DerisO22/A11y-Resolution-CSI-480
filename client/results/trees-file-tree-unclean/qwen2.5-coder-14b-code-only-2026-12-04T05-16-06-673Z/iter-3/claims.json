@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The FileTree component does not provide a way to navigate using the keyboard for all interactive elements.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "FileTree",
+        "status": "not_fixed"
+    }
+]

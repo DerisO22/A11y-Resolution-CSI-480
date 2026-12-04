@@ -1,0 +1,83 @@
+[
+    {
+        "description": "The profile menu trigger is not exposed as a button.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "profile menu trigger",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "The profile menu trigger can't be focused with the keyboard.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile menu trigger",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "The profile menu trigger has no accessible name.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "profile menu trigger",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "While the menu is closed, the trigger does not report aria-expanded='false'.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "profile menu trigger",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "While the menu is closed, these controls are invisible but can still be reached with Tab and by screen readers.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "menu items",
+        "status": "fixed",
+        "finding": "Closed_MenuHidden"
+    },
+    {
+        "description": "Pressing Tab did not move focus to the profile menu trigger.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile menu trigger",
+        "status": "fixed",
+        "finding": "Open_KeyboardToggle"
+    },
+    {
+        "description": "Pressing Escape while the menu is open did not close it.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile menu",
+        "status": "fixed",
+        "finding": "Open_EscapeCloses"
+    },
+    {
+        "description": "Images must have alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "profile image",
+        "status": "fixed",
+        "finding": "image-alt"
+    },
+    {
+        "description": "Elements must meet minimum color contrast ratio thresholds.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "menu buttons",
+        "status": "fixed",
+        "finding": "color-contrast"
+    }
+]

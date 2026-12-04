@@ -1,0 +1,132 @@
+{
+    "storyId": "popups-profilemenu--open-signed-in",
+    "title": "Popups/ProfileMenu",
+    "name": "Open Signed In",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "color-contrast",
+            "impact": "serious",
+            "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+            ],
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#ffffff",
+                                "bgColor": "#9aa0a6",
+                                "contrastRatio": 2.64,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<button data-testid=\"profile-notifications\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(255, 255, 255); background: rgb(154, 160, 166); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">",
+                                    "target": [
+                                        "button[data-testid=\"profile-notifications\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.64 (foreground color: #ffffff, background color: #9aa0a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<button data-testid=\"profile-notifications\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(255, 255, 255); background: rgb(154, 160, 166); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">",
+                    "target": [
+                        "button[data-testid=\"profile-notifications\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #ffffff, background color: #9aa0a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#ffffff",
+                                "bgColor": "#9aa0a6",
+                                "contrastRatio": 2.64,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<button data-testid=\"profile-settings\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(255, 255, 255); background: rgb(154, 160, 166); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">",
+                                    "target": [
+                                        "button[data-testid=\"profile-settings\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.64 (foreground color: #ffffff, background color: #9aa0a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<button data-testid=\"profile-settings\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(255, 255, 255); background: rgb(154, 160, 166); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">",
+                    "target": [
+                        "button[data-testid=\"profile-settings\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #ffffff, background color: #9aa0a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#ffffff",
+                                "bgColor": "#9aa0a6",
+                                "contrastRatio": 2.64,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<button data-testid=\"profile-theme-toggle\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(255, 255, 255); background: rgb(154, 160, 166); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">",
+                                    "target": [
+                                        "button[data-testid=\"profile-theme-toggle\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.64 (foreground color: #ffffff, background color: #9aa0a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<button data-testid=\"profile-theme-toggle\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(255, 255, 255); background: rgb(154, 160, 166); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">",
+                    "target": [
+                        "button[data-testid=\"profile-theme-toggle\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #ffffff, background color: #9aa0a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+            ]
+        }
+    ],
+    "incomplete": []
+}

@@ -1,0 +1,18 @@
+[
+    {
+        "description": "Tree container div lacks role='tree' to indicate it's a tree structure for screen readers",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "file-tree container div",
+        "status": "fixed"
+    },
+    {
+        "description": "File selection buttons lack role='treeitem' to indicate they are tree items in the tree structure",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "file button elements",
+        "status": "fixed"
+    }
+]

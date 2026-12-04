@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'profile-trigger' button does not have a sufficient contrast ratio with its background.",
+        "wcag": [
+            "1.4.11"
+        ],
+        "element": "profile-trigger button",
+        "status": "fixed"
+    }
+]

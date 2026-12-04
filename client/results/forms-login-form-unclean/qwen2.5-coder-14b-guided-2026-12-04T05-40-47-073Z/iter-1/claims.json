@@ -1,0 +1,83 @@
+[
+    {
+        "description": "The 'Forgot password?' link does not meet the minimum color contrast ratio.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "Forgot password? link",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "The password input field does not have a label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "The remember me checkbox does not have a label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "remember me checkbox",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "Pressing Tab from the password field does not move focus to the show-password toggle.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "Default_PasswordToggleKeyboard"
+    },
+    {
+        "description": "After a failed submit, the email field is not marked aria-invalid='true'.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "email input",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked"
+    },
+    {
+        "description": "After a failed submit, the email error message is not referenced by the email field's aria-describedby or aria-errormessage.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "email input",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked"
+    },
+    {
+        "description": "After a failed submit, the password field is not marked aria-invalid='true'.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked"
+    },
+    {
+        "description": "After a failed submit, the password error message is not referenced by the password field's aria-describedby or aria-errormessage.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked"
+    },
+    {
+        "description": "After a failed submit, focus did not move to the first invalid field (email).",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "email input",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_FocusFirstError"
+    }
+]

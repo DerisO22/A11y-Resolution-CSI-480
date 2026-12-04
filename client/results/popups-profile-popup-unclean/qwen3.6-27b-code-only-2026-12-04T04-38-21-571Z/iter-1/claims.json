@@ -1,0 +1,58 @@
+[
+    {
+        "description": "The profile trigger image has no alt text, making it inaccessible to screen readers.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "profile-trigger img",
+        "status": "fixed"
+    },
+    {
+        "description": "The profile trigger is an img element with onClick but no keyboard support, so keyboard users cannot activate it.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-trigger img",
+        "status": "fixed"
+    },
+    {
+        "description": "The profile trigger does not expose its expanded state via aria-expanded.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed"
+    },
+    {
+        "description": "The profile trigger does not indicate it controls a popup via aria-haspopup.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed"
+    },
+    {
+        "description": "The menu remains in the accessibility tree when visually hidden, confusing screen reader users.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "profile-menu div",
+        "status": "fixed"
+    },
+    {
+        "description": "There is no Escape key handler to close the open menu.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-menu",
+        "status": "fixed"
+    },
+    {
+        "description": "Focus is not managed when the menu opens or closes, leaving keyboard users disoriented.",
+        "wcag": [
+            "2.4.3"
+        ],
+        "element": "profile-menu",
+        "status": "fixed"
+    }
+]

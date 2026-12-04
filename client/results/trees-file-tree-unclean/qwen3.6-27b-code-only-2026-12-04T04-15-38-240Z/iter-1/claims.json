@@ -1,0 +1,61 @@
+[
+    {
+        "description": "Folder rows use a div with onClick but lack keyboard event handlers, an interactive role, and tabIndex, making them inaccessible to keyboard users.",
+        "wcag": [
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "folder row div",
+        "status": "fixed"
+    },
+    {
+        "description": "File rows use a div with onClick but lack keyboard event handlers, an interactive role, and tabIndex, making them inaccessible to keyboard users.",
+        "wcag": [
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "file row div",
+        "status": "fixed"
+    },
+    {
+        "description": "SVG icons use role=\"img\" without an accessible name, creating empty accessible names that confuse screen readers.",
+        "wcag": [
+            "1.1.1",
+            "4.1.2"
+        ],
+        "element": "ChevronIcon, FolderIcon, FileIcon SVGs",
+        "status": "fixed"
+    },
+    {
+        "description": "The tree container div lacks role=\"tree\" to communicate the tree widget pattern to assistive technologies.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "file-tree container div",
+        "status": "fixed"
+    },
+    {
+        "description": "Expandable folder rows lack aria-expanded to communicate their expanded/collapsed state to assistive technologies.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder row div",
+        "status": "fixed"
+    },
+    {
+        "description": "Selected file rows lack aria-selected to communicate selection state to assistive technologies.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "file row div",
+        "status": "fixed"
+    },
+    {
+        "description": "Interactive rows have no visible focus indicator, failing to show keyboard focus to users.",
+        "wcag": [
+            "2.4.7"
+        ],
+        "element": "folder and file row divs",
+        "status": "fixed"
+    }
+]

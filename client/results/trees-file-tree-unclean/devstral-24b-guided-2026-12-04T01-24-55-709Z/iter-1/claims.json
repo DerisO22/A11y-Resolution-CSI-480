@@ -1,0 +1,86 @@
+[
+    {
+        "description": "Folder toggles are not exposed as buttons",
+        "wcag": [
+            "2.1.1",
+            "2.1.3"
+        ],
+        "element": "folder toggle",
+        "status": "fixed",
+        "finding": "Expanded_FolderButtons"
+    },
+    {
+        "description": "Folder toggles can't be focused with the keyboard",
+        "wcag": [
+            "2.1.1",
+            "2.1.3"
+        ],
+        "element": "folder toggle",
+        "status": "fixed",
+        "finding": "Expanded_FolderButtons"
+    },
+    {
+        "description": "Open folders don't report aria-expanded='true'",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "folder toggle",
+        "status": "fixed",
+        "finding": "Expanded_FolderButtons"
+    },
+    {
+        "description": "Collapsed folder toggle doesn't report aria-expanded='false'",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "folder toggle",
+        "status": "fixed",
+        "finding": "FolderCollapsed_ContentHidden"
+    },
+    {
+        "description": "Collapsed folder contents are invisible but still exposed to screen readers",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "folder contents",
+        "status": "fixed",
+        "finding": "FolderCollapsed_ContentHidden"
+    },
+    {
+        "description": "Tab key doesn't move focus to the first folder toggle",
+        "wcag": [
+            "2.1.1",
+            "2.1.3"
+        ],
+        "element": "folder toggle",
+        "status": "fixed",
+        "finding": "Expanded_KeyboardNavigation"
+    },
+    {
+        "description": "Selected file doesn't expose aria-current or aria-selected",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "file",
+        "status": "fixed",
+        "finding": "FileSelected_CurrentExposed"
+    },
+    {
+        "description": "SVG elements with an img role must have alternative text",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "SVG icons",
+        "status": "fixed",
+        "finding": "svg-img-alt"
+    },
+    {
+        "description": "Elements must meet minimum color contrast ratio thresholds",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "folder and file rows",
+        "status": "fixed",
+        "finding": "color-contrast"
+    }
+]

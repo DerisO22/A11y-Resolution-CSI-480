@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'Forgot password?' link is not accessible to keyboard users.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "Forgot password link",
+        "status": "fixed"
+    }
+]

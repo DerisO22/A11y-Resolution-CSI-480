@@ -1,0 +1,77 @@
+[
+    {
+        "description": "The profile trigger image has no alt text, failing WCAG 1.1.1.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "profile-trigger img",
+        "status": "fixed",
+        "finding": "image-alt"
+    },
+    {
+        "description": "The Notifications button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-notifications button",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "The Account Settings button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-settings button",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "The Dark Mode/Light Mode toggle button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-theme-toggle button",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "The profile menu trigger is an img element, not a button, so it is not keyboard-focusable, has no accessible name, and lacks aria-expanded.",
+        "wcag": [
+            "1.3.1",
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "When the menu is closed, menu items are visually hidden via opacity but remain in the tab order and accessible tree.",
+        "wcag": [
+            "1.3.1",
+            "4.1.2"
+        ],
+        "element": "profile-menu",
+        "status": "fixed",
+        "finding": "Closed_MenuHidden"
+    },
+    {
+        "description": "The profile menu trigger cannot be reached via Tab because the img element is not natively focusable.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed",
+        "finding": "Open_KeyboardToggle"
+    },
+    {
+        "description": "Pressing Escape while the menu is open does not close it.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-menu",
+        "status": "fixed",
+        "finding": "Open_EscapeCloses"
+    }
+]

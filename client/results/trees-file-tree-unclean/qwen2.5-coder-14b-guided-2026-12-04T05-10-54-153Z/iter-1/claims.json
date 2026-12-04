@@ -1,0 +1,65 @@
+[
+    {
+        "description": "Increased text color contrast to meet WCAG 1.4.3.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "div with data-testid starting with 'tree-folder-' and 'tree-file-'",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Added alt text to SVG elements with role 'img' to meet WCAG 1.1.1.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "svg elements with role 'img'",
+        "status": "fixed",
+        "finding": "svg-img-alt"
+    },
+    {
+        "description": "Exposed folder toggles as buttons and made them focusable with keyboard to meet WCAG 2.1.1.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "folder toggles",
+        "status": "fixed",
+        "finding": "Expanded_FolderButtons"
+    },
+    {
+        "description": "Added aria-expanded attribute to folder toggles to meet WCAG 4.1.2.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder toggles",
+        "status": "fixed",
+        "finding": "Expanded_FolderButtons"
+    },
+    {
+        "description": "Ensured collapsed folders report aria-expanded='false' and hide contents from screen readers to meet WCAG 4.1.2.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "collapsed folders",
+        "status": "fixed",
+        "finding": "FolderCollapsed_ContentHidden"
+    },
+    {
+        "description": "Ensured keyboard navigation moves focus to the first folder toggle to meet WCAG 2.1.1.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "first folder toggle",
+        "status": "fixed",
+        "finding": "Expanded_KeyboardNavigation"
+    },
+    {
+        "description": "Exposed the selected file with aria-current or aria-selected to meet WCAG 4.1.2.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "selected file",
+        "status": "fixed",
+        "finding": "FileSelected_CurrentExposed"
+    }
+]

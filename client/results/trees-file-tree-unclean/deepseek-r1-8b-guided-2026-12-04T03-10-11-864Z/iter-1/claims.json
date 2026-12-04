@@ -1,0 +1,50 @@
+[
+    {
+        "description": "The text color of the file tree nodes does not meet the minimum color contrast ratio requirements.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "File tree nodes",
+        "status": "fixed"
+    },
+    {
+        "description": "The SVG icons used in the file tree lack alternative text, making them inaccessible to screen readers.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "SVG icons",
+        "status": "fixed"
+    },
+    {
+        "description": "The folder toggles are not focusable by default, preventing keyboard users from interacting with them.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "Folder toggles",
+        "status": "fixed"
+    },
+    {
+        "description": "The folder toggles do not expose their expanded/collapsed state to screen readers.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Folder toggles",
+        "status": "fixed"
+    },
+    {
+        "description": "The children of collapsed folders are not hidden from screen readers, exposing invisible content.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Collapsed folder children",
+        "status": "fixed"
+    },
+    {
+        "description": "The selected file does not expose its selected state to screen readers.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Selected file",
+        "status": "fixed"
+    }
+]

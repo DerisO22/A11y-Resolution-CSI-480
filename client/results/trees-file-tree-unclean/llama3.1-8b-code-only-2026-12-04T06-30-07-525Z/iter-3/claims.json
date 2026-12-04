@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'Go to root folder' link is not accessible as it is not a link element and does not have a clear indication of its purpose.",
+        "wcag": [
+            "2.4.4"
+        ],
+        "element": "Go to root folder link",
+        "status": "fixed"
+    }
+]

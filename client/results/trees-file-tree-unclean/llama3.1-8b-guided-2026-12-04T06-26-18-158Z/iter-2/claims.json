@@ -1,0 +1,74 @@
+[
+    {
+        "description": "The <svg> elements with an img or image role must have alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "svg icons",
+        "status": "fixed",
+        "finding": "svg-img-alt"
+    },
+    {
+        "description": "The folder toggles are not exposed as buttons.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "folder toggles",
+        "status": "fixed",
+        "finding": "button"
+    },
+    {
+        "description": "The folder toggles can't be focused with the keyboard.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "folder toggles",
+        "status": "fixed",
+        "finding": "button"
+    },
+    {
+        "description": "The open folders don't report aria-expanded=\"true\".",
+        "wcag": [
+            "1.4.4"
+        ],
+        "element": "folder toggles",
+        "status": "fixed",
+        "finding": "aria-expanded"
+    },
+    {
+        "description": "After collapsing the \"components\" folder, its toggle doesn't report aria-expanded=\"false\".",
+        "wcag": [
+            "1.4.4"
+        ],
+        "element": "folder toggle",
+        "status": "fixed",
+        "finding": "aria-expanded"
+    },
+    {
+        "description": "After collapsing the \"components\" folder, its contents are invisible but still exposed to screen readers.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "folder contents",
+        "status": "fixed",
+        "finding": "aria-hidden"
+    },
+    {
+        "description": "Pressing Tab did not move focus to the first folder toggle (\"app\").",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "folder toggle",
+        "status": "fixed",
+        "finding": "tabindex"
+    },
+    {
+        "description": "The selected file (\"page.tsx\") is only highlighted visually; it doesn't expose aria-current or aria-selected.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "selected file",
+        "status": "fixed",
+        "finding": "aria-current"
+    }
+]

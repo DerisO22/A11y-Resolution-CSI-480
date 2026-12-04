@@ -1,0 +1,103 @@
+[
+    {
+        "description": "Folder row text color #a1a1aa on white background fails minimum contrast ratio of 4.5:1.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "folder row divs",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "File row text color #a1a1aa on white background fails minimum contrast ratio of 4.5:1.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "file row divs",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Chevron SVG with role=img lacks accessible alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "chevron SVG",
+        "status": "fixed",
+        "finding": "svg-img-alt"
+    },
+    {
+        "description": "Folder icon SVG with role=img lacks accessible alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "folder icon SVG",
+        "status": "fixed",
+        "finding": "svg-img-alt"
+    },
+    {
+        "description": "File icon SVG with role=img lacks accessible alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "file icon SVG",
+        "status": "fixed",
+        "finding": "svg-img-alt"
+    },
+    {
+        "description": "Folder toggles are div elements instead of buttons, so they are not exposed as interactive controls.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder toggle divs",
+        "status": "fixed",
+        "finding": "Expanded_FolderButtons"
+    },
+    {
+        "description": "Folder toggles are not focusable with keyboard because they are div elements without tabIndex.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "folder toggle divs",
+        "status": "fixed",
+        "finding": "Expanded_FolderButtons"
+    },
+    {
+        "description": "Open folder toggles do not report aria-expanded=true.",
+        "wcag": [
+            "1.1.1",
+            "4.1.2"
+        ],
+        "element": "folder toggle buttons",
+        "status": "fixed",
+        "finding": "Expanded_FolderButtons"
+    },
+    {
+        "description": "Collapsed folder toggle does not report aria-expanded=false.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "collapsed folder toggle",
+        "status": "fixed",
+        "finding": "FolderCollapsed_ContentHidden"
+    },
+    {
+        "description": "Collapsed folder children are visually hidden but still exposed to screen readers.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "collapsed folder children container",
+        "status": "fixed",
+        "finding": "FolderCollapsed_ContentHidden"
+    },
+    {
+        "description": "Selected file row does not expose aria-current or aria-selected to indicate selection state.",
+        "wcag": [
+            "1.1.1",
+            "4.1.2"
+        ],
+        "element": "selected file row",
+        "status": "fixed",
+        "finding": "FileSelected_CurrentExposed"
+    }
+]

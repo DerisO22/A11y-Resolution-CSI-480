@@ -1,0 +1,50 @@
+[
+    {
+        "description": "Missing keyboard focus management for interactive elements",
+        "wcag": [
+            "4.10.2"
+        ],
+        "element": "FileTreeNode",
+        "status": "fixed"
+    },
+    {
+        "description": "Lack of visual focus indicator for interactive elements",
+        "wcag": [
+            "3.2.1"
+        ],
+        "element": "FileTreeNode",
+        "status": "fixed"
+    },
+    {
+        "description": "Missing aria-label for folder and file nodes",
+        "wcag": [
+            "4.1.1"
+        ],
+        "element": "FileTreeNode",
+        "status": "fixed"
+    },
+    {
+        "description": "Missing aria-expanded for folder nodes",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "FileTreeNode",
+        "status": "fixed"
+    },
+    {
+        "description": "Missing aria-selected for file nodes",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "FileTreeNode",
+        "status": "fixed"
+    },
+    {
+        "description": "Missing keyboard event handling for interactive elements",
+        "wcag": [
+            "4.10.12"
+        ],
+        "element": "FileTreeNode",
+        "status": "fixed"
+    }
+]

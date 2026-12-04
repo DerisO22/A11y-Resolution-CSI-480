@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The expand/collapse button is not focusable and not accessible via keyboard.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "ChevronIcon",
+        "status": "fixed"
+    }
+]

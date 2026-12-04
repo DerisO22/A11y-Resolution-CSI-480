@@ -1,0 +1,18 @@
+[
+    {
+        "description": "Notifications, Settings, and Theme toggle buttons lack aria-labels, making their purpose unclear to screen readers.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "menu buttons",
+        "status": "fixed"
+    },
+    {
+        "description": "Logout and Login buttons lack aria-labels, making their actions unclear to screen readers.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "auth buttons",
+        "status": "fixed"
+    }
+]

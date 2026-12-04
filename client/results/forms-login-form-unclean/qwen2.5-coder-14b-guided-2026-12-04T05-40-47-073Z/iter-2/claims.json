@@ -1,0 +1,11 @@
+[
+    {
+        "description": "The password toggle button is too small and does not meet the 24px touch target size requirement.",
+        "wcag": [
+            "2.5.8"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "target-size"
+    }
+]

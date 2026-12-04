@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The menu items inside the ProfileMenu component do not have accessible names.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "menu items",
+        "status": "fixed"
+    }
+]

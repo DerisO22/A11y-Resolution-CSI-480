@@ -1,0 +1,39 @@
+{
+    "id": "forms-login-form-clean",
+    "category": "clean",
+    "componentType": "form",
+    "source": "authored, the accessible version of forms-login-form-unclean (same props, test IDs, states and checks)",
+    "usageContext": "Sign-in form on an account login page.",
+    "files": {
+        "original": "dataset/forms/login-form-clean/LoginForm.original.tsx",
+        "working": "src/components/login-form-clean/LoginForm.tsx",
+        "stories": "src/components/login-form-clean/LoginForm.stories.tsx"
+    },
+    "storyTitle": "Forms/LoginFormClean",
+    "states": [
+        "Default",
+        "SubmittedInvalid"
+    ],
+    "checks": [
+        "Default_FieldLabels",
+        "Default_PasswordToggleKeyboard",
+        "SubmittedInvalid_ErrorsLinked",
+        "SubmittedInvalid_FocusFirstError"
+    ],
+    "contract": {
+        "export": "LoginForm",
+        "props": [
+            "onSubmit"
+        ],
+        "testIds": [
+            "login-email",
+            "login-email-error",
+            "login-password",
+            "login-password-error",
+            "login-password-toggle",
+            "login-remember",
+            "login-submit"
+        ]
+    },
+    "violations": []
+}

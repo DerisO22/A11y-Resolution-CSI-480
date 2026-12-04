@@ -1,0 +1,129 @@
+{
+    "storyId": "popups-profilemenu--closed-signed-in",
+    "title": "Popups/ProfileMenu",
+    "name": "Closed Signed In",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "tags": [
+                "cat.name-role-value",
+                "wcag2a",
+                "wcag412",
+                "TTv5",
+                "TT6.a",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-10.8.1"
+            ],
+            "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+            "help": "ARIA hidden element must not be focusable or contain focusable elements",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
+            "nodes": [
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "focusable-disabled",
+                            "data": null,
+                            "relatedNodes": [
+                                {
+                                    "html": "<button data-testid=\"profile-notifications\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(154, 160, 166); background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">Notifications</button>",
+                                    "target": [
+                                        "button[data-testid=\"profile-notifications\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<button data-testid=\"profile-settings\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(154, 160, 166); background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">Account Settings</button>",
+                                    "target": [
+                                        "button[data-testid=\"profile-settings\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<button data-testid=\"profile-theme-toggle\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(154, 160, 166); background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">Dark Mode</button>",
+                                    "target": [
+                                        "button[data-testid=\"profile-theme-toggle\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<button data-testid=\"profile-logout\" style=\"flex: 1 1 0%; padding: 8px 12px; font-size: 14px; color: rgb(255, 255, 255); background: rgb(21, 87, 176); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">Logout</button>",
+                                    "target": [
+                                        "button[data-testid=\"profile-logout\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                        }
+                    ],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"profile-menu\" aria-label=\"Profile menu\" aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; ...\">",
+                    "target": [
+                        "div[data-testid=\"profile-menu\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                }
+            ]
+        }
+    ],
+    "incomplete": [
+        {
+            "id": "bypass",
+            "impact": "serious",
+            "tags": [
+                "cat.keyboard",
+                "wcag2a",
+                "wcag241",
+                "section508",
+                "section508.22.o",
+                "TTv5",
+                "TT9.a",
+                "EN-301-549",
+                "EN-9.2.4.1",
+                "RGAAv4",
+                "RGAA-12.7.1"
+            ],
+            "description": "Ensure each page has at least one mechanism for a user to bypass navigation and jump straight to the content",
+            "help": "Page must have means to bypass repeated blocks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "internal-link-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "No valid skip link found"
+                        },
+                        {
+                            "id": "header-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a heading"
+                        },
+                        {
+                            "id": "landmark",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a landmark region"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<html lang=\"en\">",
+                    "target": [
+                        "html"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  No valid skip link found\n  Page does not have a heading\n  Page does not have a landmark region"
+                }
+            ]
+        }
+    ]
+}

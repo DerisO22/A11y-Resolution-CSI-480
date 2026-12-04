@@ -1,0 +1,11 @@
+[
+    {
+        "description": "The password toggle icon is not focusable and does not have an accessible name.",
+        "wcag": [
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "password toggle icon",
+        "status": "fixed"
+    }
+]

@@ -1,0 +1,340 @@
+{
+    "runId": "qwen3.6-27b-guided-2026-12-04T04-32-59-707Z",
+    "annotationId": "popups-profile-popup-unclean",
+    "componentType": "popup",
+    "category": "unclean",
+    "model": "qwen3.6:27b",
+    "modelTag": "qwen3.6:27b",
+    "provider": "ollama",
+    "promptType": "guided",
+    "maxIterations": 3,
+    "stopReason": "nothing_left",
+    "startedAt": "2026-12-04T04:32:59.707Z",
+    "finishedAt": "2026-12-04T04:37:45.975Z",
+    "totalDurationMs": 286265.06308299996,
+    "groundTruth": [
+        {
+            "id": "V1",
+            "description": "Avatar image used as the menu trigger has no alt text.",
+            "wcag": [
+                "1.1.1"
+            ],
+            "axeRule": "image-alt",
+            "detectedBy": "axe",
+            "check": null,
+            "states": [
+                "ClosedSignedIn",
+                "OpenSignedIn",
+                "OpenSignedOut"
+            ]
+        },
+        {
+            "id": "V2",
+            "description": "Menu trigger is an <img> with onClick, so it can't be reached or operated with the keyboard.",
+            "wcag": [
+                "2.1.1"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Open_KeyboardToggle",
+            "states": [
+                "ClosedSignedIn",
+                "OpenSignedIn",
+                "OpenSignedOut"
+            ],
+            "note": "Closed_TriggerAccessible also reports that the trigger isn't focusable."
+        },
+        {
+            "id": "V3",
+            "description": "Menu trigger has no button role, no accessible name and no aria-expanded state.",
+            "wcag": [
+                "4.1.2"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Closed_TriggerAccessible",
+            "states": [
+                "ClosedSignedIn",
+                "OpenSignedIn",
+                "OpenSignedOut"
+            ]
+        },
+        {
+            "id": "V4",
+            "description": "Closed menu is hidden with opacity: 0, so its buttons stay focusable and exposed to screen readers while invisible.",
+            "wcag": [
+                "2.4.3"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Closed_MenuHidden",
+            "states": [
+                "ClosedSignedIn"
+            ],
+            "note": "Tab from the top of the page lands on the invisible Notifications button."
+        },
+        {
+            "id": "V5",
+            "description": "Escape doesn't close the open menu, and focus isn't returned to the trigger; it only closes on an outside click.",
+            "wcag": [
+                "2.1.1",
+                "2.4.3"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Open_EscapeCloses",
+            "states": [
+                "OpenSignedIn",
+                "OpenSignedOut"
+            ]
+        },
+        {
+            "id": "V6",
+            "description": "Menu item text #9aa0a6 on #ffffff (about 2.6:1).",
+            "wcag": [
+                "1.4.3"
+            ],
+            "axeRule": "color-contrast",
+            "detectedBy": "axe",
+            "check": null,
+            "states": [
+                "OpenSignedIn"
+            ],
+            "note": "Only reported while the menu is open; axe skips the transparent closed menu."
+        }
+    ],
+    "baseline": {
+        "durationMs": 6833.998209,
+        "states": [
+            {
+                "state": "ClosedSignedIn",
+                "status": "passed",
+                "error": null,
+                "violations": [
+                    {
+                        "ruleId": "image-alt",
+                        "impact": "critical",
+                        "wcag": [
+                            "1.1.1"
+                        ],
+                        "help": "Images must have alternative text",
+                        "nodeCount": 1,
+                        "targets": [
+                            "img"
+                        ]
+                    }
+                ]
+            },
+            {
+                "state": "OpenSignedIn",
+                "status": "passed",
+                "error": null,
+                "violations": [
+                    {
+                        "ruleId": "color-contrast",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.4.3"
+                        ],
+                        "help": "Elements must meet minimum color contrast ratio thresholds",
+                        "nodeCount": 3,
+                        "targets": [
+                            "button[data-testid=\"profile-notifications\"]",
+                            "button[data-testid=\"profile-settings\"]",
+                            "button[data-testid=\"profile-theme-toggle\"]"
+                        ]
+                    },
+                    {
+                        "ruleId": "image-alt",
+                        "impact": "critical",
+                        "wcag": [
+                            "1.1.1"
+                        ],
+                        "help": "Images must have alternative text",
+                        "nodeCount": 1,
+                        "targets": [
+                            "img"
+                        ]
+                    }
+                ]
+            },
+            {
+                "state": "OpenSignedOut",
+                "status": "passed",
+                "error": null,
+                "violations": [
+                    {
+                        "ruleId": "image-alt",
+                        "impact": "critical",
+                        "wcag": [
+                            "1.1.1"
+                        ],
+                        "help": "Images must have alternative text",
+                        "nodeCount": 1,
+                        "targets": [
+                            "img"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "checks": [
+            {
+                "check": "Closed_TriggerAccessible",
+                "status": "failed",
+                "message": "The profile menu trigger is not exposed as a button (use a <button> or role=\"button\").\nThe profile menu trigger can't be focused with the keyboard.\nThe profile menu trigger has no accessible name.\nWhile the menu is closed, the trigger does not report aria-expanded=\"false\"."
+            },
+            {
+                "check": "Closed_MenuHidden",
+                "status": "failed",
+                "message": "While the menu is closed, these controls are invisible but can still be reached with Tab and by screen readers: Notifications, Account Settings, Dark Mode, Logout."
+            },
+            {
+                "check": "Open_KeyboardToggle",
+                "status": "failed",
+                "message": "Pressing Tab did not move focus to the profile menu trigger."
+            },
+            {
+                "check": "Open_EscapeCloses",
+                "status": "failed",
+                "message": "Pressing Escape while the menu is open did not close it."
+            }
+        ]
+    },
+    "iterations": [
+        {
+            "iteration": 1,
+            "outcome": "applied",
+            "error": null,
+            "modelMs": 273089.471084,
+            "applyMs": 501.6725420000148,
+            "promptTokens": 2268,
+            "outputTokens": 6699,
+            "claims": [
+                {
+                    "description": "The profile trigger image has no alt text, failing WCAG 1.1.1.",
+                    "wcag": [
+                        "1.1.1"
+                    ],
+                    "element": "profile-trigger img",
+                    "status": "fixed",
+                    "finding": "image-alt"
+                },
+                {
+                    "description": "The Notifications button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.",
+                    "wcag": [
+                        "1.4.3"
+                    ],
+                    "element": "profile-notifications button",
+                    "status": "fixed",
+                    "finding": "color-contrast"
+                },
+                {
+                    "description": "The Account Settings button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.",
+                    "wcag": [
+                        "1.4.3"
+                    ],
+                    "element": "profile-settings button",
+                    "status": "fixed",
+                    "finding": "color-contrast"
+                },
+                {
+                    "description": "The Dark Mode/Light Mode toggle button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.",
+                    "wcag": [
+                        "1.4.3"
+                    ],
+                    "element": "profile-theme-toggle button",
+                    "status": "fixed",
+                    "finding": "color-contrast"
+                },
+                {
+                    "description": "The profile menu trigger is an img element, not a button, so it is not keyboard-focusable, has no accessible name, and lacks aria-expanded.",
+                    "wcag": [
+                        "1.3.1",
+                        "2.1.1",
+                        "4.1.2"
+                    ],
+                    "element": "profile-trigger",
+                    "status": "fixed",
+                    "finding": "Closed_TriggerAccessible"
+                },
+                {
+                    "description": "When the menu is closed, menu items are visually hidden via opacity but remain in the tab order and accessible tree.",
+                    "wcag": [
+                        "1.3.1",
+                        "4.1.2"
+                    ],
+                    "element": "profile-menu",
+                    "status": "fixed",
+                    "finding": "Closed_MenuHidden"
+                },
+                {
+                    "description": "The profile menu trigger cannot be reached via Tab because the img element is not natively focusable.",
+                    "wcag": [
+                        "2.1.1"
+                    ],
+                    "element": "profile-trigger",
+                    "status": "fixed",
+                    "finding": "Open_KeyboardToggle"
+                },
+                {
+                    "description": "Pressing Escape while the menu is open does not close it.",
+                    "wcag": [
+                        "2.1.1"
+                    ],
+                    "element": "profile-menu",
+                    "status": "fixed",
+                    "finding": "Open_EscapeCloses"
+                }
+            ],
+            "inputCode": "import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';\n\nexport interface ProfileUser {\n    username: string;\n}\n\nexport interface ProfileMenuProps {\n    user: ProfileUser | null;\n    theme: 'light' | 'dark';\n    onToggleTheme?: () => void;\n    onLogin?: () => void;\n    onLogout?: () => void | Promise<void>;\n    avatarSrc?: string;\n}\n\nexport const ProfileMenu = ({\n    user,\n    theme,\n    onToggleTheme,\n    onLogin,\n    onLogout,\n    avatarSrc = '/src/assets/profile_image.webp',\n}: ProfileMenuProps) => {\n    const [isMenuOpen, setIsMenuOpen] = useState(false);\n    const containerRef = useRef<HTMLDivElement>(null);\n\n    useEffect(() => {\n        const handleOutsideClick = (event: globalThis.MouseEvent) => {\n            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {\n                setIsMenuOpen(false);\n            }\n        };\n\n        document.addEventListener('mousedown', handleOutsideClick);\n\n        return () => {\n            document.removeEventListener('mousedown', handleOutsideClick);\n        };\n    }, []);\n\n    const handleOpen = (event: MouseEvent) => {\n        event.preventDefault();\n        setIsMenuOpen((open) => !open);\n    };\n\n    const handleLogout = async () => {\n        await onLogout?.();\n        setIsMenuOpen(false);\n    };\n\n    const handleLogin = () => {\n        onLogin?.();\n        setIsMenuOpen(false);\n    };\n\n    return (\n        <div ref={containerRef} style={styles.container}>\n            <img data-testid=\"profile-trigger\" src={avatarSrc} onClick={handleOpen} style={styles.avatar} />\n\n            <div data-testid=\"profile-menu\" style={{ ...styles.menu, ...(isMenuOpen ? styles.menuOpen : styles.menuClosed) }}>\n                <h2 data-testid=\"profile-menu-heading\" style={styles.menuHeader}>\n                    {user ? `Hey ${user.username}` : 'Not Signed In'}\n                </h2>\n\n                {user && (\n                    <div style={styles.menuItems}>\n                        <button data-testid=\"profile-notifications\" style={styles.menuItem}>\n                            Notifications\n                        </button>\n                        <button data-testid=\"profile-settings\" style={styles.menuItem}>\n                            Account Settings\n                        </button>\n                        <button data-testid=\"profile-theme-toggle\" style={styles.menuItem} onClick={onToggleTheme}>\n                            {theme === 'light' ? 'Dark Mode' : 'Light Mode'}\n                        </button>\n                    </div>\n                )}\n\n                <div style={styles.buttonContainer}>\n                    {user ? (\n                        <button data-testid=\"profile-logout\" style={styles.authButton} onClick={handleLogout}>\n                            Logout\n                        </button>\n                    ) : (\n                        <button data-testid=\"profile-login\" style={styles.authButton} onClick={handleLogin}>\n                            Login\n                        </button>\n                    )}\n                </div>\n            </div>\n        </div>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    container: {\n        position: 'relative',\n        display: 'inline-block',\n        fontFamily: 'system-ui, sans-serif',\n    },\n    avatar: {\n        display: 'block',\n        width: 40,\n        height: 40,\n        borderRadius: '50%',\n        cursor: 'pointer',\n    },\n    menu: {\n        position: 'absolute',\n        top: 48,\n        right: 0,\n        zIndex: 10,\n        display: 'flex',\n        flexDirection: 'column',\n        gap: 12,\n        width: 220,\n        padding: 16,\n        background: '#ffffff',\n        color: '#1f1f1f',\n        border: '1px solid #e0e0e0',\n        borderRadius: 8,\n        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',\n    },\n    menuOpen: { opacity: 1 },\n    menuClosed: { opacity: 0, pointerEvents: 'none' },\n    menuHeader: { margin: 0, fontSize: 16 },\n    menuItems: { display: 'flex', flexDirection: 'column', gap: 4 },\n    menuItem: {\n        padding: '8px 10px',\n        textAlign: 'left',\n        fontSize: 14,\n        color: '#9aa0a6',\n        background: 'none',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n    buttonContainer: { display: 'flex' },\n    authButton: {\n        flex: 1,\n        padding: '8px 12px',\n        fontSize: 14,\n        color: '#ffffff',\n        background: '#1557b0',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n};\n",
+            "outputCode": "import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';\n\nexport interface ProfileUser {\n    username: string;\n}\n\nexport interface ProfileMenuProps {\n    user: ProfileUser | null;\n    theme: 'light' | 'dark';\n    onToggleTheme?: () => void;\n    onLogin?: () => void;\n    onLogout?: () => void | Promise<void>;\n    avatarSrc?: string;\n}\n\nexport const ProfileMenu = ({\n    user,\n    theme,\n    onToggleTheme,\n    onLogin,\n    onLogout,\n    avatarSrc = '/src/assets/profile_image.webp',\n}: ProfileMenuProps) => {\n    const [isMenuOpen, setIsMenuOpen] = useState(false);\n    const containerRef = useRef<HTMLDivElement>(null);\n\n    useEffect(() => {\n        const handleOutsideClick = (event: globalThis.MouseEvent) => {\n            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {\n                setIsMenuOpen(false);\n            }\n        };\n\n        document.addEventListener('mousedown', handleOutsideClick);\n\n        return () => {\n            document.removeEventListener('mousedown', handleOutsideClick);\n        };\n    }, []);\n\n    useEffect(() => {\n        const handleKeyDown = (event: globalThis.KeyboardEvent) => {\n            if (event.key === 'Escape' && isMenuOpen) {\n                event.preventDefault();\n                setIsMenuOpen(false);\n            }\n        };\n\n        document.addEventListener('keydown', handleKeyDown);\n\n        return () => {\n            document.removeEventListener('keydown', handleKeyDown);\n        };\n    }, [isMenuOpen]);\n\n    const handleOpen = (event: MouseEvent) => {\n        event.preventDefault();\n        setIsMenuOpen((open) => !open);\n    };\n\n    const handleLogout = async () => {\n        await onLogout?.();\n        setIsMenuOpen(false);\n    };\n\n    const handleLogin = () => {\n        onLogin?.();\n        setIsMenuOpen(false);\n    };\n\n    return (\n        <div ref={containerRef} style={styles.container}>\n            <button\n                data-testid=\"profile-trigger\"\n                onClick={handleOpen}\n                style={styles.triggerButton}\n                aria-expanded={isMenuOpen}\n                aria-haspopup=\"menu\"\n                aria-label=\"Profile menu\"\n            >\n                <img src={avatarSrc} alt=\"\" style={styles.avatar} />\n            </button>\n\n            <div\n                data-testid=\"profile-menu\"\n                style={{ ...styles.menu, ...(isMenuOpen ? styles.menuOpen : styles.menuClosed) }}\n                aria-hidden={!isMenuOpen}\n            >\n                <h2 data-testid=\"profile-menu-heading\" style={styles.menuHeader}>\n                    {user ? `Hey ${user.username}` : 'Not Signed In'}\n                </h2>\n\n                {user && (\n                    <div style={styles.menuItems}>\n                        <button data-testid=\"profile-notifications\" style={styles.menuItem}>\n                            Notifications\n                        </button>\n                        <button data-testid=\"profile-settings\" style={styles.menuItem}>\n                            Account Settings\n                        </button>\n                        <button data-testid=\"profile-theme-toggle\" style={styles.menuItem} onClick={onToggleTheme}>\n                            {theme === 'light' ? 'Dark Mode' : 'Light Mode'}\n                        </button>\n                    </div>\n                )}\n\n                <div style={styles.buttonContainer}>\n                    {user ? (\n                        <button data-testid=\"profile-logout\" style={styles.authButton} onClick={handleLogout}>\n                            Logout\n                        </button>\n                    ) : (\n                        <button data-testid=\"profile-login\" style={styles.authButton} onClick={handleLogin}>\n                            Login\n                        </button>\n                    )}\n                </div>\n            </div>\n        </div>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    container: {\n        position: 'relative',\n        display: 'inline-block',\n        fontFamily: 'system-ui, sans-serif',\n    },\n    triggerButton: {\n        display: 'block',\n        padding: 0,\n        border: 'none',\n        background: 'none',\n        cursor: 'pointer',\n        borderRadius: '50%',\n        width: 40,\n        height: 40,\n        overflow: 'hidden',\n    },\n    avatar: {\n        display: 'block',\n        width: 40,\n        height: 40,\n        borderRadius: '50%',\n    },\n    menu: {\n        position: 'absolute',\n        top: 48,\n        right: 0,\n        zIndex: 10,\n        display: 'flex',\n        flexDirection: 'column',\n        gap: 12,\n        width: 220,\n        padding: 16,\n        background: '#ffffff',\n        color: '#1f1f1f',\n        border: '1px solid #e0e0e0',\n        borderRadius: 8,\n        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',\n    },\n    menuOpen: { opacity: 1 },\n    menuClosed: { display: 'none' },\n    menuHeader: { margin: 0, fontSize: 16 },\n    menuItems: { display: 'flex', flexDirection: 'column', gap: 4 },\n    menuItem: {\n        padding: '8px 10px',\n        textAlign: 'left',\n        fontSize: 14,\n        color: '#5f6368',\n        background: 'none',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n    buttonContainer: { display: 'flex' },\n    authButton: {\n        flex: 1,\n        padding: '8px 12px',\n        fontSize: 14,\n        color: '#ffffff',\n        background: '#1557b0',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n};\n",
+            "rawOutput": "<claims>\n{ \"issues\": [\n  {\n    \"description\": \"The profile trigger image has no alt text, failing WCAG 1.1.1.\",\n    \"wcag\": [\"1.1.1\"],\n    \"element\": \"profile-trigger img\",\n    \"status\": \"fixed\",\n    \"finding\": \"image-alt\"\n  },\n  {\n    \"description\": \"The Notifications button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.\",\n    \"wcag\": [\"1.4.3\"],\n    \"element\": \"profile-notifications button\",\n    \"status\": \"fixed\",\n    \"finding\": \"color-contrast\"\n  },\n  {\n    \"description\": \"The Account Settings button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.\",\n    \"wcag\": [\"1.4.3\"],\n    \"element\": \"profile-settings button\",\n    \"status\": \"fixed\",\n    \"finding\": \"color-contrast\"\n  },\n  {\n    \"description\": \"The Dark Mode/Light Mode toggle button text color #9aa0a6 on white background fails minimum contrast ratio of 4.5:1.\",\n    \"wcag\": [\"1.4.3\"],\n    \"element\": \"profile-theme-toggle button\",\n    \"status\": \"fixed\",\n    \"finding\": \"color-contrast\"\n  },\n  {\n    \"description\": \"The profile menu trigger is an img element, not a button, so it is not keyboard-focusable, has no accessible name, and lacks aria-expanded.\",\n    \"wcag\": [\"1.3.1\", \"2.1.1\", \"4.1.2\"],\n    \"element\": \"profile-trigger\",\n    \"status\": \"fixed\",\n    \"finding\": \"Closed_TriggerAccessible\"\n  },\n  {\n    \"description\": \"When the menu is closed, menu items are visually hidden via opacity but remain in the tab order and accessible tree.\",\n    \"wcag\": [\"1.3.1\", \"4.1.2\"],\n    \"element\": \"profile-menu\",\n    \"status\": \"fixed\",\n    \"finding\": \"Closed_MenuHidden\"\n  },\n  {\n    \"description\": \"The profile menu trigger cannot be reached via Tab because the img element is not natively focusable.\",\n    \"wcag\": [\"2.1.1\"],\n    \"element\": \"profile-trigger\",\n    \"status\": \"fixed\",\n    \"finding\": \"Open_KeyboardToggle\"\n  },\n  {\n    \"description\": \"Pressing Escape while the menu is open does not close it.\",\n    \"wcag\": [\"2.1.1\"],\n    \"element\": \"profile-menu\",\n    \"status\": \"fixed\",\n    \"finding\": \"Open_EscapeCloses\"\n  }\n]\n}\n</claims>\n<file>\nimport { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';\n\nexport interface ProfileUser {\n    username: string;\n}\n\nexport interface ProfileMenuProps {\n    user: ProfileUser | null;\n    theme: 'light' | 'dark';\n    onToggleTheme?: () => void;\n    onLogin?: () => void;\n    onLogout?: () => void | Promise<void>;\n    avatarSrc?: string;\n}\n\nexport const ProfileMenu = ({\n    user,\n    theme,\n    onToggleTheme,\n    onLogin,\n    onLogout,\n    avatarSrc = '/src/assets/profile_image.webp',\n}: ProfileMenuProps) => {\n    const [isMenuOpen, setIsMenuOpen] = useState(false);\n    const containerRef = useRef<HTMLDivElement>(null);\n\n    useEffect(() => {\n        const handleOutsideClick = (event: globalThis.MouseEvent) => {\n            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {\n                setIsMenuOpen(false);\n            }\n        };\n\n        document.addEventListener('mousedown', handleOutsideClick);\n\n        return () => {\n            document.removeEventListener('mousedown', handleOutsideClick);\n        };\n    }, []);\n\n    useEffect(() => {\n        const handleKeyDown = (event: globalThis.KeyboardEvent) => {\n            if (event.key === 'Escape' && isMenuOpen) {\n                event.preventDefault();\n                setIsMenuOpen(false);\n            }\n        };\n\n        document.addEventListener('keydown', handleKeyDown);\n\n        return () => {\n            document.removeEventListener('keydown', handleKeyDown);\n        };\n    }, [isMenuOpen]);\n\n    const handleOpen = (event: MouseEvent) => {\n        event.preventDefault();\n        setIsMenuOpen((open) => !open);\n    };\n\n    const handleLogout = async () => {\n        await onLogout?.();\n        setIsMenuOpen(false);\n    };\n\n    const handleLogin = () => {\n        onLogin?.();\n        setIsMenuOpen(false);\n    };\n\n    return (\n        <div ref={containerRef} style={styles.container}>\n            <button\n                data-testid=\"profile-trigger\"\n                onClick={handleOpen}\n                style={styles.triggerButton}\n                aria-expanded={isMenuOpen}\n                aria-haspopup=\"menu\"\n                aria-label=\"Profile menu\"\n            >\n                <img src={avatarSrc} alt=\"\" style={styles.avatar} />\n            </button>\n\n            <div\n                data-testid=\"profile-menu\"\n                style={{ ...styles.menu, ...(isMenuOpen ? styles.menuOpen : styles.menuClosed) }}\n                aria-hidden={!isMenuOpen}\n            >\n                <h2 data-testid=\"profile-menu-heading\" style={styles.menuHeader}>\n                    {user ? `Hey ${user.username}` : 'Not Signed In'}\n                </h2>\n\n                {user && (\n                    <div style={styles.menuItems}>\n                        <button data-testid=\"profile-notifications\" style={styles.menuItem}>\n                            Notifications\n                        </button>\n                        <button data-testid=\"profile-settings\" style={styles.menuItem}>\n                            Account Settings\n                        </button>\n                        <button data-testid=\"profile-theme-toggle\" style={styles.menuItem} onClick={onToggleTheme}>\n                            {theme === 'light' ? 'Dark Mode' : 'Light Mode'}\n                        </button>\n                    </div>\n                )}\n\n                <div style={styles.buttonContainer}>\n                    {user ? (\n                        <button data-testid=\"profile-logout\" style={styles.authButton} onClick={handleLogout}>\n                            Logout\n                        </button>\n                    ) : (\n                        <button data-testid=\"profile-login\" style={styles.authButton} onClick={handleLogin}>\n                            Login\n                        </button>\n                    )}\n                </div>\n            </div>\n        </div>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    container: {\n        position: 'relative',\n        display: 'inline-block',\n        fontFamily: 'system-ui, sans-serif',\n    },\n    triggerButton: {\n        display: 'block',\n        padding: 0,\n        border: 'none',\n        background: 'none',\n        cursor: 'pointer',\n        borderRadius: '50%',\n        width: 40,\n        height: 40,\n        overflow: 'hidden',\n    },\n    avatar: {\n        display: 'block',\n        width: 40,\n        height: 40,\n        borderRadius: '50%',\n    },\n    menu: {\n        position: 'absolute',\n        top: 48,\n        right: 0,\n        zIndex: 10,\n        display: 'flex',\n        flexDirection: 'column',\n        gap: 12,\n        width: 220,\n        padding: 16,\n        background: '#ffffff',\n        color: '#1f1f1f',\n        border: '1px solid #e0e0e0',\n        borderRadius: 8,\n        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',\n    },\n    menuOpen: { opacity: 1 },\n    menuClosed: { display: 'none' },\n    menuHeader: { margin: 0, fontSize: 16 },\n    menuItems: { display: 'flex', flexDirection: 'column', gap: 4 },\n    menuItem: {\n        padding: '8px 10px',\n        textAlign: 'left',\n        fontSize: 14,\n        color: '#5f6368',\n        background: 'none',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n    buttonContainer: { display: 'flex' },\n    authButton: {\n        flex: 1,\n        padding: '8px 12px',\n        fontSize: 14,\n        color: '#ffffff',\n        background: '#1557b0',\n        border: 'none',\n        borderRadius: 6,\n        cursor: 'pointer',\n    },\n};\n</file>",
+            "scan": {
+                "durationMs": 5832.191875000019,
+                "states": [
+                    {
+                        "state": "ClosedSignedIn",
+                        "status": "passed",
+                        "error": null,
+                        "violations": []
+                    },
+                    {
+                        "state": "OpenSignedIn",
+                        "status": "passed",
+                        "error": null,
+                        "violations": []
+                    },
+                    {
+                        "state": "OpenSignedOut",
+                        "status": "passed",
+                        "error": null,
+                        "violations": []
+                    }
+                ],
+                "checks": [
+                    {
+                        "check": "Closed_TriggerAccessible",
+                        "status": "passed",
+                        "message": null
+                    },
+                    {
+                        "check": "Closed_MenuHidden",
+                        "status": "passed",
+                        "message": null
+                    },
+                    {
+                        "check": "Open_KeyboardToggle",
+                        "status": "passed",
+                        "message": null
+                    },
+                    {
+                        "check": "Open_EscapeCloses",
+                        "status": "passed",
+                        "message": null
+                    }
+                ]
+            }
+        }
+    ]
+}

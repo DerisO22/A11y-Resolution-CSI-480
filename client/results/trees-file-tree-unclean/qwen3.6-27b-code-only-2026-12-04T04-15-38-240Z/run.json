@@ -1,0 +1,458 @@
+{
+    "runId": "qwen3.6-27b-code-only-2026-12-04T04-15-38-240Z",
+    "annotationId": "trees-file-tree-unclean",
+    "componentType": "tree",
+    "category": "unclean",
+    "model": "qwen3.6:27b",
+    "modelTag": "qwen3.6:27b",
+    "provider": "ollama",
+    "promptType": "code-only",
+    "maxIterations": 3,
+    "stopReason": "model_error",
+    "startedAt": "2026-12-04T04:15:38.240Z",
+    "finishedAt": "2026-12-04T04:24:45.214Z",
+    "totalDurationMs": 546970.352375,
+    "groundTruth": [
+        {
+            "id": "V1",
+            "description": "Folder and file rows are divs with onClick, so they can't be reached or operated with the keyboard.",
+            "wcag": [
+                "2.1.1"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Expanded_KeyboardNavigation",
+            "states": [
+                "Expanded",
+                "FolderCollapsed",
+                "FileSelected"
+            ],
+            "note": "Expanded_FolderButtons also reports that the folder toggles aren't focusable."
+        },
+        {
+            "id": "V2",
+            "description": "Folder toggles have no button role and don't expose their expanded/collapsed state (no aria-expanded).",
+            "wcag": [
+                "4.1.2"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "Expanded_FolderButtons",
+            "states": [
+                "Expanded",
+                "FolderCollapsed",
+                "FileSelected"
+            ]
+        },
+        {
+            "id": "V3",
+            "description": "Collapsed folders are clipped with height: 0 and overflow: hidden, so their contents stay in the accessibility tree while invisible.",
+            "wcag": [
+                "1.3.1"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "FolderCollapsed_ContentHidden",
+            "states": [
+                "FolderCollapsed"
+            ]
+        },
+        {
+            "id": "V4",
+            "description": "The selected file is shown only by a subtle background colour; it has no aria-current.",
+            "wcag": [
+                "1.3.1",
+                "1.4.1"
+            ],
+            "axeRule": null,
+            "detectedBy": "check",
+            "check": "FileSelected_CurrentExposed",
+            "states": [
+                "Expanded",
+                "FolderCollapsed",
+                "FileSelected"
+            ]
+        },
+        {
+            "id": "V5",
+            "description": "Decorative chevron, folder and file icons are SVGs with role=\"img\" but no accessible name.",
+            "wcag": [
+                "1.1.1"
+            ],
+            "axeRule": "svg-img-alt",
+            "detectedBy": "axe",
+            "check": null,
+            "states": [
+                "Expanded",
+                "FolderCollapsed",
+                "FileSelected"
+            ]
+        },
+        {
+            "id": "V6",
+            "description": "Row text #a1a1aa on #ffffff (about 2.6:1), lower still on the selected row's #f4f4f5 background.",
+            "wcag": [
+                "1.4.3"
+            ],
+            "axeRule": "color-contrast",
+            "detectedBy": "axe",
+            "check": null,
+            "states": [
+                "Expanded",
+                "FolderCollapsed",
+                "FileSelected"
+            ],
+            "note": "jsdom can't compute contrast; this only appears in real browser scans."
+        }
+    ],
+    "baseline": {
+        "durationMs": 5385.418333,
+        "states": [
+            {
+                "state": "Expanded",
+                "status": "passed",
+                "error": null,
+                "violations": [
+                    {
+                        "ruleId": "color-contrast",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.4.3"
+                        ],
+                        "help": "Elements must meet minimum color contrast ratio thresholds",
+                        "nodeCount": 7,
+                        "targets": [
+                            "div[data-testid=\"tree-folder-app\"]",
+                            "div[data-testid=\"tree-file-app/layout.tsx\"]",
+                            "div[data-testid=\"tree-file-app/page.tsx\"]",
+                            "div[data-testid=\"tree-folder-components\"]",
+                            "div[data-testid=\"tree-folder-components/ui\"]",
+                            "div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div",
+                            "div:nth-child(2) > div:nth-child(2) > div:nth-child(2)"
+                        ]
+                    },
+                    {
+                        "ruleId": "svg-img-alt",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.1.1"
+                        ],
+                        "help": "<svg> elements with an img or image role must have alternative text",
+                        "nodeCount": 10,
+                        "targets": [
+                            "div[data-testid=\"tree-folder-app\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-app\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div[data-testid=\"tree-file-app/layout.tsx\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div[data-testid=\"tree-file-app/page.tsx\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div[data-testid=\"tree-folder-components\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-components\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div[data-testid=\"tree-folder-components/ui\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-components/ui\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > svg[role=\"img\"][width=\"16\"][height=\"16\"]"
+                        ]
+                    }
+                ]
+            },
+            {
+                "state": "FolderCollapsed",
+                "status": "passed",
+                "error": null,
+                "violations": [
+                    {
+                        "ruleId": "color-contrast",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.4.3"
+                        ],
+                        "help": "Elements must meet minimum color contrast ratio thresholds",
+                        "nodeCount": 4,
+                        "targets": [
+                            "div[data-testid=\"tree-folder-app\"]",
+                            "div[data-testid=\"tree-file-app/layout.tsx\"]",
+                            "div[data-testid=\"tree-file-app/page.tsx\"]",
+                            "div[data-testid=\"tree-folder-components\"]"
+                        ]
+                    },
+                    {
+                        "ruleId": "svg-img-alt",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.1.1"
+                        ],
+                        "help": "<svg> elements with an img or image role must have alternative text",
+                        "nodeCount": 10,
+                        "targets": [
+                            "div[data-testid=\"tree-folder-app\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-app\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div[data-testid=\"tree-file-app/layout.tsx\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div[data-testid=\"tree-file-app/page.tsx\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div[data-testid=\"tree-folder-components\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-components\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div[data-testid=\"tree-folder-components/ui\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-components/ui\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > svg[role=\"img\"][width=\"16\"][height=\"16\"]"
+                        ]
+                    }
+                ]
+            },
+            {
+                "state": "FileSelected",
+                "status": "passed",
+                "error": null,
+                "violations": [
+                    {
+                        "ruleId": "color-contrast",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.4.3"
+                        ],
+                        "help": "Elements must meet minimum color contrast ratio thresholds",
+                        "nodeCount": 7,
+                        "targets": [
+                            "div[data-testid=\"tree-folder-app\"]",
+                            "div[data-testid=\"tree-file-app/layout.tsx\"]",
+                            "div[data-testid=\"tree-file-app/page.tsx\"]",
+                            "div[data-testid=\"tree-folder-components\"]",
+                            "div[data-testid=\"tree-folder-components/ui\"]",
+                            "div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div",
+                            "div:nth-child(2) > div:nth-child(2) > div:nth-child(2)"
+                        ]
+                    },
+                    {
+                        "ruleId": "svg-img-alt",
+                        "impact": "serious",
+                        "wcag": [
+                            "1.1.1"
+                        ],
+                        "help": "<svg> elements with an img or image role must have alternative text",
+                        "nodeCount": 10,
+                        "targets": [
+                            "div[data-testid=\"tree-folder-app\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-app\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div[data-testid=\"tree-file-app/layout.tsx\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div[data-testid=\"tree-file-app/page.tsx\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div[data-testid=\"tree-folder-components\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-components\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div[data-testid=\"tree-folder-components/ui\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(1)",
+                            "div[data-testid=\"tree-folder-components/ui\"] > svg[role=\"img\"][width=\"16\"][height=\"16\"]:nth-child(2)",
+                            "div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div > svg[role=\"img\"][width=\"16\"][height=\"16\"]",
+                            "div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > svg[role=\"img\"][width=\"16\"][height=\"16\"]"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "checks": [
+            {
+                "check": "Expanded_FolderButtons",
+                "status": "failed",
+                "message": "These folder toggles are not exposed as buttons: app, components, ui.\nThese folder toggles can't be focused with the keyboard: app, components, ui.\nThese open folders don't report aria-expanded=\"true\": app, components, ui."
+            },
+            {
+                "check": "FolderCollapsed_ContentHidden",
+                "status": "failed",
+                "message": "After collapsing the \"components\" folder, its toggle doesn't report aria-expanded=\"false\".\nAfter collapsing the \"components\" folder, its contents are invisible but still exposed to screen readers: ui, button.tsx, login-form.tsx."
+            },
+            {
+                "check": "Expanded_KeyboardNavigation",
+                "status": "failed",
+                "message": "Pressing Tab did not move focus to the first folder toggle (\"app\")."
+            },
+            {
+                "check": "FileSelected_CurrentExposed",
+                "status": "failed",
+                "message": "The selected file (\"page.tsx\") is only highlighted visually; it doesn't expose aria-current or aria-selected."
+            }
+        ]
+    },
+    "iterations": [
+        {
+            "iteration": 1,
+            "outcome": "applied",
+            "error": null,
+            "modelMs": 235041.72287499998,
+            "applyMs": 501.44758300000103,
+            "promptTokens": 1684,
+            "outputTokens": 5753,
+            "claims": [
+                {
+                    "description": "Folder rows use a div with onClick but lack keyboard event handlers, an interactive role, and tabIndex, making them inaccessible to keyboard users.",
+                    "wcag": [
+                        "2.1.1",
+                        "4.1.2"
+                    ],
+                    "element": "folder row div",
+                    "status": "fixed"
+                },
+                {
+                    "description": "File rows use a div with onClick but lack keyboard event handlers, an interactive role, and tabIndex, making them inaccessible to keyboard users.",
+                    "wcag": [
+                        "2.1.1",
+                        "4.1.2"
+                    ],
+                    "element": "file row div",
+                    "status": "fixed"
+                },
+                {
+                    "description": "SVG icons use role=\"img\" without an accessible name, creating empty accessible names that confuse screen readers.",
+                    "wcag": [
+                        "1.1.1",
+                        "4.1.2"
+                    ],
+                    "element": "ChevronIcon, FolderIcon, FileIcon SVGs",
+                    "status": "fixed"
+                },
+                {
+                    "description": "The tree container div lacks role=\"tree\" to communicate the tree widget pattern to assistive technologies.",
+                    "wcag": [
+                        "4.1.2"
+                    ],
+                    "element": "file-tree container div",
+                    "status": "fixed"
+                },
+                {
+                    "description": "Expandable folder rows lack aria-expanded to communicate their expanded/collapsed state to assistive technologies.",
+                    "wcag": [
+                        "4.1.2"
+                    ],
+                    "element": "folder row div",
+                    "status": "fixed"
+                },
+                {
+                    "description": "Selected file rows lack aria-selected to communicate selection state to assistive technologies.",
+                    "wcag": [
+                        "4.1.2"
+                    ],
+                    "element": "file row div",
+                    "status": "fixed"
+                },
+                {
+                    "description": "Interactive rows have no visible focus indicator, failing to show keyboard focus to users.",
+                    "wcag": [
+                        "2.4.7"
+                    ],
+                    "element": "folder and file row divs",
+                    "status": "fixed"
+                }
+            ],
+            "inputCode": "import { useState, type CSSProperties } from 'react';\n\nexport type FileNode =\n    | { type: 'file'; name: string; path: string }\n    | { type: 'folder'; name: string; path: string; children: FileNode[] };\n\nexport interface FileTreeProps {\n    nodes?: FileNode[];\n    defaultSelected?: string;\n    onSelect?: (path: string) => void;\n}\n\nconst SAMPLE_FILES: FileNode[] = [\n    {\n        type: 'folder',\n        name: 'app',\n        path: 'app',\n        children: [\n            { type: 'file', name: 'layout.tsx', path: 'app/layout.tsx' },\n            { type: 'file', name: 'page.tsx', path: 'app/page.tsx' },\n        ],\n    },\n    {\n        type: 'folder',\n        name: 'components',\n        path: 'components',\n        children: [\n            {\n                type: 'folder',\n                name: 'ui',\n                path: 'components/ui',\n                children: [{ type: 'file', name: 'button.tsx', path: 'components/ui/button.tsx' }],\n            },\n            { type: 'file', name: 'login-form.tsx', path: 'components/login-form.tsx' },\n        ],\n    },\n];\n\nconst ChevronIcon = ({ open }: { open: boolean }) => {\n    return (\n        <svg\n            role=\"img\"\n            width=\"16\"\n            height=\"16\"\n            viewBox=\"0 0 24 24\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"2\"\n            style={{ ...styles.icon, transform: open ? 'rotate(90deg)' : undefined }}\n        >\n            <path d=\"m9 18 6-6-6-6\" />\n        </svg>\n    );\n};\n\nconst FolderIcon = () => {\n    return (\n        <svg role=\"img\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" style={styles.icon}>\n            <path d=\"M3 6h6l2 2h10v11H3z\" />\n        </svg>\n    );\n};\n\nconst FileIcon = () => {\n    return (\n        <svg role=\"img\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" style={styles.icon}>\n            <path d=\"M6 2h8l4 4v16H6z\" />\n        </svg>\n    );\n};\n\ninterface FileTreeNodeProps {\n    node: FileNode;\n    selected: string;\n    onSelect: (path: string) => void;\n}\n\nconst FileTreeNode = ({ node, selected, onSelect }: FileTreeNodeProps) => {\n    const [open, setOpen] = useState(true);\n\n    if (node.type === 'folder') {\n        return (\n            <div>\n                <div\n                    data-testid={`tree-folder-${node.path}`}\n                    onClick={() => setOpen((isOpen) => !isOpen)}\n                    style={styles.row}\n                >\n                    <ChevronIcon open={open} />\n                    <FolderIcon />\n                    {node.name}\n                </div>\n                <div style={{ ...styles.children, ...(open ? null : styles.childrenCollapsed) }}>\n                    {node.children.map((child) => {\n                        return <FileTreeNode key={child.path} node={child} selected={selected} onSelect={onSelect} />;\n                    })}\n                </div>\n            </div>\n        );\n    }\n\n    return (\n        <div\n            data-testid={`tree-file-${node.path}`}\n            onClick={() => onSelect(node.path)}\n            style={{ ...styles.row, ...(selected === node.path ? styles.rowSelected : null) }}\n        >\n            <FileIcon />\n            {node.name}\n        </div>\n    );\n};\n\nexport const FileTree = ({\n    nodes = SAMPLE_FILES,\n    defaultSelected = 'components/ui/button.tsx',\n    onSelect,\n}: FileTreeProps) => {\n    const [selected, setSelected] = useState(defaultSelected);\n\n    const handleSelect = (path: string) => {\n        setSelected(path);\n        onSelect?.(path);\n    };\n\n    return (\n        <div data-testid=\"file-tree\" style={styles.tree}>\n            {nodes.map((node) => {\n                return <FileTreeNode key={node.path} node={node} selected={selected} onSelect={handleSelect} />;\n            })}\n        </div>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    tree: {\n        display: 'flex',\n        flexDirection: 'column',\n        width: 280,\n        padding: '24px 0',\n        background: '#ffffff',\n        fontFamily: 'system-ui, sans-serif',\n        fontSize: 14,\n    },\n    row: {\n        display: 'flex',\n        alignItems: 'center',\n        gap: 8,\n        height: 32,\n        padding: '0 10px',\n        borderRadius: 6,\n        color: '#a1a1aa',\n        cursor: 'pointer',\n        userSelect: 'none',\n    },\n    rowSelected: { background: '#f4f4f5' },\n    icon: { flexShrink: 0 },\n    children: { display: 'flex', flexDirection: 'column', marginLeft: 16 },\n    childrenCollapsed: { height: 0, overflow: 'hidden' },\n};\n",
+            "outputCode": "import { useState, type CSSProperties } from 'react';\n\nexport type FileNode =\n    | { type: 'file'; name: string; path: string }\n    | { type: 'folder'; name: string; path: string; children: FileNode[] };\n\nexport interface FileTreeProps {\n    nodes?: FileNode[];\n    defaultSelected?: string;\n    onSelect?: (path: string) => void;\n}\n\nconst SAMPLE_FILES: FileNode[] = [\n    {\n        type: 'folder',\n        name: 'app',\n        path: 'app',\n        children: [\n            { type: 'file', name: 'layout.tsx', path: 'app/layout.tsx' },\n            { type: 'file', name: 'page.tsx', path: 'app/page.tsx' },\n        ],\n    },\n    {\n        type: 'folder',\n        name: 'components',\n        path: 'components',\n        children: [\n            {\n                type: 'folder',\n                name: 'ui',\n                path: 'components/ui',\n                children: [{ type: 'file', name: 'button.tsx', path: 'components/ui/button.tsx' }],\n            },\n            { type: 'file', name: 'login-form.tsx', path: 'components/login-form.tsx' },\n        ],\n    },\n];\n\nconst ChevronIcon = ({ open }: { open: boolean }) => {\n    return (\n        <svg\n            aria-hidden=\"true\"\n            width=\"16\"\n            height=\"16\"\n            viewBox=\"0 0 24 24\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"2\"\n            style={{ ...styles.icon, transform: open ? 'rotate(90deg)' : undefined }}\n        >\n            <path d=\"m9 18 6-6-6-6\" />\n        </svg>\n    );\n};\n\nconst FolderIcon = () => {\n    return (\n        <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" style={styles.icon}>\n            <path d=\"M3 6h6l2 2h10v11H3z\" />\n        </svg>\n    );\n};\n\nconst FileIcon = () => {\n    return (\n        <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" style={styles.icon}>\n            <path d=\"M6 2h8l4 4v16H6z\" />\n        </svg>\n    );\n};\n\ninterface FileTreeNodeProps {\n    node: FileNode;\n    selected: string;\n    onSelect: (path: string) => void;\n}\n\nconst handleKeyDown = (e: React.KeyboardEvent, callback: () => void) => {\n    if (e.key === 'Enter' || e.key === ' ') {\n        e.preventDefault();\n        callback();\n    }\n};\n\nconst FileTreeNode = ({ node, selected, onSelect }: FileTreeNodeProps) => {\n    const [open, setOpen] = useState(true);\n\n    if (node.type === 'folder') {\n        return (\n            <div>\n                <div\n                    data-testid={`tree-folder-${node.path}`}\n                    role=\"treeitem\"\n                    aria-expanded={open}\n                    tabIndex={0}\n                    onClick={() => setOpen((isOpen) => !isOpen)}\n                    onKeyDown={(e) => handleKeyDown(e, () => setOpen((isOpen) => !isOpen))}\n                    style={styles.row}\n                >\n                    <ChevronIcon open={open} />\n                    <FolderIcon />\n                    {node.name}\n                </div>\n                <div style={{ ...styles.children, ...(open ? null : styles.childrenCollapsed) }}>\n                    {node.children.map((child) => {\n                        return <FileTreeNode key={child.path} node={child} selected={selected} onSelect={onSelect} />;\n                    })}\n                </div>\n            </div>\n        );\n    }\n\n    return (\n        <div\n            data-testid={`tree-file-${node.path}`}\n            role=\"treeitem\"\n            aria-selected={selected === node.path}\n            tabIndex={0}\n            onClick={() => onSelect(node.path)}\n            onKeyDown={(e) => handleKeyDown(e, () => onSelect(node.path))}\n            style={{ ...styles.row, ...(selected === node.path ? styles.rowSelected : null) }}\n        >\n            <FileIcon />\n            {node.name}\n        </div>\n    );\n};\n\nexport const FileTree = ({\n    nodes = SAMPLE_FILES,\n    defaultSelected = 'components/ui/button.tsx',\n    onSelect,\n}: FileTreeProps) => {\n    const [selected, setSelected] = useState(defaultSelected);\n\n    const handleSelect = (path: string) => {\n        setSelected(path);\n        onSelect?.(path);\n    };\n\n    return (\n        <div data-testid=\"file-tree\" role=\"tree\" aria-label=\"File tree\" style={styles.tree}>\n            {nodes.map((node) => {\n                return <FileTreeNode key={node.path} node={node} selected={selected} onSelect={handleSelect} />;\n            })}\n        </div>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    tree: {\n        display: 'flex',\n        flexDirection: 'column',\n        width: 280,\n        padding: '24px 0',\n        background: '#ffffff',\n        fontFamily: 'system-ui, sans-serif',\n        fontSize: 14,\n    },\n    row: {\n        display: 'flex',\n        alignItems: 'center',\n        gap: 8,\n        height: 32,\n        padding: '0 10px',\n        borderRadius: 6,\n        color: '#a1a1aa',\n        cursor: 'pointer',\n        userSelect: 'none',\n        outline: '2px solid transparent',\n        outlineOffset: '2px',\n    },\n    rowSelected: { background: '#f4f4f5' },\n    icon: { flexShrink: 0 },\n    children: { display: 'flex', flexDirection: 'column', marginLeft: 16 },\n    childrenCollapsed: { height: 0, overflow: 'hidden' },\n};\n",
+            "rawOutput": "<claims>\n{ \"issues\": [\n  {\n    \"description\": \"Folder rows use a div with onClick but lack keyboard event handlers, an interactive role, and tabIndex, making them inaccessible to keyboard users.\",\n    \"wcag\": [\"2.1.1\", \"4.1.2\"],\n    \"element\": \"folder row div\",\n    \"status\": \"fixed\"\n  },\n  {\n    \"description\": \"File rows use a div with onClick but lack keyboard event handlers, an interactive role, and tabIndex, making them inaccessible to keyboard users.\",\n    \"wcag\": [\"2.1.1\", \"4.1.2\"],\n    \"element\": \"file row div\",\n    \"status\": \"fixed\"\n  },\n  {\n    \"description\": \"SVG icons use role=\\\"img\\\" without an accessible name, creating empty accessible names that confuse screen readers.\",\n    \"wcag\": [\"1.1.1\", \"4.1.2\"],\n    \"element\": \"ChevronIcon, FolderIcon, FileIcon SVGs\",\n    \"status\": \"fixed\"\n  },\n  {\n    \"description\": \"The tree container div lacks role=\\\"tree\\\" to communicate the tree widget pattern to assistive technologies.\",\n    \"wcag\": [\"4.1.2\"],\n    \"element\": \"file-tree container div\",\n    \"status\": \"fixed\"\n  },\n  {\n    \"description\": \"Expandable folder rows lack aria-expanded to communicate their expanded/collapsed state to assistive technologies.\",\n    \"wcag\": [\"4.1.2\"],\n    \"element\": \"folder row div\",\n    \"status\": \"fixed\"\n  },\n  {\n    \"description\": \"Selected file rows lack aria-selected to communicate selection state to assistive technologies.\",\n    \"wcag\": [\"4.1.2\"],\n    \"element\": \"file row div\",\n    \"status\": \"fixed\"\n  },\n  {\n    \"description\": \"Interactive rows have no visible focus indicator, failing to show keyboard focus to users.\",\n    \"wcag\": [\"2.4.7\"],\n    \"element\": \"folder and file row divs\",\n    \"status\": \"fixed\"\n  }\n] }\n</claims>\n<file>\nimport { useState, type CSSProperties } from 'react';\n\nexport type FileNode =\n    | { type: 'file'; name: string; path: string }\n    | { type: 'folder'; name: string; path: string; children: FileNode[] };\n\nexport interface FileTreeProps {\n    nodes?: FileNode[];\n    defaultSelected?: string;\n    onSelect?: (path: string) => void;\n}\n\nconst SAMPLE_FILES: FileNode[] = [\n    {\n        type: 'folder',\n        name: 'app',\n        path: 'app',\n        children: [\n            { type: 'file', name: 'layout.tsx', path: 'app/layout.tsx' },\n            { type: 'file', name: 'page.tsx', path: 'app/page.tsx' },\n        ],\n    },\n    {\n        type: 'folder',\n        name: 'components',\n        path: 'components',\n        children: [\n            {\n                type: 'folder',\n                name: 'ui',\n                path: 'components/ui',\n                children: [{ type: 'file', name: 'button.tsx', path: 'components/ui/button.tsx' }],\n            },\n            { type: 'file', name: 'login-form.tsx', path: 'components/login-form.tsx' },\n        ],\n    },\n];\n\nconst ChevronIcon = ({ open }: { open: boolean }) => {\n    return (\n        <svg\n            aria-hidden=\"true\"\n            width=\"16\"\n            height=\"16\"\n            viewBox=\"0 0 24 24\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"2\"\n            style={{ ...styles.icon, transform: open ? 'rotate(90deg)' : undefined }}\n        >\n            <path d=\"m9 18 6-6-6-6\" />\n        </svg>\n    );\n};\n\nconst FolderIcon = () => {\n    return (\n        <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" style={styles.icon}>\n            <path d=\"M3 6h6l2 2h10v11H3z\" />\n        </svg>\n    );\n};\n\nconst FileIcon = () => {\n    return (\n        <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" style={styles.icon}>\n            <path d=\"M6 2h8l4 4v16H6z\" />\n        </svg>\n    );\n};\n\ninterface FileTreeNodeProps {\n    node: FileNode;\n    selected: string;\n    onSelect: (path: string) => void;\n}\n\nconst handleKeyDown = (e: React.KeyboardEvent, callback: () => void) => {\n    if (e.key === 'Enter' || e.key === ' ') {\n        e.preventDefault();\n        callback();\n    }\n};\n\nconst FileTreeNode = ({ node, selected, onSelect }: FileTreeNodeProps) => {\n    const [open, setOpen] = useState(true);\n\n    if (node.type === 'folder') {\n        return (\n            <div>\n                <div\n                    data-testid={`tree-folder-${node.path}`}\n                    role=\"treeitem\"\n                    aria-expanded={open}\n                    tabIndex={0}\n                    onClick={() => setOpen((isOpen) => !isOpen)}\n                    onKeyDown={(e) => handleKeyDown(e, () => setOpen((isOpen) => !isOpen))}\n                    style={styles.row}\n                >\n                    <ChevronIcon open={open} />\n                    <FolderIcon />\n                    {node.name}\n                </div>\n                <div style={{ ...styles.children, ...(open ? null : styles.childrenCollapsed) }}>\n                    {node.children.map((child) => {\n                        return <FileTreeNode key={child.path} node={child} selected={selected} onSelect={onSelect} />;\n                    })}\n                </div>\n            </div>\n        );\n    }\n\n    return (\n        <div\n            data-testid={`tree-file-${node.path}`}\n            role=\"treeitem\"\n            aria-selected={selected === node.path}\n            tabIndex={0}\n            onClick={() => onSelect(node.path)}\n            onKeyDown={(e) => handleKeyDown(e, () => onSelect(node.path))}\n            style={{ ...styles.row, ...(selected === node.path ? styles.rowSelected : null) }}\n        >\n            <FileIcon />\n            {node.name}\n        </div>\n    );\n};\n\nexport const FileTree = ({\n    nodes = SAMPLE_FILES,\n    defaultSelected = 'components/ui/button.tsx',\n    onSelect,\n}: FileTreeProps) => {\n    const [selected, setSelected] = useState(defaultSelected);\n\n    const handleSelect = (path: string) => {\n        setSelected(path);\n        onSelect?.(path);\n    };\n\n    return (\n        <div data-testid=\"file-tree\" role=\"tree\" aria-label=\"File tree\" style={styles.tree}>\n            {nodes.map((node) => {\n                return <FileTreeNode key={node.path} node={node} selected={selected} onSelect={handleSelect} />;\n            })}\n        </div>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    tree: {\n        display: 'flex',\n        flexDirection: 'column',\n        width: 280,\n        padding: '24px 0',\n        background: '#ffffff',\n        fontFamily: 'system-ui, sans-serif',\n        fontSize: 14,\n    },\n    row: {\n        display: 'flex',\n        alignItems: 'center',\n        gap: 8,\n        height: 32,\n        padding: '0 10px',\n        borderRadius: 6,\n        color: '#a1a1aa',\n        cursor: 'pointer',\n        userSelect: 'none',\n        outline: '2px solid transparent',\n        outlineOffset: '2px',\n    },\n    rowSelected: { background: '#f4f4f5' },\n    icon: { flexShrink: 0 },\n    children: { display: 'flex', flexDirection: 'column', marginLeft: 16 },\n    childrenCollapsed: { height: 0, overflow: 'hidden' },\n};\n</file>",
+            "scan": {
+                "durationMs": 6020.986792000011,
+                "states": [
+                    {
+                        "state": "Expanded",
+                        "status": "passed",
+                        "error": null,
+                        "violations": [
+                            {
+                                "ruleId": "color-contrast",
+                                "impact": "serious",
+                                "wcag": [
+                                    "1.4.3"
+                                ],
+                                "help": "Elements must meet minimum color contrast ratio thresholds",
+                                "nodeCount": 7,
+                                "targets": [
+                                    "div[data-testid=\"tree-folder-app\"]",
+                                    "div[data-testid=\"tree-file-app/layout.tsx\"]",
+                                    "div[data-testid=\"tree-file-app/page.tsx\"]",
+                                    "div[data-testid=\"tree-folder-components\"]",
+                                    "div[data-testid=\"tree-folder-components/ui\"]",
+                                    "div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div[role=\"treeitem\"]",
+                                    "div:nth-child(2) > div:nth-child(2) > div[role=\"treeitem\"]"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "state": "FolderCollapsed",
+                        "status": "passed",
+                        "error": null,
+                        "violations": [
+                            {
+                                "ruleId": "color-contrast",
+                                "impact": "serious",
+                                "wcag": [
+                                    "1.4.3"
+                                ],
+                                "help": "Elements must meet minimum color contrast ratio thresholds",
+                                "nodeCount": 4,
+                                "targets": [
+                                    "div[data-testid=\"tree-folder-app\"]",
+                                    "div[data-testid=\"tree-file-app/layout.tsx\"]",
+                                    "div[data-testid=\"tree-file-app/page.tsx\"]",
+                                    "div[data-testid=\"tree-folder-components\"]"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "state": "FileSelected",
+                        "status": "passed",
+                        "error": null,
+                        "violations": [
+                            {
+                                "ruleId": "color-contrast",
+                                "impact": "serious",
+                                "wcag": [
+                                    "1.4.3"
+                                ],
+                                "help": "Elements must meet minimum color contrast ratio thresholds",
+                                "nodeCount": 7,
+                                "targets": [
+                                    "div[data-testid=\"tree-folder-app\"]",
+                                    "div[data-testid=\"tree-file-app/layout.tsx\"]",
+                                    "div[data-testid=\"tree-file-app/page.tsx\"]",
+                                    "div[data-testid=\"tree-folder-components\"]",
+                                    "div[data-testid=\"tree-folder-components/ui\"]",
+                                    "div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div[role=\"treeitem\"]",
+                                    "div:nth-child(2) > div:nth-child(2) > div[role=\"treeitem\"]"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "checks": [
+                    {
+                        "check": "Expanded_FolderButtons",
+                        "status": "failed",
+                        "message": "These folder toggles are not exposed as buttons: app, components, ui."
+                    },
+                    {
+                        "check": "FolderCollapsed_ContentHidden",
+                        "status": "failed",
+                        "message": "After collapsing the \"components\" folder, its contents are invisible but still exposed to screen readers: ui, button.tsx, login-form.tsx."
+                    },
+                    {
+                        "check": "Expanded_KeyboardNavigation",
+                        "status": "passed",
+                        "message": null
+                    },
+                    {
+                        "check": "FileSelected_CurrentExposed",
+                        "status": "passed",
+                        "message": null
+                    }
+                ]
+            }
+        },
+        {
+            "iteration": 2,
+            "outcome": "model_error",
+            "error": "The model didn't finish within 5 minutes.",
+            "modelMs": 300009.21200000006,
+            "applyMs": null,
+            "promptTokens": 0,
+            "outputTokens": 0,
+            "claims": [],
+            "inputCode": "import { useState, type CSSProperties } from 'react';\n\nexport type FileNode =\n    | { type: 'file'; name: string; path: string }\n    | { type: 'folder'; name: string; path: string; children: FileNode[] };\n\nexport interface FileTreeProps {\n    nodes?: FileNode[];\n    defaultSelected?: string;\n    onSelect?: (path: string) => void;\n}\n\nconst SAMPLE_FILES: FileNode[] = [\n    {\n        type: 'folder',\n        name: 'app',\n        path: 'app',\n        children: [\n            { type: 'file', name: 'layout.tsx', path: 'app/layout.tsx' },\n            { type: 'file', name: 'page.tsx', path: 'app/page.tsx' },\n        ],\n    },\n    {\n        type: 'folder',\n        name: 'components',\n        path: 'components',\n        children: [\n            {\n                type: 'folder',\n                name: 'ui',\n                path: 'components/ui',\n                children: [{ type: 'file', name: 'button.tsx', path: 'components/ui/button.tsx' }],\n            },\n            { type: 'file', name: 'login-form.tsx', path: 'components/login-form.tsx' },\n        ],\n    },\n];\n\nconst ChevronIcon = ({ open }: { open: boolean }) => {\n    return (\n        <svg\n            aria-hidden=\"true\"\n            width=\"16\"\n            height=\"16\"\n            viewBox=\"0 0 24 24\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"2\"\n            style={{ ...styles.icon, transform: open ? 'rotate(90deg)' : undefined }}\n        >\n            <path d=\"m9 18 6-6-6-6\" />\n        </svg>\n    );\n};\n\nconst FolderIcon = () => {\n    return (\n        <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" style={styles.icon}>\n            <path d=\"M3 6h6l2 2h10v11H3z\" />\n        </svg>\n    );\n};\n\nconst FileIcon = () => {\n    return (\n        <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" style={styles.icon}>\n            <path d=\"M6 2h8l4 4v16H6z\" />\n        </svg>\n    );\n};\n\ninterface FileTreeNodeProps {\n    node: FileNode;\n    selected: string;\n    onSelect: (path: string) => void;\n}\n\nconst handleKeyDown = (e: React.KeyboardEvent, callback: () => void) => {\n    if (e.key === 'Enter' || e.key === ' ') {\n        e.preventDefault();\n        callback();\n    }\n};\n\nconst FileTreeNode = ({ node, selected, onSelect }: FileTreeNodeProps) => {\n    const [open, setOpen] = useState(true);\n\n    if (node.type === 'folder') {\n        return (\n            <div>\n                <div\n                    data-testid={`tree-folder-${node.path}`}\n                    role=\"treeitem\"\n                    aria-expanded={open}\n                    tabIndex={0}\n                    onClick={() => setOpen((isOpen) => !isOpen)}\n                    onKeyDown={(e) => handleKeyDown(e, () => setOpen((isOpen) => !isOpen))}\n                    style={styles.row}\n                >\n                    <ChevronIcon open={open} />\n                    <FolderIcon />\n                    {node.name}\n                </div>\n                <div style={{ ...styles.children, ...(open ? null : styles.childrenCollapsed) }}>\n                    {node.children.map((child) => {\n                        return <FileTreeNode key={child.path} node={child} selected={selected} onSelect={onSelect} />;\n                    })}\n                </div>\n            </div>\n        );\n    }\n\n    return (\n        <div\n            data-testid={`tree-file-${node.path}`}\n            role=\"treeitem\"\n            aria-selected={selected === node.path}\n            tabIndex={0}\n            onClick={() => onSelect(node.path)}\n            onKeyDown={(e) => handleKeyDown(e, () => onSelect(node.path))}\n            style={{ ...styles.row, ...(selected === node.path ? styles.rowSelected : null) }}\n        >\n            <FileIcon />\n            {node.name}\n        </div>\n    );\n};\n\nexport const FileTree = ({\n    nodes = SAMPLE_FILES,\n    defaultSelected = 'components/ui/button.tsx',\n    onSelect,\n}: FileTreeProps) => {\n    const [selected, setSelected] = useState(defaultSelected);\n\n    const handleSelect = (path: string) => {\n        setSelected(path);\n        onSelect?.(path);\n    };\n\n    return (\n        <div data-testid=\"file-tree\" role=\"tree\" aria-label=\"File tree\" style={styles.tree}>\n            {nodes.map((node) => {\n                return <FileTreeNode key={node.path} node={node} selected={selected} onSelect={handleSelect} />;\n            })}\n        </div>\n    );\n};\n\nconst styles: Record<string, CSSProperties> = {\n    tree: {\n        display: 'flex',\n        flexDirection: 'column',\n        width: 280,\n        padding: '24px 0',\n        background: '#ffffff',\n        fontFamily: 'system-ui, sans-serif',\n        fontSize: 14,\n    },\n    row: {\n        display: 'flex',\n        alignItems: 'center',\n        gap: 8,\n        height: 32,\n        padding: '0 10px',\n        borderRadius: 6,\n        color: '#a1a1aa',\n        cursor: 'pointer',\n        userSelect: 'none',\n        outline: '2px solid transparent',\n        outlineOffset: '2px',\n    },\n    rowSelected: { background: '#f4f4f5' },\n    icon: { flexShrink: 0 },\n    children: { display: 'flex', flexDirection: 'column', marginLeft: 16 },\n    childrenCollapsed: { height: 0, overflow: 'hidden' },\n};\n",
+            "outputCode": null,
+            "rawOutput": null,
+            "scan": null
+        }
+    ]
+}

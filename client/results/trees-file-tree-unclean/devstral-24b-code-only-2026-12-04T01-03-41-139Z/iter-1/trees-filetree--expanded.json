@@ -1,0 +1,324 @@
+{
+    "storyId": "trees-filetree--expanded",
+    "title": "Trees/FileTree",
+    "name": "Expanded",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "color-contrast",
+            "impact": "serious",
+            "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+            ],
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-app\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(161, 161, 170); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-app\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-app/layout.tsx\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(161, 161, 170); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/layout.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-app/page.tsx\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(161, 161, 170); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/page.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-components\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(161, 161, 170); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-components\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-components/ui\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(161, 161, 170); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-components/ui\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#f4f4f5",
+                                "contrastRatio": 2.33,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"tree-file-components/ui/button.tsx\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(161, 161, 170); cursor: pointer; user-select: none; background: rgb(244, 244, 245);\">",
+                                    "target": [
+                                        "div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.33 (foreground color: #a1a1aa, background color: #f4f4f5, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-components/ui/button.tsx\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(161, 161, 170); cursor: pointer; user-select: none; background: rgb(244, 244, 245);\">",
+                    "target": [
+                        "div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.33 (foreground color: #a1a1aa, background color: #f4f4f5, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-components/login-form.tsx\" style=\"display: flex; align-items: center; gap: 8px; height: 32px; padding: 0px 10px; border-radius: 6px; color: rgb(161, 161, 170); cursor: pointer; user-select: none;\">",
+                    "target": [
+                        "div:nth-child(2) > div:nth-child(2) > div:nth-child(2)"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+            ]
+        }
+    ],
+    "incomplete": [
+        {
+            "id": "bypass",
+            "impact": "serious",
+            "tags": [
+                "cat.keyboard",
+                "wcag2a",
+                "wcag241",
+                "section508",
+                "section508.22.o",
+                "TTv5",
+                "TT9.a",
+                "EN-301-549",
+                "EN-9.2.4.1",
+                "RGAAv4",
+                "RGAA-12.7.1"
+            ],
+            "description": "Ensure each page has at least one mechanism for a user to bypass navigation and jump straight to the content",
+            "help": "Page must have means to bypass repeated blocks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "internal-link-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "No valid skip link found"
+                        },
+                        {
+                            "id": "header-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a heading"
+                        },
+                        {
+                            "id": "landmark",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a landmark region"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<html lang=\"en\">",
+                    "target": [
+                        "html"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  No valid skip link found\n  Page does not have a heading\n  Page does not have a landmark region"
+                }
+            ]
+        }
+    ]
+}

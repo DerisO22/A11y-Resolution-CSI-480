@@ -1,0 +1,10 @@
+[
+    {
+        "description": "SVG icons are not accessible as they lack title or aria-label attributes.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "SVG icons",
+        "status": "fixed"
+    }
+]

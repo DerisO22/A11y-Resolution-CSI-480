@@ -1,0 +1,36 @@
+[
+    {
+        "description": "Folder div elements are not keyboard accessible and lack proper ARIA roles for interactive elements",
+        "wcag": [
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "folder row div",
+        "status": "fixed"
+    },
+    {
+        "description": "File div elements are not keyboard accessible and lack proper ARIA roles for interactive elements",
+        "wcag": [
+            "2.1.1",
+            "4.1.2"
+        ],
+        "element": "file row div",
+        "status": "fixed"
+    },
+    {
+        "description": "Folder expansion state is not communicated to screen readers via aria-expanded attribute",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder button",
+        "status": "fixed"
+    },
+    {
+        "description": "File selection state is not communicated to screen readers via aria-selected attribute",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "file button",
+        "status": "fixed"
+    }
+]

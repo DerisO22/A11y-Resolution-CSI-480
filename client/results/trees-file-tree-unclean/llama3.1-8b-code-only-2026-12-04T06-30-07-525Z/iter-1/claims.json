@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'FileTree' component does not provide a way to navigate to the root folder when the tree is collapsed.",
+        "wcag": [
+            "2.4.6"
+        ],
+        "element": "FileTree component",
+        "status": "fixed"
+    }
+]

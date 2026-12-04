@@ -1,0 +1,92 @@
+[
+    {
+        "description": "Profile menu trigger is not exposed as a button and has no accessible name.",
+        "wcag": [
+            "1.3.1"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "Profile menu trigger is not focusable with the keyboard.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "Profile menu trigger does not report aria-expanded=\"false\" when closed.",
+        "wcag": [
+            "1.4.12"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed",
+        "finding": "Closed_TriggerAccessible"
+    },
+    {
+        "description": "Menu items are visible when the menu is closed.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-menu",
+        "status": "fixed",
+        "finding": "Closed_MenuHidden"
+    },
+    {
+        "description": "Pressing Tab did not move focus to the profile menu trigger.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-menu",
+        "status": "fixed",
+        "finding": "Open_KeyboardToggle"
+    },
+    {
+        "description": "Pressing Escape while the menu is open did not close it.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-menu",
+        "status": "fixed",
+        "finding": "Open_EscapeCloses"
+    },
+    {
+        "description": "Profile menu trigger image does not have alternative text.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed",
+        "finding": "image-alt"
+    },
+    {
+        "description": "Button text color does not meet minimum color contrast ratio thresholds.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-notifications",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Button text color does not meet minimum color contrast ratio thresholds.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-settings",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Button text color does not meet minimum color contrast ratio thresholds.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "profile-theme-toggle",
+        "status": "fixed",
+        "finding": "color-contrast"
+    }
+]

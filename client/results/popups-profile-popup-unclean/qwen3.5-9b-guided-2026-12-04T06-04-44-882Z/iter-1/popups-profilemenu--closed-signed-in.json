@@ -1,0 +1,67 @@
+{
+    "storyId": "popups-profilemenu--closed-signed-in",
+    "title": "Popups/ProfileMenu",
+    "name": "Closed Signed In",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "tags": [
+                "cat.name-role-value",
+                "wcag2a",
+                "wcag412",
+                "TTv5",
+                "TT6.a",
+                "EN-301-549",
+                "EN-9.4.1.2",
+                "RGAAv4",
+                "RGAA-10.8.1"
+            ],
+            "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+            "help": "ARIA hidden element must not be focusable or contain focusable elements",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
+            "nodes": [
+                {
+                    "any": [],
+                    "all": [
+                        {
+                            "id": "focusable-disabled",
+                            "data": null,
+                            "relatedNodes": [
+                                {
+                                    "html": "<button data-testid=\"profile-notifications\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(31, 31, 31); background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">Notifications</button>",
+                                    "target": [
+                                        "button[data-testid=\"profile-notifications\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<button data-testid=\"profile-settings\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(31, 31, 31); background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">Account Settings</button>",
+                                    "target": [
+                                        "button[data-testid=\"profile-settings\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<button data-testid=\"profile-theme-toggle\" style=\"padding: 8px 10px; text-align: left; font-size: 14px; color: rgb(31, 31, 31); background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 6px; cursor: pointer;\">Dark Mode</button>",
+                                    "target": [
+                                        "button[data-testid=\"profile-theme-toggle\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                        }
+                    ],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div aria-hidden=\"true\" style=\"display: flex; flex-direction: column; gap: 4px;\">",
+                    "target": [
+                        "div[aria-hidden=\"true\"]"
+                    ],
+                    "failureSummary": "Fix all of the following:\n  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                }
+            ]
+        }
+    ],
+    "incomplete": []
+}

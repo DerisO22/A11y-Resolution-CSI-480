@@ -1,0 +1,26 @@
+[
+    {
+        "description": "Folder button lacks aria-label to describe its purpose to screen readers",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "folder button",
+        "status": "fixed"
+    },
+    {
+        "description": "File button lacks aria-label to describe its purpose to screen readers",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "file button",
+        "status": "fixed"
+    },
+    {
+        "description": "Root tree container lacks accessible name for screen reader users",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "root div",
+        "status": "fixed"
+    }
+]

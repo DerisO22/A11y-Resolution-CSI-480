@@ -1,0 +1,56 @@
+[
+    {
+        "description": "The 'Forgot password?' link does not meet the minimum color contrast ratio.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "Forgot password link",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "The password input field does not have a label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "The 'remember me' checkbox does not have a label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "remember me checkbox",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "The password field does not move focus to the show-password toggle when pressing Tab.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "Default_PasswordToggleKeyboard"
+    },
+    {
+        "description": "The email and password fields are not marked as invalid after a failed submit.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "email and password inputs",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked"
+    },
+    {
+        "description": "Focus does not move to the first invalid field after a failed submit.",
+        "wcag": [
+            "3.3.3"
+        ],
+        "element": "form",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_FocusFirstError"
+    }
+]

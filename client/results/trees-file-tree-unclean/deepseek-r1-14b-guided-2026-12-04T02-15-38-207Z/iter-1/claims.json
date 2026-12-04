@@ -1,0 +1,50 @@
+[
+    {
+        "description": "Low color contrast between text and background.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "Tree node text",
+        "status": "fixed"
+    },
+    {
+        "description": "Missing alternative text for SVG images.",
+        "wcag": [
+            "1.1.1"
+        ],
+        "element": "SVG icons",
+        "status": "fixed"
+    },
+    {
+        "description": "Folder toggles are not accessible as buttons.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Folder toggle buttons",
+        "status": "fixed"
+    },
+    {
+        "description": "Keyboard navigation not working for folder toggles.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "Folder toggle buttons",
+        "status": "fixed"
+    },
+    {
+        "description": "Selected file status not exposed to screen readers.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Selected file nodes",
+        "status": "fixed"
+    },
+    {
+        "description": "Folder content visibility not properly reported.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "Folder content",
+        "status": "fixed"
+    }
+]

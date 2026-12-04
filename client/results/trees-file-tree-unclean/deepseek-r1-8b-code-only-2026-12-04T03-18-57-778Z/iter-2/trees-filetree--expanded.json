@@ -1,0 +1,606 @@
+{
+    "storyId": "trees-filetree--expanded",
+    "title": "Trees/FileTree",
+    "name": "Expanded",
+    "axeVersion": "4.14.1",
+    "violations": [
+        {
+            "id": "aria-required-parent",
+            "impact": "critical",
+            "tags": [
+                "cat.aria",
+                "wcag2a",
+                "wcag131",
+                "EN-301-549",
+                "EN-9.1.3.1",
+                "RGAAv4",
+                "RGAA-9.3.1"
+            ],
+            "description": "Ensure elements with an ARIA role that require parent roles are contained by them",
+            "help": "Certain ARIA roles must be contained by particular parents",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-parent?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "aria-required-parent",
+                            "data": [
+                                "group",
+                                "tree"
+                            ],
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "Required ARIA parents role not present: group, tree"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<div data-testid=\"tree-file-app/layout...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"false\" aria-label=\"File layout.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/layout.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Required ARIA parents role not present: group, tree"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "aria-required-parent",
+                            "data": [
+                                "group",
+                                "tree"
+                            ],
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "Required ARIA parents role not present: group, tree"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<div data-testid=\"tree-file-app/page.t...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"false\" aria-label=\"File page.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/page.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Required ARIA parents role not present: group, tree"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "aria-required-parent",
+                            "data": [
+                                "group",
+                                "tree"
+                            ],
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "Required ARIA parents role not present: group, tree"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<div data-testid=\"tree-folder-componen...\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder ui\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-components/ui\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Required ARIA parents role not present: group, tree"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "aria-required-parent",
+                            "data": [
+                                "group",
+                                "tree"
+                            ],
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "Required ARIA parents role not present: group, tree"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<div data-testid=\"tree-file-components...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"true\" aria-label=\"File button.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[aria-label=\"File button.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Required ARIA parents role not present: group, tree"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "aria-required-parent",
+                            "data": [
+                                "group",
+                                "tree"
+                            ],
+                            "relatedNodes": [],
+                            "impact": "critical",
+                            "message": "Required ARIA parents role not present: group, tree"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "critical",
+                    "html": "<div data-testid=\"tree-file-components...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"false\" aria-label=\"File login-form.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[aria-label=\"File login-form.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Required ARIA parents role not present: group, tree"
+                }
+            ]
+        },
+        {
+            "id": "color-contrast",
+            "impact": "serious",
+            "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+            ],
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" tabindex=\"-1\" role=\"tree\" aria-label=\"File Tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-app\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder app\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-app\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" tabindex=\"-1\" role=\"tree\" aria-label=\"File Tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-app/layout...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"false\" aria-label=\"File layout.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/layout.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" tabindex=\"-1\" role=\"tree\" aria-label=\"File Tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-componen...\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder components\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-components\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" tabindex=\"-1\" role=\"tree\" aria-label=\"File Tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-componen...\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder ui\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-components/ui\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "fgColor": "#a1a1aa",
+                                "bgColor": "#ffffff",
+                                "contrastRatio": 2.56,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": null,
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-components...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"true\" aria-label=\"File button.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[aria-label=\"File button.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #a1a1aa, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+            ]
+        },
+        {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "tags": [
+                "cat.semantics",
+                "wcag21a",
+                "wcag253",
+                "EN-301-549",
+                "EN-9.2.5.3",
+                "RGAAv4",
+                "RGAA-6.1.5"
+            ],
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "label-content-name-mismatch",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Text inside the element is not included in the accessible name"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-app\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder app\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-app\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "label-content-name-mismatch",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Text inside the element is not included in the accessible name"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-componen...\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder components\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-components\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "label-content-name-mismatch",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Text inside the element is not included in the accessible name"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-folder-componen...\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder ui\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-folder-components/ui\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+                }
+            ]
+        },
+        {
+            "id": "target-size",
+            "impact": "serious",
+            "tags": [
+                "cat.sensory-and-visual-cues",
+                "wcag22aa",
+                "wcag258",
+                "EN-301-549v4",
+                "EN-9.2.5.8"
+            ],
+            "description": "Ensure touch targets have sufficient size and space",
+            "help": "All touch targets must be 24px large, or leave sufficient space",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "target-size",
+                            "data": {
+                                "messageKey": "partiallyObscured",
+                                "minSize": 24,
+                                "width": 55.8,
+                                "height": 16
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"tree-folder-componen...\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder components\" style=\"display: flex; align...\">",
+                                    "target": [
+                                        "div[data-testid=\"tree-folder-components\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<div data-testid=\"tree-folder-componen...\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder ui\" style=\"display: flex; align...\">",
+                                    "target": [
+                                        "div[data-testid=\"tree-folder-components/ui\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Target has insufficient size because it is partially obscured (smallest space is 55.8px by 16px, should be at least 24px by 24px)"
+                        },
+                        {
+                            "id": "target-offset",
+                            "data": {
+                                "closestOffset": 16,
+                                "minOffset": 24
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"tree-folder-componen...\" tabindex=\"0\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Folder components\" style=\"display: flex; align...\">",
+                                    "target": [
+                                        "div[data-testid=\"tree-folder-components\"]"
+                                    ]
+                                },
+                                {
+                                    "html": "<div data-testid=\"tree-file-app/layout...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"false\" aria-label=\"File layout.tsx\" style=\"display: flex; align...\">",
+                                    "target": [
+                                        "div[data-testid=\"tree-file-app/layout.tsx\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-app/page.t...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"false\" aria-label=\"File page.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/page.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 55.8px by 16px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+                }
+            ]
+        }
+    ],
+    "incomplete": [
+        {
+            "id": "bypass",
+            "impact": "serious",
+            "tags": [
+                "cat.keyboard",
+                "wcag2a",
+                "wcag241",
+                "section508",
+                "section508.22.o",
+                "TTv5",
+                "TT9.a",
+                "EN-301-549",
+                "EN-9.2.4.1",
+                "RGAAv4",
+                "RGAA-12.7.1"
+            ],
+            "description": "Ensure each page has at least one mechanism for a user to bypass navigation and jump straight to the content",
+            "help": "Page must have means to bypass repeated blocks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "internal-link-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "No valid skip link found"
+                        },
+                        {
+                            "id": "header-present",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a heading"
+                        },
+                        {
+                            "id": "landmark",
+                            "data": null,
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Page does not have a landmark region"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<html lang=\"en\">",
+                    "target": [
+                        "html"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  No valid skip link found\n  Page does not have a heading\n  Page does not have a landmark region"
+                }
+            ]
+        },
+        {
+            "id": "color-contrast",
+            "impact": "serious",
+            "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+            ],
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "nodes": [
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "contrastRatio": 0,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": "bgOverlap",
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [],
+                            "impact": "serious",
+                            "message": "Element's background color could not be determined because it is overlapped by another element"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-app/page.t...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"false\" aria-label=\"File page.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[data-testid=\"tree-file-app/page.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                    "any": [
+                        {
+                            "id": "color-contrast",
+                            "data": {
+                                "contrastRatio": 0,
+                                "fontSize": "10.5pt (14px)",
+                                "fontWeight": "normal",
+                                "messageKey": "elmPartiallyObscured",
+                                "expectedContrastRatio": "4.5:1"
+                            },
+                            "relatedNodes": [
+                                {
+                                    "html": "<div data-testid=\"file-tree\" tabindex=\"-1\" role=\"tree\" aria-label=\"File Tree\" style=\"display: flex; flex-direction: column; width: 280px; padding: 24px 0px; background: rgb(255, 255, 255); font-family: system-ui, sans-serif; font-size: 14px;\">",
+                                    "target": [
+                                        "div[data-testid=\"file-tree\"]"
+                                    ]
+                                }
+                            ],
+                            "impact": "serious",
+                            "message": "Element's background color could not be determined because it's partially obscured by another element"
+                        }
+                    ],
+                    "all": [],
+                    "none": [],
+                    "impact": "serious",
+                    "html": "<div data-testid=\"tree-file-components...\" tabindex=\"0\" role=\"treeitem\" aria-selected=\"false\" aria-label=\"File login-form.tsx\" style=\"display: flex; align...\">",
+                    "target": [
+                        "div[aria-label=\"File login-form.tsx\"]"
+                    ],
+                    "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The 'Open profile menu' aria-label on the avatar image is not descriptive enough.",
+        "wcag": [
+            "2.5.3"
+        ],
+        "element": "avatar image",
+        "status": "fixed"
+    }
+]

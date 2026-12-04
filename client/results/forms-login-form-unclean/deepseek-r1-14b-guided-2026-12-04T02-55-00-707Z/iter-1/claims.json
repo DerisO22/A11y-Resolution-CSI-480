@@ -1,0 +1,56 @@
+[
+    {
+        "description": "Link text has insufficient color contrast.",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "anchor element",
+        "status": "fixed",
+        "finding": "color-contrast"
+    },
+    {
+        "description": "Password input lacks an associated label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "Checkbox lacks an associated label.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "checkbox",
+        "status": "fixed",
+        "finding": "label"
+    },
+    {
+        "description": "Password toggle button does not receive focus when password field is focused.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password toggle button",
+        "status": "fixed",
+        "finding": "Default_PasswordToggleKeyboard"
+    },
+    {
+        "description": "Form errors after submission are not properly linked to fields.",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "form fields",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_ErrorsLinked"
+    },
+    {
+        "description": "Focus does not move to first error after form submission.",
+        "wcag": [
+            "3.3.2"
+        ],
+        "element": "form",
+        "status": "fixed",
+        "finding": "SubmittedInvalid_FocusFirstError"
+    }
+]

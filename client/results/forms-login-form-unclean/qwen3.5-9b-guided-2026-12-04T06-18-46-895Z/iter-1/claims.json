@@ -1,0 +1,66 @@
+[
+    {
+        "description": "Forgot password link has insufficient color contrast (gray #a0a0a0 on white background)",
+        "wcag": [
+            "1.4.3"
+        ],
+        "element": "forgot-password link",
+        "status": "fixed"
+    },
+    {
+        "description": "Email input field lacks a label",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "email input",
+        "status": "fixed"
+    },
+    {
+        "description": "Password input field lacks a label",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "password input",
+        "status": "fixed"
+    },
+    {
+        "description": "Remember me checkbox lacks a label",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "remember checkbox",
+        "status": "fixed"
+    },
+    {
+        "description": "Password toggle button is not keyboard accessible (no tabIndex)",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "password toggle",
+        "status": "fixed"
+    },
+    {
+        "description": "Form fields are not marked aria-invalid when there are errors",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "form inputs",
+        "status": "fixed"
+    },
+    {
+        "description": "Error messages are not linked to their corresponding form fields via aria-describedby",
+        "wcag": [
+            "3.3.1"
+        ],
+        "element": "error messages",
+        "status": "fixed"
+    },
+    {
+        "description": "Focus does not move to first error field after failed submission",
+        "wcag": [
+            "3.2.6"
+        ],
+        "element": "form focus management",
+        "status": "fixed"
+    }
+]

@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The password input does not have an accessible name.",
+        "wcag": [
+            "2.5.3"
+        ],
+        "element": "password input",
+        "status": "fixed"
+    }
+]

@@ -1,0 +1,10 @@
+[
+    {
+        "description": "The profile menu button does not have a proper keyboard navigation support for opening the menu.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "profile-trigger",
+        "status": "fixed"
+    }
+]

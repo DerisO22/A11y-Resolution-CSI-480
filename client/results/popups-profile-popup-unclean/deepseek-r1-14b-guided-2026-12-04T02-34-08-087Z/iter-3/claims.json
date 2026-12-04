@@ -1,0 +1,20 @@
+[
+    {
+        "description": "ARIA attributes were incorrectly used on a div element that isn't a valid ARIA role.",
+        "wcag": [
+            "4.1.2"
+        ],
+        "element": "profile-menu div",
+        "status": "fixed",
+        "finding": "aria-allowed-attr"
+    },
+    {
+        "description": "Keyboard interaction to close the menu with Escape key was not functioning.",
+        "wcag": [
+            "2.1.1"
+        ],
+        "element": "container div",
+        "status": "fixed",
+        "finding": "Open_EscapeCloses"
+    }
+]
