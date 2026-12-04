@@ -1,0 +1,394 @@
+[
+    {
+        "model": "deepseek-r1:14b",
+        "promptType": "code-only",
+        "iteration": 0,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "promptType": "code-only",
+        "iteration": 1,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "promptType": "code-only",
+        "iteration": 2,
+        "avgRemainingIssues": 5,
+        "runs": 6
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "promptType": "code-only",
+        "iteration": 3,
+        "avgRemainingIssues": 4.166666666666667,
+        "runs": 6
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "promptType": "guided",
+        "iteration": 0,
+        "avgRemainingIssues": 8.666666666666666,
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "promptType": "guided",
+        "iteration": 1,
+        "avgRemainingIssues": 7,
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "promptType": "guided",
+        "iteration": 2,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "promptType": "guided",
+        "iteration": 3,
+        "avgRemainingIssues": 6.666666666666667,
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "promptType": "code-only",
+        "iteration": 0,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "promptType": "code-only",
+        "iteration": 1,
+        "avgRemainingIssues": 3.6666666666666665,
+        "runs": 6
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "promptType": "code-only",
+        "iteration": 2,
+        "avgRemainingIssues": 4.5,
+        "runs": 6
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "promptType": "code-only",
+        "iteration": 3,
+        "avgRemainingIssues": 4.5,
+        "runs": 6
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "promptType": "guided",
+        "iteration": 0,
+        "avgRemainingIssues": 8.666666666666666,
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "promptType": "guided",
+        "iteration": 1,
+        "avgRemainingIssues": 6,
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "promptType": "guided",
+        "iteration": 2,
+        "avgRemainingIssues": 6,
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "promptType": "guided",
+        "iteration": 3,
+        "avgRemainingIssues": 6,
+        "runs": 3
+    },
+    {
+        "model": "devstral:24b",
+        "promptType": "code-only",
+        "iteration": 0,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "devstral:24b",
+        "promptType": "code-only",
+        "iteration": 1,
+        "avgRemainingIssues": 4.666666666666667,
+        "runs": 6
+    },
+    {
+        "model": "devstral:24b",
+        "promptType": "code-only",
+        "iteration": 2,
+        "avgRemainingIssues": 5,
+        "runs": 6
+    },
+    {
+        "model": "devstral:24b",
+        "promptType": "code-only",
+        "iteration": 3,
+        "avgRemainingIssues": 5.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "devstral:24b",
+        "promptType": "guided",
+        "iteration": 0,
+        "avgRemainingIssues": 8.666666666666666,
+        "runs": 3
+    },
+    {
+        "model": "devstral:24b",
+        "promptType": "guided",
+        "iteration": 1,
+        "avgRemainingIssues": 2,
+        "runs": 3
+    },
+    {
+        "model": "devstral:24b",
+        "promptType": "guided",
+        "iteration": 2,
+        "avgRemainingIssues": 3,
+        "runs": 3
+    },
+    {
+        "model": "devstral:24b",
+        "promptType": "guided",
+        "iteration": 3,
+        "avgRemainingIssues": 1.6666666666666667,
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "promptType": "code-only",
+        "iteration": 0,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "llama3.1:8b",
+        "promptType": "code-only",
+        "iteration": 1,
+        "avgRemainingIssues": 3.8333333333333335,
+        "runs": 6
+    },
+    {
+        "model": "llama3.1:8b",
+        "promptType": "code-only",
+        "iteration": 2,
+        "avgRemainingIssues": 3.8333333333333335,
+        "runs": 6
+    },
+    {
+        "model": "llama3.1:8b",
+        "promptType": "code-only",
+        "iteration": 3,
+        "avgRemainingIssues": 3.8333333333333335,
+        "runs": 6
+    },
+    {
+        "model": "llama3.1:8b",
+        "promptType": "guided",
+        "iteration": 0,
+        "avgRemainingIssues": 8.666666666666666,
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "promptType": "guided",
+        "iteration": 1,
+        "avgRemainingIssues": 6.666666666666667,
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "promptType": "guided",
+        "iteration": 2,
+        "avgRemainingIssues": 6.333333333333333,
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "promptType": "guided",
+        "iteration": 3,
+        "avgRemainingIssues": 6,
+        "runs": 3
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "promptType": "code-only",
+        "iteration": 0,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "promptType": "code-only",
+        "iteration": 1,
+        "avgRemainingIssues": 4,
+        "runs": 6
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "promptType": "code-only",
+        "iteration": 2,
+        "avgRemainingIssues": 3.5,
+        "runs": 6
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "promptType": "code-only",
+        "iteration": 3,
+        "avgRemainingIssues": 3.5,
+        "runs": 6
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "promptType": "guided",
+        "iteration": 0,
+        "avgRemainingIssues": 8.666666666666666,
+        "runs": 3
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "promptType": "guided",
+        "iteration": 1,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 3
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "promptType": "guided",
+        "iteration": 2,
+        "avgRemainingIssues": 3,
+        "runs": 3
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "promptType": "guided",
+        "iteration": 3,
+        "avgRemainingIssues": 2.6666666666666665,
+        "runs": 3
+    },
+    {
+        "model": "qwen3.5:9b",
+        "promptType": "code-only",
+        "iteration": 0,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen3.5:9b",
+        "promptType": "code-only",
+        "iteration": 1,
+        "avgRemainingIssues": 4.833333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen3.5:9b",
+        "promptType": "code-only",
+        "iteration": 2,
+        "avgRemainingIssues": 5.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen3.5:9b",
+        "promptType": "code-only",
+        "iteration": 3,
+        "avgRemainingIssues": 5.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen3.5:9b",
+        "promptType": "guided",
+        "iteration": 0,
+        "avgRemainingIssues": 8.666666666666666,
+        "runs": 3
+    },
+    {
+        "model": "qwen3.5:9b",
+        "promptType": "guided",
+        "iteration": 1,
+        "avgRemainingIssues": 1,
+        "runs": 3
+    },
+    {
+        "model": "qwen3.5:9b",
+        "promptType": "guided",
+        "iteration": 2,
+        "avgRemainingIssues": 1,
+        "runs": 3
+    },
+    {
+        "model": "qwen3.5:9b",
+        "promptType": "guided",
+        "iteration": 3,
+        "avgRemainingIssues": 1,
+        "runs": 3
+    },
+    {
+        "model": "qwen3.6:27b",
+        "promptType": "code-only",
+        "iteration": 0,
+        "avgRemainingIssues": 4.333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen3.6:27b",
+        "promptType": "code-only",
+        "iteration": 1,
+        "avgRemainingIssues": 1.8333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen3.6:27b",
+        "promptType": "code-only",
+        "iteration": 2,
+        "avgRemainingIssues": 1.8333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen3.6:27b",
+        "promptType": "code-only",
+        "iteration": 3,
+        "avgRemainingIssues": 1.8333333333333333,
+        "runs": 6
+    },
+    {
+        "model": "qwen3.6:27b",
+        "promptType": "guided",
+        "iteration": 0,
+        "avgRemainingIssues": 8.666666666666666,
+        "runs": 3
+    },
+    {
+        "model": "qwen3.6:27b",
+        "promptType": "guided",
+        "iteration": 1,
+        "avgRemainingIssues": 2.6666666666666665,
+        "runs": 3
+    },
+    {
+        "model": "qwen3.6:27b",
+        "promptType": "guided",
+        "iteration": 2,
+        "avgRemainingIssues": 2.6666666666666665,
+        "runs": 3
+    },
+    {
+        "model": "qwen3.6:27b",
+        "promptType": "guided",
+        "iteration": 3,
+        "avgRemainingIssues": 2.6666666666666665,
+        "runs": 3
+    }
+]
