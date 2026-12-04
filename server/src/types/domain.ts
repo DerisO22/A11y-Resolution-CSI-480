@@ -31,5 +31,13 @@ export type ErrorType = "render_error" | "model_error" | "regression";
 
 export type FindingKind = "state" | "axe" | "check";
 
-export const GROUP_FIELDS = ["model", "promptType", "annotationId", "category", "componentType", "provider"] as const;
+export const GROUP_FIELDS = [
+    "model",
+    "promptType",
+    "annotationId",
+    "category",
+    "componentType",
+    "provider",
+    "maxIterations",
+] as const;
 export type GroupField = (typeof GROUP_FIELDS)[number];

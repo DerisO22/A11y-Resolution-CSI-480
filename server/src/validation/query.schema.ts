@@ -9,6 +9,7 @@ export const runFiltersSchema = z.object({
     category: z.enum(CATEGORIES).optional(),
     componentType: z.string().optional(),
     provider: z.string().optional(),
+    maxIterations: z.coerce.number().int().positive().optional(),
 });
 
 /** ?groupBy=model,promptType */
