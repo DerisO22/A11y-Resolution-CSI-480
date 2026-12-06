@@ -1,0 +1,36 @@
+{
+    "models": [
+        "deepseek-r1:14b",
+        "deepseek-r1:8b",
+        "devstral:24b",
+        "llama3.1:8b",
+        "qwen2.5-coder:14b",
+        "qwen3.5:9b",
+        "qwen3.6:27b"
+    ],
+    "promptTypes": [
+        "code-only",
+        "guided"
+    ],
+    "annotationIds": [
+        "forms-login-form-clean",
+        "forms-login-form-unclean",
+        "popups-profile-popup-clean",
+        "popups-profile-popup-unclean",
+        "trees-file-tree-clean",
+        "trees-file-tree-unclean"
+    ],
+    "componentTypes": [
+        "form",
+        "popup",
+        "tree"
+    ],
+    "providers": [
+        "ollama"
+    ],
+    "maxIterations": [
+        1,
+        2,
+        3
+    ]
+}
