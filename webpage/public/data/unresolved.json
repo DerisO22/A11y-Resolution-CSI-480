@@ -1,0 +1,692 @@
+[
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "color-contrast",
+        "runs": 9
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Closed_MenuHidden",
+        "runs": 5
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Open_EscapeCloses",
+        "runs": 5
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "axe",
+        "name": "color-contrast",
+        "runs": 5
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Default_FieldLabels",
+        "runs": 4
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Default_PasswordToggleKeyboard",
+        "runs": 4
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "SubmittedInvalid_ErrorsLinked",
+        "runs": 4
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "SubmittedInvalid_FocusFirstError",
+        "runs": 4
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Expanded_KeyboardNavigation",
+        "runs": 4
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "aria-prohibited-attr",
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Closed_TriggerAccessible",
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Open_KeyboardToggle",
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "label",
+        "runs": 3
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "axe",
+        "name": "color-contrast",
+        "runs": 3
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "axe",
+        "name": "color-contrast",
+        "runs": 3
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "axe",
+        "name": "color-contrast",
+        "runs": 3
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "axe",
+        "name": "color-contrast",
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "color-contrast",
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "SubmittedInvalid_ErrorsLinked",
+        "runs": 3
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "SubmittedInvalid_FocusFirstError",
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "image-alt",
+        "runs": 2
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "axe",
+        "name": "aria-hidden-focus",
+        "runs": 2
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "svg-img-alt",
+        "runs": 2
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Expanded_FolderButtons",
+        "runs": 2
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "FolderCollapsed_ContentHidden",
+        "runs": 2
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "FileSelected_CurrentExposed",
+        "runs": 2
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "aria-allowed-attr",
+        "runs": 2
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "aria-hidden-focus",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "axe",
+        "name": "image-alt",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "Closed_TriggerAccessible",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "Closed_MenuHidden",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "Open_KeyboardToggle",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "Open_EscapeCloses",
+        "runs": 2
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "FolderCollapsed_ContentHidden",
+        "runs": 2
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "axe",
+        "name": "aria-required-children",
+        "runs": 2
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "Expanded_KeyboardNavigation",
+        "runs": 2
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "Closed_MenuHidden",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "Open_EscapeCloses",
+        "runs": 2
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "axe",
+        "name": "aria-required-children",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "aria-required-children",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "Closed_TriggerAccessible",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "Open_KeyboardToggle",
+        "runs": 2
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "axe",
+        "name": "aria-required-children",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "Expanded_KeyboardNavigation",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "FileSelected_CurrentExposed",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "Expanded_KeyboardNavigation",
+        "runs": 2
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "FolderCollapsed_ContentHidden",
+        "runs": 2
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "Expanded_KeyboardNavigation",
+        "runs": 2
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "axe",
+        "name": "label-content-name-mismatch",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "Default_PasswordToggleKeyboard",
+        "runs": 2
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "SubmittedInvalid_FocusFirstError",
+        "runs": 2
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "check",
+        "name": "SubmittedInvalid_FocusFirstError",
+        "runs": 2
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "Closed_MenuHidden",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "Open_EscapeCloses",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "axe",
+        "name": "image-alt",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "Closed_TriggerAccessible",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "Open_KeyboardToggle",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "Open_EscapeCloses",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "axe",
+        "name": "aria-hidden-focus",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "check",
+        "name": "Closed_MenuHidden",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "nested-interactive",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "label-content-name-mismatch",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "axe",
+        "name": "image-alt",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "Closed_TriggerAccessible",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "Closed_MenuHidden",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "Open_KeyboardToggle",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "Open_EscapeCloses",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "Closed_MenuHidden",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "axe",
+        "name": "aria-required-children",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "axe",
+        "name": "aria-allowed-attr",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "axe",
+        "name": "svg-img-alt",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "FolderCollapsed_ContentHidden",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "axe",
+        "name": "svg-img-alt",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "Expanded_FolderButtons",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "aria-hidden-focus",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "aria-allowed-attr",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "aria-required-parent",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "FileSelected_CurrentExposed",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "check",
+        "name": "Expanded_FolderButtons",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "check",
+        "name": "FolderCollapsed_ContentHidden",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "axe",
+        "name": "aria-required-parent",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "axe",
+        "name": "aria-required-parent",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "axe",
+        "name": "label-content-name-mismatch",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "axe",
+        "name": "target-size",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "Expanded_FolderButtons",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "FolderCollapsed_ContentHidden",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "FileSelected_CurrentExposed",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "svg-img-alt",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "axe",
+        "name": "label",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "Default_FieldLabels",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "Default_PasswordToggleKeyboard",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "SubmittedInvalid_ErrorsLinked",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.5:9b",
+        "kind": "check",
+        "name": "SubmittedInvalid_FocusFirstError",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "axe",
+        "name": "label",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:14b",
+        "kind": "check",
+        "name": "Default_FieldLabels",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "axe",
+        "name": "label",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "Default_FieldLabels",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "Default_PasswordToggleKeyboard",
+        "runs": 1
+    },
+    {
+        "model": "deepseek-r1:8b",
+        "kind": "check",
+        "name": "SubmittedInvalid_ErrorsLinked",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "axe",
+        "name": "target-size",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "axe",
+        "name": "label",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "axe",
+        "name": "target-size",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "Default_FieldLabels",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "SubmittedInvalid_ErrorsLinked",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "SubmittedInvalid_FocusFirstError",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "axe",
+        "name": "label",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "Default_FieldLabels",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "Default_PasswordToggleKeyboard",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "SubmittedInvalid_ErrorsLinked",
+        "runs": 1
+    },
+    {
+        "model": "devstral:24b",
+        "kind": "check",
+        "name": "SubmittedInvalid_FocusFirstError",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "axe",
+        "name": "label",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "check",
+        "name": "Default_FieldLabels",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "check",
+        "name": "Default_PasswordToggleKeyboard",
+        "runs": 1
+    },
+    {
+        "model": "qwen3.6:27b",
+        "kind": "check",
+        "name": "SubmittedInvalid_ErrorsLinked",
+        "runs": 1
+    },
+    {
+        "model": "qwen2.5-coder:14b",
+        "kind": "check",
+        "name": "Default_PasswordToggleKeyboard",
+        "runs": 1
+    }
+]
