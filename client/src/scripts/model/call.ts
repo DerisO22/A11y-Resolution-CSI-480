@@ -105,8 +105,8 @@ const requestCompletion = async (systemPrompt: string, userPrompt: string, model
             ],
             options: {
                 temperature: 0,
-                num_ctx: CONTEXT_TOKENS, // Ollama silently drops anything past its small default context
-                num_predict: MAX_OUTPUT_TOKENS, // stops a model that gets stuck repeating itself
+                num_ctx: CONTEXT_TOKENS,
+                num_predict: MAX_OUTPUT_TOKENS,
             },
         }),
         dispatcher: ollamaAgent,
