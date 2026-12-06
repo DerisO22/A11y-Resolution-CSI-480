@@ -12,7 +12,8 @@
     "build-storybook": "storybook build",
 
     "a11y-fix": "pnpm exec tsx ./src/scripts/a11y-fix.ts",
-    "test-storybook": "test-storybook"
+    "test-storybook": "test-storybook",
+    "a11y-upload": "pnpm exec tsx ./src/scripts/uploadSavedRun.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

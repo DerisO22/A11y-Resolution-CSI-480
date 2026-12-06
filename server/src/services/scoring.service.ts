@@ -292,7 +292,12 @@ const findErrorType = (payload: RunPayload, regressionCount: number): ErrorType 
     return null;
 };
 
-export const scoreRun = (payload: RunPayload): { summary: RunScore; iterations: ScoredIteration[] } => {
+export interface RunIssueKeys {
+    baseline: string[];
+    unresolved: string[];
+}
+
+export const scoreRun = (payload: RunPayload): { summary: RunScore; iterations: ScoredIteration[]; issues: RunIssueKeys } => {
     const checkWcag = buildCheckWcag(payload.groundTruth);
     const baselineIssues = collectIssues(payload.baseline, checkWcag);
 
@@ -315,7 +320,8 @@ export const scoreRun = (payload: RunPayload): { summary: RunScore; iterations: 
     }
 
     const finalIssues = collectIssues(finalScan, checkWcag);
-    const fixedIssueCount = [...baselineIssues.values()].filter((issue) => isResolved(issue, finalScan, finalIssues)).length;
+    const unresolvedIssues = [...baselineIssues.values()].filter((issue) => !isResolved(issue, finalScan, finalIssues));
+    const fixedIssueCount = baselineIssues.size - unresolvedIssues.length;
     const newIssues = [...finalIssues.values()].filter((issue) => issue.kind === "axe" && !baselineIssues.has(issue.key));
 
     const passedAtBaseline = new Set(
@@ -363,5 +369,9 @@ export const scoreRun = (payload: RunPayload): { summary: RunScore; iterations: 
             ariaAttributesAdded: sum(scoredIterations.map((scored) => scored.ariaAttributesAdded ?? 0)),
         },
         iterations: scoredIterations,
+        issues: {
+            baseline: [...baselineIssues.keys()],
+            unresolved: unresolvedIssues.map((issue) => issue.key),
+        },
     };
 };

@@ -7,7 +7,7 @@ import type { RunFilters } from "../validation/query.schema.js";
 import { buildRunFilter } from "./filters.js";
 import { rebuildPayload } from "./rebuildPayload.js";
 import { withCost } from "./runs.service.js";
-import { scoreRun } from "./scoring.service.js";
+import { scoreRun, type RunIssueKeys } from "./scoring.service.js";
 
 const sum = (values: number[]): number => {
     return values.reduce((total, value) => total + value, 0);
@@ -106,13 +106,13 @@ export const getSummary = async (groupBy: GroupField[], filters: RunFilters): Pr
 
 export type IterationSummary = GroupSummary & { iteration: number };
 
-/**
- * The same metrics as getSummary, measured after each iteration (0 = baseline, before any attempt).
- * Each run is re-scored as if it had stopped after k iterations, using the same scoreRun as ingest,
- * so one N=3 run also gives its N=1 and N=2 results. A run that stopped early keeps its final
- * state for the later iterations. Time is the sum of the stages up to k.
- */
-export const getMetricsByIteration = async (groupBy: GroupField[], filters: RunFilters): Promise<IterationSummary[]> => {
+interface IterationEntry {
+    iteration: number;
+    row: RunRow;
+    issues: RunIssueKeys;
+}
+
+const scoreEachIteration = async (filters: RunFilters): Promise<IterationEntry[]> => {
     const storedRuns = await db.query.runs.findMany({
         where: buildRunFilter(filters),
         with: {
@@ -126,19 +126,31 @@ export const getMetricsByIteration = async (groupBy: GroupField[], filters: RunF
         },
     });
 
-    const entries: Array<{ iteration: number; row: RunRow }> = [];
+    const entries: IterationEntry[] = [];
 
     for (const storedRun of storedRuns) {
         const payload = rebuildPayload(storedRun);
         const { iterations: _iterations, ...runColumns } = storedRun;
 
         for (let iteration = 0; iteration <= storedRun.maxIterations; iteration++) {
-            const { summary } = scoreRun({ ...payload, iterations: payload.iterations.slice(0, iteration) });
+            const { summary, issues } = scoreRun({ ...payload, iterations: payload.iterations.slice(0, iteration) });
             const totalDurationMs = summary.baselineScanMs + summary.modelMs + summary.applyMs + summary.rescanMs;
 
-            entries.push({ iteration, row: { ...runColumns, ...summary, totalDurationMs } });
+            entries.push({ iteration, row: { ...runColumns, ...summary, totalDurationMs }, issues });
         }
     }
+
+    return entries;
+};
+
+/**
+ * The same metrics as getSummary, measured after each iteration (0 = baseline, before any attempt).
+ * Each run is re-scored as if it had stopped after k iterations, using the same scoreRun as ingest,
+ * so one N=3 run also gives its N=1 and N=2 results. A run that stopped early keeps its final
+ * state for the later iterations. Time is the sum of the stages up to k.
+ */
+export const getMetricsByIteration = async (groupBy: GroupField[], filters: RunFilters): Promise<IterationSummary[]> => {
+    const entries = await scoreEachIteration(filters);
 
     const groups = groupRows(entries, (entry) => {
         return [...groupBy.map((field) => String(entry.row[field])), entry.iteration].join("|");
@@ -161,6 +173,21 @@ export const getMetricsByIteration = async (groupBy: GroupField[], filters: RunF
 
             return groupOrder ?? a.iteration - b.iteration;
         });
+};
+
+/**
+ * Every run scored after each iteration, one row per run and iteration, with the issue keys it
+ * started with and the ones still unresolved. The dashboard aggregates these itself, so any
+ * filter or grouping gives the same numbers as the API.
+ */
+export const getRunIterations = async (filters: RunFilters) => {
+    const entries = await scoreEachIteration(filters);
+
+    return entries.map(({ iteration, row, issues }) => {
+        const { groundTruth: _groundTruth, ...columns } = row;
+
+        return { ...columns, iteration, baselineIssues: issues.baseline, unresolvedIssues: issues.unresolved };
+    });
 };
 
 export interface IterationPoint {

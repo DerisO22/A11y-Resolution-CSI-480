@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+    --color-page: #dceae0;
+    --color-page-ink: #0f1a14;
+}
+
+html {
+    background: var(--color-page);
+    color: var(--color-page-ink);
+}
+
+body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+.recharts-wrapper *:focus {
+    outline: none;
+}

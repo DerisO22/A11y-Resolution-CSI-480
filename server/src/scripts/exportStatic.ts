@@ -7,6 +7,7 @@ import {
     getFilterOptions,
     getIterationCurve,
     getMetricsByIteration,
+    getRunIterations,
     getSummary,
     getUnresolvedIssues,
 } from "../services/metrics.service.js";
@@ -14,11 +15,11 @@ import { listRuns } from "../services/runs.service.js";
 
 /**
  * Writes the same data the GET endpoints return as static JSON files, for a GitHub Pages site
- * that can't call this API. Usage: pnpm export:static --out ../client/public/data
+ * that can't call this API. Usage: pnpm export:static --out ../webpage/public/data
  */
 const exportStatic = async () => {
     const { values } = parseArgs({
-        options: { out: { type: "string", default: "../client/public/data" } },
+        options: { out: { type: "string", default: "../webpage/public/data" } },
         allowPositionals: true,
     });
     const outDir = path.resolve(values.out);
@@ -36,6 +37,7 @@ const exportStatic = async () => {
         "by-iteration-model-prompt-type.json": await getMetricsByIteration(["model", "promptType"], {}),
         "by-iteration-category-model-prompt-type.json": await getMetricsByIteration(["category", "model", "promptType"], {}),
         "iterations.json": await getIterationCurve({}),
+        "run-iterations.json": await getRunIterations({}),
         "unresolved.json": await getUnresolvedIssues({}),
     };
 
