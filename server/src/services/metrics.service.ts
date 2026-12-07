@@ -177,7 +177,7 @@ export const getMetricsByIteration = async (groupBy: GroupField[], filters: RunF
 
 /**
  * Every run scored after each iteration, one row per run and iteration, with the issue keys it
- * started with and the ones still unresolved. The dashboard aggregates these itself, so any
+ * started with, the ones still unresolved, and every issue in the latest scan with its impact. The dashboard aggregates these itself, so any
  * filter or grouping gives the same numbers as the API.
  */
 export const getRunIterations = async (filters: RunFilters) => {
@@ -186,7 +186,13 @@ export const getRunIterations = async (filters: RunFilters) => {
     return entries.map(({ iteration, row, issues }) => {
         const { groundTruth: _groundTruth, ...columns } = row;
 
-        return { ...columns, iteration, baselineIssues: issues.baseline, unresolvedIssues: issues.unresolved };
+        return {
+            ...columns,
+            iteration,
+            baselineIssues: issues.baseline,
+            unresolvedIssues: issues.unresolved,
+            currentIssues: issues.current,
+        };
     });
 };
 

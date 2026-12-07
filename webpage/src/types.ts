@@ -49,6 +49,8 @@ export interface RunIterationRow {
 
     baselineIssues: string[];
     unresolvedIssues: string[];
+    /** Missing in exports made before severity was added. */
+    currentIssues?: Array<{ key: string; impact: string | null }>;
 }
 
 export type IterationChoice = 1 | 2 | 3;

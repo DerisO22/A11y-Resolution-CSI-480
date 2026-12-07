@@ -19,6 +19,7 @@ interface Issue {
     name: string;
     state: string | null;
     wcag: string[];
+    impact: string | null;
 }
 
 type IssueMap = Map<string, Issue>;
@@ -117,7 +118,7 @@ export const collectIssues = (scan: ScanSummary, checkWcag: Map<string, string[]
 
         for (const violation of state.violations) {
             const key = `axe:${violation.ruleId}@${state.state}`;
-            issues.set(key, { key, kind: "axe", name: violation.ruleId, state: state.state, wcag: violation.wcag });
+            issues.set(key, { key, kind: "axe", name: violation.ruleId, state: state.state, wcag: violation.wcag, impact: violation.impact });
         }
     }
 
@@ -127,7 +128,7 @@ export const collectIssues = (scan: ScanSummary, checkWcag: Map<string, string[]
         }
 
         const key = `check:${check.check}`;
-        issues.set(key, { key, kind: "check", name: check.check, state: null, wcag: checkWcag.get(check.check) ?? [] });
+        issues.set(key, { key, kind: "check", name: check.check, state: null, wcag: checkWcag.get(check.check) ?? [], impact: null });
     }
 
     return issues;
@@ -295,6 +296,8 @@ const findErrorType = (payload: RunPayload, regressionCount: number): ErrorType 
 export interface RunIssueKeys {
     baseline: string[];
     unresolved: string[];
+    /** Every issue in the final scan, seeded or new, with axe's impact (null for check stories). */
+    current: Array<{ key: string; impact: string | null }>;
 }
 
 export const scoreRun = (payload: RunPayload): { summary: RunScore; iterations: ScoredIteration[]; issues: RunIssueKeys } => {
@@ -372,6 +375,7 @@ export const scoreRun = (payload: RunPayload): { summary: RunScore; iterations: 
         issues: {
             baseline: [...baselineIssues.keys()],
             unresolved: unresolvedIssues.map((issue) => issue.key),
+            current: [...finalIssues.values()].map((issue) => ({ key: issue.key, impact: issue.impact })),
         },
     };
 };

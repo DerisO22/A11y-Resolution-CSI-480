@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+
 import { AriaCard } from "./cards/AriaCard";
 import { ComponentCard } from "./cards/ComponentCard";
 import { EfficiencyCard } from "./cards/EfficiencyCard";
@@ -8,7 +9,9 @@ import { FixRateCard } from "./cards/FixRateCard";
 import { GuidedCard } from "./cards/GuidedCard";
 import { HallucinationCard } from "./cards/HallucinationCard";
 import { HardestIssuesCard } from "./cards/HardestIssuesCard";
+import { IntroducedCard } from "./cards/IntroducedCard";
 import { IterationsCard } from "./cards/IterationsCard";
+import { SeverityCard } from "./cards/SeverityCard";
 import type { CardProps } from "./cards/shared";
 import { TimeCard } from "./cards/TimeCard";
 import { TokensCard } from "./cards/TokensCard";
@@ -16,6 +19,7 @@ import { FilterBar } from "./components/FilterBar";
 import { SITE, TARGET_ITERATIONS } from "./config";
 import { plural } from "./lib/format";
 import { distinct } from "./lib/metrics";
+import { describeThresholds } from "./lib/severity";
 import { useRunData } from "./lib/useRunData";
 import type { Filters, IterationChoice, RunIterationRow } from "./types";
 
@@ -48,6 +52,11 @@ const DEFINITIONS: Array<[string, string]> = [
     ["Error rate", "Share of runs where the component stopped rendering, the model's output couldn't be used, or a passing check started failing."],
     ["False alarm", "On a clean component, the model claimed a problem or changed the code."],
     ["ARIA added", "Net change in aria-* and role attributes between the input and output files."],
+    [
+        "Issues introduced",
+        "Axe violations in the final scan that weren't there at the start (one per rule and story state), plus check stories that passed at the start and fail at the end. Runs that stopped rendering are left out, since they can't be scanned.",
+    ],
+    ["Severity", describeThresholds()],
     ["Iterations allowed", "Every run allowed three passes. Choosing 1 or 2 shows where those same runs stood after that many passes."],
 ];
 
@@ -77,6 +86,14 @@ const Dashboard = ({ rows }: { rows: RunIterationRow[] }) => {
                 <GuidedCard {...props} />
                 <IterationsCard {...props} />
                 <FalseAlarmCard {...props} />
+            </Section>
+
+            <Section
+                title="Severity and side effects"
+                intro="How serious the problems left in each component were after each pass, and what the models broke along the way."
+            >
+                <SeverityCard {...props} />
+                <IntroducedCard {...props} />
             </Section>
 
             <Section title="Where models struggle" intro="Which seeded issues and components were hardest, and how much ARIA the models reached for.">
@@ -124,7 +141,7 @@ export const App = () => {
                     <p className="mt-1">{data.message}</p>
                     <p className="mt-3">
                         Export them from the server folder with <code className="rounded bg-black/5 px-1">pnpm export:static</code>, which writes{" "}
-                        <code className="rounded bg-black/5 px-1">dashboard/public/data/run-iterations.json</code>.
+                        <code className="rounded bg-black/5 px-1">public/data/run-iterations.json</code>.
                     </p>
                 </div>
             )}
