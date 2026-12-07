@@ -199,29 +199,29 @@
         "model": "llama3.1:8b",
         "promptType": "guided",
         "iteration": 0,
-        "avgRemainingIssues": 8.6,
-        "runs": 10
+        "avgRemainingIssues": 8.5,
+        "runs": 8
     },
     {
         "model": "llama3.1:8b",
         "promptType": "guided",
         "iteration": 1,
-        "avgRemainingIssues": 7.3,
-        "runs": 10
+        "avgRemainingIssues": 7.25,
+        "runs": 8
     },
     {
         "model": "llama3.1:8b",
         "promptType": "guided",
         "iteration": 2,
-        "avgRemainingIssues": 6.714285714285714,
-        "runs": 7
+        "avgRemainingIssues": 6.6,
+        "runs": 5
     },
     {
         "model": "llama3.1:8b",
         "promptType": "guided",
         "iteration": 3,
-        "avgRemainingIssues": 6.2,
-        "runs": 5
+        "avgRemainingIssues": 6,
+        "runs": 3
     },
     {
         "model": "qwen2.5-coder:14b",

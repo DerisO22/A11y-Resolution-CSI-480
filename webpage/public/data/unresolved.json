@@ -3,19 +3,7 @@
         "model": "llama3.1:8b",
         "kind": "axe",
         "name": "color-contrast",
-        "runs": 9
-    },
-    {
-        "model": "llama3.1:8b",
-        "kind": "check",
-        "name": "Closed_MenuHidden",
-        "runs": 5
-    },
-    {
-        "model": "llama3.1:8b",
-        "kind": "check",
-        "name": "Open_EscapeCloses",
-        "runs": 5
+        "runs": 8
     },
     {
         "model": "deepseek-r1:8b",
@@ -50,7 +38,13 @@
     {
         "model": "llama3.1:8b",
         "kind": "check",
-        "name": "Expanded_KeyboardNavigation",
+        "name": "Closed_MenuHidden",
+        "runs": 4
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Open_EscapeCloses",
         "runs": 4
     },
     {
@@ -61,20 +55,14 @@
     },
     {
         "model": "llama3.1:8b",
-        "kind": "check",
-        "name": "Closed_TriggerAccessible",
-        "runs": 3
-    },
-    {
-        "model": "llama3.1:8b",
-        "kind": "check",
-        "name": "Open_KeyboardToggle",
-        "runs": 3
-    },
-    {
-        "model": "llama3.1:8b",
         "kind": "axe",
         "name": "label",
+        "runs": 3
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Expanded_KeyboardNavigation",
         "runs": 3
     },
     {
@@ -121,8 +109,14 @@
     },
     {
         "model": "llama3.1:8b",
-        "kind": "axe",
-        "name": "image-alt",
+        "kind": "check",
+        "name": "Closed_TriggerAccessible",
+        "runs": 2
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "check",
+        "name": "Open_KeyboardToggle",
         "runs": 2
     },
     {
@@ -153,18 +147,6 @@
         "model": "llama3.1:8b",
         "kind": "check",
         "name": "FileSelected_CurrentExposed",
-        "runs": 2
-    },
-    {
-        "model": "llama3.1:8b",
-        "kind": "axe",
-        "name": "aria-allowed-attr",
-        "runs": 2
-    },
-    {
-        "model": "llama3.1:8b",
-        "kind": "axe",
-        "name": "aria-hidden-focus",
         "runs": 2
     },
     {
@@ -310,6 +292,12 @@
         "kind": "check",
         "name": "SubmittedInvalid_FocusFirstError",
         "runs": 2
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "image-alt",
+        "runs": 1
     },
     {
         "model": "qwen2.5-coder:14b",
@@ -525,6 +513,18 @@
         "model": "deepseek-r1:14b",
         "kind": "axe",
         "name": "svg-img-alt",
+        "runs": 1
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "aria-allowed-attr",
+        "runs": 1
+    },
+    {
+        "model": "llama3.1:8b",
+        "kind": "axe",
+        "name": "aria-hidden-focus",
         "runs": 1
     },
     {

@@ -21,6 +21,7 @@ interface StatCardProps {
     table: TableData;
     legend?: LegendItem[];
     empty?: string | null;
+    wide?: boolean;
     children: ReactNode;
 }
 
@@ -34,7 +35,7 @@ const COPY_LABELS: Record<CopyState, string> = {
     failed: "Couldn't copy",
 };
 
-export const StatCard = ({ tone, label, hero, unit, description, note, fileName, table, legend, empty, children }: StatCardProps) => {
+export const StatCard = ({ tone, label, hero, unit, description, note, fileName, table, legend, empty, wide, children }: StatCardProps) => {
     const colors = TONES[tone];
     const cardRef = useRef<HTMLElement>(null);
     const [showTable, setShowTable] = useState(false);
@@ -79,7 +80,7 @@ export const StatCard = ({ tone, label, hero, unit, description, note, fileName,
     } as CSSProperties;
 
     return (
-        <article ref={cardRef} style={style} className="flex min-w-0 flex-col rounded-md p-6 ring-1 ring-black/5">
+        <article ref={cardRef} style={style} className={`flex min-w-0 flex-col rounded-md p-6 ring-1 ring-black/5 ${wide ? "md:col-span-2" : ""}`}>
             <h3 className="text-[11px] font-semibold tracking-[0.12em] uppercase">{label}</h3>
 
             <p className="mt-3 font-serif text-[56px] leading-none font-[450] tracking-[-0.02em]">
